@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 import "./globals.css";
 
 const SITE_URL = "https://health-shield-ai-theta.vercel.app";
@@ -59,7 +60,27 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebApplication",
+              name: "HealthShield AI",
+              url: SITE_URL,
+              applicationCategory: "FinanceApplication",
+              operatingSystem: "Any",
+              inLanguage: ["en-IN", "hi-IN"],
+              offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+              description:
+                "Compare 10 top Indian health insurance plans with FY 2024-25 IRDAI ratios, AI PDF Policy X-Ray, Hospital Bill Payout Simulator, Super Top-Up Combo Calculator, PIN Cashless Finder & Sec 80D calculator."
+            })
+          }}
+        />
+        {children}
+        <AnalyticsScripts />
+      </body>
     </html>
   );
 }

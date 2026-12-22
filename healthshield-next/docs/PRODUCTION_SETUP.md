@@ -91,3 +91,26 @@ Whenever you verify updated CSR, solvency, hospital counts, room-rent caps, or s
   - `POST /api/leads` → 10 requests / min / IP (`429` with `Retry-After`)
 - **Health-Data (PED) Privacy Consent:** Users see an explicit notice before sending pre-existing conditions or policy PDFs to Gemini AI.
 - **No secrets in client bundles:** `GEMINI_API_KEY`, `LEADS_WEBHOOK_URL`, and `SUPABASE_SERVICE_ROLE_KEY` stay strictly server-side.
+
+---
+
+## 4. Custom Domain & Analytics (Launch Checklist)
+
+### Custom Domain on Vercel
+1. **Vercel Dashboard** → `HealthShield-AI` → **Settings → Domains**
+2. Add your domain (e.g. `healthshield.in` or `app.yourdomain.com`)
+3. Add these DNS records at your registrar (GoDaddy / Namecheap / Cloudflare):
+   - Root domain (`@`): `A` → `76.76.21.21`
+   - `www`: `CNAME` → `cname.vercel-dns.com`
+4. Click **Verify** — free SSL (`https://`) activates automatically.
+
+### Optional Visitor Analytics
+Set either variable in **Vercel → Settings → Environment Variables** and redeploy:
+- **Google Analytics 4:** `NEXT_PUBLIC_GA_ID` = `G-XXXXXXXXXX`
+- **Plausible Analytics:** `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` = `yourdomain.com`
+
+### SEO Files Included
+- `GET /robots.txt` — allows `/` and `/enterprise`, blocks `/admin` and `/api/`
+- `GET /sitemap.xml` — auto-generated XML sitemap
+- `GET /og` — dynamic 1200×630 PNG preview card for WhatsApp & LinkedIn
+- JSON-LD `WebApplication` schema embedded in `/` and `/enterprise`
