@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Axis Max Chatbot Redesign — Prototype Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #F6F2F0;
+    color: #21151B;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+  .header {
+    background: #FFFFFF;
+    border-bottom: 1px solid #EADFE2;
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px 24px 56px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: #97144D;
+    background: #FBEFF3;
+    border: 1px solid #F0DBE3;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  h1 {
+    margin: 14px 0 8px;
+    font-size: 32px;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  .lead {
+    margin: 0 0 28px;
+    color: #6E5F66;
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 680px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #EADFE2;
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 18px rgba(94, 11, 47, 0.04);
+    transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: #97144D;
+    box-shadow: 0 10px 26px rgba(151, 20, 77, 0.10);
+  }
+  .card.featured {
+    border: 1.5px solid #97144D;
+    background: linear-gradient(180deg, #FDF7F9 0%, #FFFFFF 60%);
+  }
+  .tag {
+    align-self: flex-start;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+  }
+  .tag.maroon { background: #97144D; color: #FFFFFF; }
+  .tag.navy { background: #EEF3FA; color: #14477D; border: 1px solid #DCE6F3; }
+  .card h2 { margin: 0; font-size: 17px; font-weight: 800; }
+  .card p { margin: 0; font-size: 13.5px; color: #6E5F66; line-height: 1.55; flex: 1; }
+  .cta {
+    font-size: 13px;
+    font-weight: 700;
+    color: #97144D;
+    margin-top: 4px;
+  }
+  .note {
+    margin-top: 28px;
+    font-size: 12px;
+    color: #6E5F66;
+    line-height: 1.6;
+    background: #FFFFFF;
+    border: 1px solid #EADFE2;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .note code {
+    font-family: 'IBM Plex Mono', monospace;
+    background: #F6F2F0;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    color: #14477D;
+  }
+</style>
+</head>
+<body>
+  <header class="header">
+    <svg width="38" height="33" viewBox="0 0 109 94" aria-hidden="true">
+      <polygon points="53,2 70,29 34,93 1,93" fill="#9B1050"></polygon>
+      <polygon points="54,57 87,57 108,93 73,93" fill="#9B1050"></polygon>
+    </svg>
+    <div>
+      <div style="font-size:17px; font-weight:700; letter-spacing:-0.01em;">Axis Max Chatbot Redesign</div>
+      <div style="font-size:12px; color:#6E5F66; font-weight:500;">Interactive UI/UX prototypes &amp; multi-insurer comparator</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="eyebrow">PROTOTYPE HUB</span>
+    <h1>Explore the Insurance Experience</h1>
+    <p class="lead">All pages share the Axis Max burgundy/navy design system and hand off context smoothly between discovery, multi-insurer comparison, and the guided buying journey.</p>
+
+    <div class="grid">
+      <a class="card featured" href="./HealthInsurance.html" style="border-color:#0D6B57;background:linear-gradient(180deg,#F3FAF7 0%,#FFFFFF 60%);">
+        <span class="tag" style="background:#0D6B57;color:#FFFFFF;">New · Health Only</span>
+        <h2>HealthShield AI</h2>
+        <p>Dedicated world-class Health Insurance advisor: 10 insurers, Policy X-Ray red-flag scanner, live Hospital Bill Simulator (room-rent penalty math), Cashless Hospital Finder &amp; Sec 80D calculator.</p>
+        <span class="cta" style="color:#0D6B57;">Open HealthShield AI →</span>
+      </a>
+
+      <a class="card featured" href="./InsuranceAssistant.html">
+        <span class="tag maroon">New · Compare + AI</span>
+        <h2>Insurance Assistant</h2>
+        <p>Compares 27 illustrative plans across 12 insurers &amp; 6 categories with weighted scoring, SVG charts, live riders, red-flag scanner, real voice input, pin compare tray, and EN / Hinglish / हिंदी Assist bar.</p>
+        <span class="cta">Open Insurance Assistant →</span>
+      </a>
+
+      <a class="card" href="./Calculator%20with%20AI.dc.html">
+        <span class="tag navy">Calculator + AI</span>
+        <h2>Calculator with AI</h2>
+        <p>Investment calculator paired with a floating AI drawer and the 4-step journey (Profile → Quote → Eligibility → Payment). Accepts pre-filled handoffs directly from the comparator.</p>
+        <span class="cta">Open Calculator →</span>
+      </a>
+
+      <a class="card" href="./Insurance%20Assistant.dc.html">
+        <span class="tag navy">Original · Guided Chat</span>
+        <h2>Insurance Assistant (Original)</h2>
+        <p>Standalone Q&amp;A + guided application assistant with Resume eQuote, payment simulator, resizable diagnostics rail, and direct handoff to the 12-insurer comparator.</p>
+        <span class="cta">Open Assistant →</span>
+      </a>
+
+      <a class="card" href="./Insurance%20Assistant%20(standalone).html">
+        <span class="tag navy">Offline Bundle</span>
+        <h2>Assistant (Standalone)</h2>
+        <p>Pre-bundled single-file snapshot of the original Insurance Assistant — works even without internet CDN access.</p>
+        <span class="cta">Open Snapshot →</span>
+      </a>
+    </div>
+
+    <div class="note">
+      <strong>Local Run Tip:</strong> Run <code>node server.js</code> for static hosting + live <code>./plans.json</code> + optional <code>POST /api/chat</code> LLM proxy (see <code>API_CONTRACT.md</code>). Run <code>node validate-plans.js</code> anytime you update <code>plans.json</code>. All sample rates &amp; returns are illustrative prototype data.
+    </div>
+  </main>
+</body>
+</html>
