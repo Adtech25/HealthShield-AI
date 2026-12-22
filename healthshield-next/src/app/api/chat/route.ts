@@ -189,7 +189,9 @@ async function tryGroqFallback(
     peds: local.patch.peds || profile.peds
   };
   const updatedRiders: RiderId[] = local.patch.riders || riders;
-  const sysPrompt = buildSystemInstruction(updatedProfile, updatedRiders, local.navigate || currentStep);
+  const sysPrompt =
+    buildSystemInstruction(updatedProfile, updatedRiders, local.navigate || currentStep) +
+    "\n\nIMPORTANT RESPONSE FORMAT: Do NOT write tool calls, JSON blocks, or code fences. Reply directly in 2–4 clean, friendly, readable sentences.";
 
   for (const groqModel of groqCandidates) {
     try {
