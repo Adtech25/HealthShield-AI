@@ -2102,10 +2102,10 @@
   .ob-stage {
     flex: 1;
     display: grid;
-    grid-template-columns: 1fr minmax(380px, 510px);
+    grid-template-columns: 1fr minmax(400px, 520px);
     align-items: center;
-    gap: 44px;
-    max-width: 1120px;
+    gap: 40px;
+    max-width: 1140px;
     width: 100%;
     margin: 0 auto;
     padding: 34px 24px 48px;
@@ -2183,9 +2183,19 @@
     background: #FBEFF4;
     border-color: #97144D;
     color: #7A0E3D;
-    padding: 8px 9px;
+    padding: 7px 8px;
     gap: 6px;
+    font-size: 11px;
     box-shadow: 0 4px 12px rgba(151, 20, 77, 0.12);
+  }
+  .ob-mem.active .ob-mem-ico {
+    width: 24px;
+    height: 24px;
+  }
+  .ob-mem.active .ob-check-dot {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
   }
   .ob-mem-ico {
     width: 28px;
@@ -2205,7 +2215,7 @@
   }
   .ob-mem-lbl { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ob-age-inp {
-    width: 58px;
+    width: 56px;
     height: 28px;
     border-radius: 999px;
     border: 1px solid #E5CFD6;
@@ -4237,6 +4247,14 @@
 
   function loadState() {
     try {
+      // Fresh session reset on direct "/" refresh (keeps state only when
+      // returning from /viewplans via ?view=dashboard or ?customize=...)
+      const qp = new URLSearchParams(location.search);
+      const keepSession = qp.has("view") || qp.has("customize") || qp.has("step");
+      if (!keepSession) {
+        localStorage.removeItem(STORAGE_KEY);
+        return structuredCloneSafe(DEFAULT_STATE);
+      }
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return structuredCloneSafe(DEFAULT_STATE);
       const parsed = JSON.parse(raw);
@@ -5942,19 +5960,27 @@
     pills.push(`${fmtCover(p.coverL)} Cover`);
     if (p.peds && !p.peds.includes("none")) pills.push(p.peds.map(x => x.toUpperCase()).join(", "));
     const carriedCount = Math.min(6, (p.name ? 1 : 0) + 1 + 1 + 1 + 1 + (p.peds && !p.peds.includes("none") ? 1 : 0));
-    const subEl = document.getElementById("aiCarriedSub");
-    if (subEl) subEl.textContent = `${carriedCount} of 6 details carried over`;
+    const carriedSub = document.getElementById("aiCarriedSub");
+    const hasDetails = !!(p.name || state.onboarded || state.hospPin);
+    if (carriedSub) carriedSub.textContent = hasDetails ? `${carriedCount} of 6 details carried over` : "Ready to help · EN / Hinglish / हिंदी";
     const pillsEl = document.getElementById("aiCarriedPills");
     if (pillsEl) pillsEl.innerHTML = pills.map(x => `<span class="ai-cpill">${esc(x)}</span>`).join("");
 
     const carriedCard = document.getElementById("aiCarriedCard");
-    if (carriedCard && window.innerWidth <= 640 && state.aiMessages.length >= 2) {
-      carriedCard.classList.add("hidden");
+    const hasUserDetails = !!(p.name || state.onboarded || state.hospPin);
+    if (carriedCard) {
+      if (!hasUserDetails || (window.innerWidth <= 640 && state.aiMessages.length >= 2)) {
+        carriedCard.classList.add("hidden");
+      } else {
+        carriedCard.classList.remove("hidden");
+      }
     }
     const feed = document.getElementById("aiFeed");
     if (!state.aiMessages.length) {
       const hiName = p.name ? `Hi ${esc(p.name.split(" ")[0])}` : "Hi there";
-      feed.innerHTML = `<div class="ai-msg bot">${hiName} — I've picked up <b>${esc(p.city)}</b>, <b>age ${p.age}</b>, <b>${p.adults} Adult${p.adults > 1 ? "s" : ""}</b> &amp; <b>${fmtCover(p.coverL)} cover</b> from your profile, so we can skip straight to the interesting part.<br><br>Tap <b>View plans</b> and I'll rank what fits — or speak/type what you're looking for.</div>`;
+      feed.innerHTML = hasUserDetails
+        ? `<div class="ai-msg bot">${hiName} — I've picked up <b>${esc(p.city)}</b>, <b>age ${p.age}</b>, <b>${p.adults} Adult${p.adults > 1 ? "s" : ""}</b> &amp; <b>${fmtCover(p.coverL)} cover</b> from your profile, so we can skip straight to the interesting part.<br><br>Tap <b>View plans ↗</b> and I'll rank what fits — or speak/type what you're looking for.</div>`
+        : `<div class="ai-msg bot">Hi there! Tell me who you want to insure, your <b>city</b>, <b>age</b> or <b>cover budget</b> — I'll recommend the best zero-trap health plan.<br><br>Or tap <b>View plans ↗</b> to compare all 10 insurers.</div>`;
       return;
     }
     feed.innerHTML = state.aiMessages.map(m => `
