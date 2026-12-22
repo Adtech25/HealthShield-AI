@@ -1326,6 +1326,40 @@
     height: min(740px, calc(100vh - 54px));
     height: min(740px, calc(100dvh - 54px));
   }
+  .ai-dock.maximized {
+    inset: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    padding: 18px;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.38);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    pointer-events: auto;
+  }
+  .ai-popover.maximized {
+    width: min(1060px, 100%);
+    height: 100%;
+    max-height: 100%;
+    border-radius: 20px;
+    box-shadow: 0 28px 80px rgba(15, 23, 42, 0.34);
+  }
+  .ai-popover.maximized .ai-pop-feed {
+    padding: 20px 28px;
+  }
+  .ai-popover.maximized .msg {
+    max-width: 78%;
+    font-size: 13.5px;
+    line-height: 1.58;
+  }
+  .ai-popover.maximized .ai-bar,
+  .ai-popover.maximized .ai-quick-row,
+  .ai-popover.maximized .ai-resume-card,
+  .ai-popover.maximized .ai-carried-card {
+    margin-left: 24px;
+    margin-right: 24px;
+  }
   .ai-popover.hidden { display: none; }
 
   .ai-pop-head {
@@ -3264,9 +3298,11 @@
             <div class="ai-head-sub" id="aiCarriedSub">4 of 6 details carried over</div>
           </div>
           <div class="ai-head-btns">
-            <button type="button" class="ai-hdr-ico" id="btnAiExpand" title="Expand / Compact drawer">⇤</button>
-            <button type="button" class="ai-hdr-ico" id="btnAiClear" title="Clear conversation">—</button>
-            <button type="button" class="ai-hdr-ico" id="btnAiClose" title="Close assistant">✕</button>
+            <button type="button" class="ai-hdr-ico" id="btnAiExpand" title="Maximize chat" aria-label="Maximize chat">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+            <button type="button" class="ai-hdr-ico" id="btnAiClear" title="Clear conversation" aria-label="Clear conversation">—</button>
+            <button type="button" class="ai-hdr-ico" id="btnAiClose" title="Close assistant" aria-label="Close assistant">✕</button>
           </div>
         </div>
 
@@ -6492,18 +6528,44 @@
 
     // Floating "Explore with AI" Pill & Assistant Drawer controls
     const exploreBtn = document.getElementById("btnExploreAI");
-    if (exploreBtn) exploreBtn.onclick = () => { state.aiOpen = true; saveState(); renderAiFeed(); };
-    document.getElementById("btnAiClose").onclick = () => { state.aiOpen = false; saveState(); renderAiFeed(); };
-    const backBtn = document.getElementById("btnAiBack");
-    if (backBtn) backBtn.onclick = () => { state.aiOpen = false; saveState(); renderAiFeed(); };
+    const aiDockEl = document.getElementById("aiDock");
+    const aiPopEl = document.getElementById("aiPopover");
     const expandBtn = document.getElementById("btnAiExpand");
-    if (expandBtn) expandBtn.onclick = () => {
-      const pop = document.getElementById("aiPopover");
-      if (pop) {
-        const exp = pop.classList.toggle("expanded");
-        expandBtn.textContent = exp ? "⇥" : "⇤";
+    const ICO_MAX = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+    const ICO_MIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+    const setAiMaximized = (on) => {
+      if (aiPopEl) aiPopEl.classList.toggle("maximized", !!on);
+      if (aiDockEl) aiDockEl.classList.toggle("maximized", !!on);
+      if (expandBtn) {
+        expandBtn.innerHTML = on ? ICO_MIN : ICO_MAX;
+        expandBtn.title = on ? "Restore size (Esc)" : "Maximize chat";
+        expandBtn.setAttribute("aria-label", on ? "Restore chat size" : "Maximize chat");
       }
     };
+    const closeAiDrawer = () => {
+      setAiMaximized(false);
+      state.aiOpen = false;
+      saveState();
+      renderAiFeed();
+    };
+    if (exploreBtn) exploreBtn.onclick = () => { state.aiOpen = true; saveState(); renderAiFeed(); };
+    document.getElementById("btnAiClose").onclick = closeAiDrawer;
+    const backBtn = document.getElementById("btnAiBack");
+    if (backBtn) backBtn.onclick = closeAiDrawer;
+    if (expandBtn) expandBtn.onclick = () => {
+      const next = !aiPopEl?.classList.contains("maximized");
+      setAiMaximized(next);
+    };
+    if (aiDockEl) aiDockEl.addEventListener("click", (e) => {
+      if (e.target === aiDockEl && aiDockEl.classList.contains("maximized")) {
+        setAiMaximized(false);
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && aiPopEl?.classList.contains("maximized")) {
+        setAiMaximized(false);
+      }
+    });
     const hideCarried = document.getElementById("btnHideCarried");
     if (hideCarried) hideCarried.onclick = () => {
       document.getElementById("aiCarriedCard")?.classList.add("hidden");
