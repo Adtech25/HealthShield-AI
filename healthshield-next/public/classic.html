@@ -2403,6 +2403,435 @@
     .ob-mem-grid { grid-template-columns: 1fr; }
   }
 
+  /* Screen 3: Plan Customizer, Tenure & Add-Ons Builder */
+  .cz-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 118;
+    background: #F4F6FB;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    animation: fadeUp 0.2s ease both;
+  }
+  .cz-overlay.hidden { display: none; }
+  .cz-stage {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(290px, 345px) 1fr;
+    align-items: start;
+    gap: 24px;
+    max-width: 1020px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 20px 116px;
+  }
+  .cz-left { display: flex; flex-direction: column; gap: 14px; }
+  .cz-right { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .cz-card {
+    background: #FFFFFF;
+    border: 1px solid #EAECEF;
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+  }
+  .cz-buying-lbl {
+    font-size: 11px;
+    color: #6B7280;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .cz-buying-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .cz-plan-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .cz-edit-mem {
+    border: 0;
+    background: transparent;
+    color: #1F181B;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 6px;
+    border-radius: 6px;
+  }
+  .cz-edit-mem:hover { background: #FBEFF4; color: #97144D; }
+  .cz-type-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .cz-pill-seg {
+    display: inline-flex;
+    background: #ECEFF4;
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .cz-pill-seg button {
+    border: 0;
+    background: transparent;
+    color: #4B5563;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .cz-pill-seg button.active {
+    background: #C41634;
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(196, 22, 52, 0.25);
+  }
+  .cz-diff-link {
+    border: 0;
+    background: transparent;
+    color: #C41634;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 2px 0;
+  }
+  .cz-diff-link:hover { text-decoration: underline; }
+  .cz-diff-tip {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #FFF6F7;
+    border: 1px solid #F2CED5;
+    border-radius: 10px;
+    font-size: 11.5px;
+    color: #374151;
+    line-height: 1.45;
+  }
+  .cz-diff-tip.show { display: block; }
+  .cz-freq-sel {
+    width: 100%;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid #E2E6EE;
+    background: #FFFFFF;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1F181B;
+    outline: none;
+    cursor: pointer;
+  }
+  .cz-freq-sel:focus { border-color: #C41634; }
+  .cz-acc-head {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #1F181B;
+    cursor: pointer;
+    text-align: left;
+  }
+  .cz-acc-head svg { transition: transform 0.2s ease; color: #6B7280; }
+  .cz-card.closed .cz-acc-head svg { transform: rotate(180deg); }
+  .cz-acc-body { margin-top: 14px; }
+  .cz-card.closed .cz-acc-body { display: none; }
+  .cz-mem-box {
+    background: #F8F9FC;
+    border: 1px solid #ECEFF4;
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .cz-mem-box + .cz-mem-box { margin-top: 10px; }
+  .cz-mem-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #1F181B;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 8px;
+  }
+  .cz-mem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .cz-mini-field label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #6B7280;
+    margin-bottom: 4px;
+  }
+  .cz-mini-field select, .cz-mini-field input {
+    width: 100%;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid #E2E6EE;
+    background: #FFFFFF;
+    padding: 0 9px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1F181B;
+    outline: none;
+  }
+  .cz-tenure-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .cz-ten-btn {
+    border: 1.5px solid #E6EAF0;
+    background: #F4F6F9;
+    border-radius: 10px;
+    padding: 11px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .cz-ten-btn strong { font-size: 12.5px; color: #1F181B; }
+  .cz-ten-btn span { font-size: 11px; font-weight: 800; color: #0B6B2E; }
+  .cz-ten-btn.active {
+    background: #FFFFFF;
+    border-color: #C41634;
+    box-shadow: 0 0 0 2px rgba(196, 22, 52, 0.12);
+  }
+  .cz-ten-btn.active strong { color: #C41634; }
+  .cz-addon-heading {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #374151;
+    margin: 0 0 2px;
+  }
+  .cz-addon-item {
+    background: #F8F9FB;
+    border: 1px solid #ECEFF4;
+    border-radius: 12px;
+    padding: 14px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .cz-addon-item + .cz-addon-item { margin-top: 10px; }
+  .cz-addon-item.added {
+    background: #FFF7F8;
+    border-color: #E5A9B3;
+  }
+  .cz-addon-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .cz-addon-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #FBEFF4;
+    color: #C41634;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .cz-addon-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #1F181B;
+    line-height: 1.25;
+  }
+  .cz-addon-price {
+    font-size: 11px;
+    font-weight: 700;
+    color: #0D6B57;
+    font-family: var(--mono);
+    margin-top: 2px;
+  }
+  .cz-add-btn {
+    min-width: 78px;
+    height: 32px;
+    border-radius: 7px;
+    border: 1.5px solid #C41634;
+    background: #FFFFFF;
+    color: #C41634;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    flex: none;
+    transition: all 0.15s ease;
+  }
+  .cz-add-btn:hover { background: #FDF2F4; }
+  .cz-add-btn.added {
+    background: #C41634;
+    color: #FFFFFF;
+  }
+  .cz-addon-desc {
+    font-size: 11.5px;
+    color: #4B5563;
+    line-height: 1.48;
+  }
+  .cz-more-covers {
+    margin-top: 12px;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: #C41634;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 4px 0;
+    text-align: center;
+  }
+  .cz-more-covers:hover { text-decoration: underline; }
+  .cz-extra-covers { display: none; margin-top: 10px; }
+  .cz-extra-covers.open { display: block; }
+  /* Fixed Bottom Premium Summary Bar */
+  .cz-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 119;
+    background: #FFFFFF;
+    border-top: 1px solid #E5E7EB;
+    box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.08);
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  .cz-footer-inner {
+    max-width: 1020px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: relative;
+  }
+  .cz-prem-pill {
+    border: 1.5px solid #E6A9B3;
+    background: #FFF6F7;
+    border-radius: 10px;
+    padding: 8px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 215px;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+  }
+  .cz-prem-pill:hover { border-color: #C41634; }
+  .cz-prem-main {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #1F181B;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+  }
+  .cz-prem-caret {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #C41634;
+    color: #FFFFFF;
+    font-size: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cz-prem-day {
+    font-size: 11px;
+    font-weight: 700;
+    color: #374151;
+    margin-top: 2px;
+  }
+  .cz-breakup {
+    display: none;
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 14px);
+    width: 295px;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+    z-index: 125;
+  }
+  .cz-breakup.show { display: block; }
+  .cz-bk-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #374151;
+    padding: 4px 0;
+  }
+  .cz-bk-row.disc { color: #0B6B2E; font-weight: 700; }
+  .cz-bk-row.tot {
+    border-top: 1px solid #ECEFF4;
+    margin-top: 6px;
+    padding-top: 8px;
+    font-weight: 800;
+    color: #1F181B;
+    font-size: 13px;
+  }
+  .cz-fmid {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cz-buy-btn {
+    min-width: 170px;
+    height: 44px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #B8163A 0%, #C41634 100%);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(196, 22, 52, 0.24);
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .cz-buy-btn:hover { background: linear-gradient(90deg, #97144D 0%, #B8163A 100%); transform: translateY(-1px); }
+  @media (max-width: 820px) {
+    .cz-stage { grid-template-columns: 1fr; padding: 16px 14px 128px; }
+    .cz-fmid { display: none; }
+    .cz-prem-pill { min-width: 0; flex: 1; padding: 7px 10px; }
+    .cz-buy-btn { min-width: 122px; padding: 0 14px; font-size: 13px; }
+    .cz-breakup { width: min(295px, calc(100vw - 28px)); }
+  }
+
   /* Print styles for clean Summary Report */
   @media print {
     .sidebar, .ai-dock, .header-actions, .step-rail, .toast, .modal-backdrop { display: none !important; }
@@ -2641,6 +3070,57 @@
 
         <button type="button" class="ob-skip" id="btnObBack" style="margin-top:10px;">← Change family members</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Screen 3: Plan Customizer, Policy Tenure & Add-Ons Builder -->
+<div class="cz-overlay hidden" id="customizeOverlay" role="dialog" aria-label="Customize Health Insurance Plan">
+  <div class="ob-topbar">
+    <div class="ob-accent-row">
+      <div class="ob-brand-box">
+        <div class="brand-mark" style="width:28px;height:28px;border-radius:8px;box-shadow:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6M12 9v6"/></svg>
+        </div>
+        <span style="font-size:14.5px;font-weight:800;color:#1F181B;letter-spacing:-0.02em;">HealthShield AI</span>
+      </div>
+      <div class="ob-stripe"></div>
+    </div>
+    <div class="ob-subbar" style="flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button type="button" class="btn-ghost" id="btnCzBackCompare" style="padding:4px 10px;font-size:11.5px;border-color:#E5CFD6;color:#97144D;">← Compare all 10 plans</button>
+        <span style="font-weight:700;color:#374151;" class="hide-sm">Customize Cover, Tenure &amp; Add-ons</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <label for="czPlanSwitch" style="font-size:11px;color:#6B7280;font-weight:600;">Plan:</label>
+        <select id="czPlanSwitch" style="height:28px;border-radius:7px;border:1px solid #D9DCE3;padding:0 8px;font-size:11.5px;font-weight:700;color:#1F181B;background:#fff;max-width:210px;"></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="cz-stage" id="czStageBody"></div>
+
+  <div class="cz-footer">
+    <div class="cz-footer-inner">
+      <div class="cz-breakup" id="czBreakupBox"></div>
+      <button type="button" class="cz-prem-pill" id="btnCzBreakup" aria-expanded="false">
+        <span class="cz-prem-main">
+          <span id="czPremMainTxt">Premium ₹ 0 / annum</span>
+          <span class="cz-prem-caret" id="czPremCaret">▾</span>
+        </span>
+        <span class="cz-prem-day" id="czPremDayTxt">Just ₹ 0 / day</span>
+      </button>
+      <div class="cz-fmid">
+        <span class="cz-plan-badge" id="czFootBadge" style="background:#0F766E;">HS</span>
+        <div style="min-width:0;">
+          <div style="font-size:13px;font-weight:800;color:#1F181B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="czFootName">—</div>
+          <div style="font-size:11px;color:#6B7280;display:flex;gap:10px;margin-top:2px;">
+            <span id="czFootSi" style="color:#C41634;font-weight:700;">Cover: ₹15L</span>
+            <span id="czFootTen">Tenure: <b>1 year</b></span>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="cz-buy-btn" id="btnCzBuy">Buy now</button>
     </div>
   </div>
 </div>
@@ -4417,9 +4897,10 @@
         </div>
 
         <div class="pc-actions">
-          <button type="button" class="${isPinned ? "btn-primary" : "btn-ghost"}" style="padding:6px 11px;font-size:11.5px;" data-pin="${esc(pl.id)}">${isPinned ? "✓ Pinned to Compare" : "+ Pin to Compare"}</button>
-          <button type="button" class="btn-health" style="padding:6px 11px;font-size:11.5px;" data-sim-plan="${esc(pl.id)}">🧾 Simulate Bill</button>
-          <button type="button" class="btn-ghost" style="padding:6px 11px;font-size:11.5px;" data-hosp-ins="${esc(pl.id)}">🏥 Hospitals</button>
+          <button type="button" class="btn-primary" style="padding:6px 11px;font-size:11.5px;background:#C41634;border-color:#C41634;" data-customize="${esc(pl.id)}">Customize &amp; Buy</button>
+          <button type="button" class="${isPinned ? "btn-primary" : "btn-ghost"}" style="padding:6px 11px;font-size:11.5px;" data-pin="${esc(pl.id)}">${isPinned ? "✓ Pinned" : "+ Pin"}</button>
+          <button type="button" class="btn-health" style="padding:6px 11px;font-size:11.5px;" data-sim-plan="${esc(pl.id)}">Simulate Bill</button>
+          <button type="button" class="btn-ghost" style="padding:6px 11px;font-size:11.5px;" data-hosp-ins="${esc(pl.id)}">Hospitals</button>
           <button type="button" class="btn-ghost" style="margin-left:auto;padding:6px 11px;font-size:11.5px;" data-expand="${esc(pl.id)}">${isExp ? "Hide X-Ray ▲" : "Details & Score ▼"}</button>
         </div>
 
@@ -5612,6 +6093,12 @@
       };
     });
 
+    document.querySelectorAll("[data-customize]").forEach(el => {
+      el.onclick = () => {
+        if (typeof window.__openCustomizer === "function") window.__openCustomizer(el.dataset.customize);
+      };
+    });
+
     document.querySelectorAll("[data-hosp-ins]").forEach(el => {
       el.onclick = () => {
         state.hospInsurer = el.dataset.hospIns;
@@ -6416,8 +6903,513 @@
       obFinishBtn.textContent = "View plans";
       updateObStep2State();
       closeOnboarding(true);
-      showToast(`Best plans ranked for ${p.city} (${fmtCover(p.coverL)})!`);
+      if (top && typeof window.__openCustomizer === "function") {
+        window.__openCustomizer(top.plan.id, { phone, email, pin, name: nm });
+        showToast(`Customize your #1 match: ${top.plan.insurer} ${top.plan.name}`);
+      } else {
+        showToast(`Best plans ranked for ${p.city} (${fmtCover(p.coverL)})!`);
+      }
     };
+
+    /* =====================================================================
+       Screen 3: Plan Customizer, Policy Tenure & Add-Ons Builder
+       ===================================================================== */
+    const CZ_ADDON_GROUPS = [
+      {
+        id: "wellness",
+        title: "Health & Wellness Monitor",
+        items: [
+          {
+            id: "health_meter",
+            title: "Health Meter+",
+            price: 650,
+            icon: '<path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 7.65l.77.78L12 19.86l7.65-7.65.77-.78a5.4 5.4 0 0 0 0-7.65z"/><polyline points="7 12 10 12 11.5 9 13.5 15 15 12 17 12"/>',
+            desc: "Monitor vitals, stress levels, steps & calories with guided fitness assessments plus AYUSH tele-consultations (Ayurveda, Yoga, Unani, Siddha & Homeopathy)."
+          }
+        ]
+      },
+      {
+        id: "optional",
+        title: "Optional Covers",
+        hasMore: true,
+        items: [
+          {
+            id: "ci_cover",
+            title: "Critical Illness Cover",
+            price: 1850,
+            icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+            desc: "Get a lump-sum payout up to your selected Sum Insured on first diagnosis of listed major critical illnesses (cancer, cardiac, stroke, kidney failure)."
+          },
+          {
+            id: "pa_cover",
+            title: "Personal Accident Cover",
+            price: 750,
+            icon: '<circle cx="12" cy="5" r="2.5"/><path d="M9 20l2-6-3-2 3-4h2l3 4-3 2 2 6"/>',
+            desc: "Protects your family with payout on Accidental Death, Permanent Total Disability and Permanent Partial Disability. Select cover value judiciously."
+          }
+        ],
+        extraItems: [
+          {
+            id: "consumables_shield",
+            title: "Zero Consumables Shield",
+            price: 0,
+            dynamicConsumables: true,
+            icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>',
+            desc: "Covers 68+ hospital non-payables (gloves, syringes, PPE kits, dressings) that typically eat 10–15% of every claim bill out-of-pocket."
+          },
+          {
+            id: "maternity_plus",
+            title: "Maternity & Newborn Booster",
+            price: 3800,
+            icon: '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/>',
+            desc: "Reduces maternity wait and adds newborn baby day-1 coverage, vaccination schedule and delivery complications protection."
+          }
+        ]
+      },
+      {
+        id: "health_addons",
+        title: "Health Add-Ons",
+        items: [
+          {
+            id: "vaccine_cover",
+            title: "Vaccine Cover",
+            price: 490,
+            icon: '<path d="M18 2l4 4"/><path d="M17 7l3-3"/><path d="M19 9L8.7 19.3a1 1 0 0 1-1.4 0l-2.6-2.6a1 1 0 0 1 0-1.4L15 5"/><path d="M9 11l4 4"/><path d="M5 19l-3 3"/>',
+            desc: "Covers vaccination expenses against diseases declared as pandemic or epidemic, applicable on individual basis per policy year."
+          },
+          {
+            id: "tele_opd",
+            title: "Tele-OPD Consultation",
+            price: 1200,
+            icon: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+            desc: "Unlimited tele-consultations with qualified medical practitioners and specialists within the insurer's cashless network."
+          }
+        ]
+      },
+      {
+        id: "enhance",
+        title: "Health Enhance Rider",
+        items: [
+          {
+            id: "infinity_plus",
+            title: "Infinity+ (Unlimited Cover)",
+            price: 2400,
+            icon: '<path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/>',
+            desc: "Upgrades your policy to unlimited restoration once base Sum Insured and bonus enhancements exhaust — safeguards against high-value treatments."
+          },
+          {
+            id: "fit_forward",
+            title: "Fit Forward+ (Wellness Booster)",
+            price: 950,
+            icon: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+            desc: "Earn HealthReturns boosters up to 25%, active-day bonus perks, mindfulness support, and wearable-enabled health tracking."
+          }
+        ]
+      }
+    ];
+
+    const czState = {
+      planId: null,
+      policyType: "floater",
+      freq: "yearly",
+      tenure: 1,
+      gender: "Male",
+      addons: new Set(),
+      closedGroups: new Set(),
+      showMoreCovers: false,
+      showDiffTip: false,
+      breakupOpen: false,
+      contact: { phone: "", email: "", pin: "", name: "" }
+    };
+
+    const czOverlay = document.getElementById("customizeOverlay");
+    const czStageBody = document.getElementById("czStageBody");
+    const czPlanSwitch = document.getElementById("czPlanSwitch");
+    const czBreakupBox = document.getElementById("czBreakupBox");
+
+    const getCzPlan = () => {
+      const hit = lastRanked.find(i => i.plan.id === czState.planId);
+      return hit || lastRanked[0];
+    };
+
+    const calcCzPricing = () => {
+      const item = getCzPlan();
+      if (!item) return { base: 0, addonsTotal: 0, multiDisc: 0, freqFactor: 1, annual: 0, payable: 0, perDay: 0, items: [] };
+      const p = state.profile;
+      const memberCount = p.adults + p.kids + p.parents;
+      const typeMult = czState.policyType === "individual" && memberCount > 1 ? 1.12 : 1.0;
+      const base = Math.round(item.calc.yearly * typeMult);
+      const allAddons = CZ_ADDON_GROUPS.flatMap(g => [...g.items, ...(g.extraItems || [])]);
+      const addonItems = [];
+      let addonsTotal = 0;
+      for (const a of allAddons) {
+        if (!czState.addons.has(a.id)) continue;
+        let cost = a.price;
+        if (a.dynamicConsumables) {
+          cost = item.plan.consumablesIncluded ? 0 : Math.round(base * 0.10);
+        }
+        addonsTotal += cost;
+        addonItems.push({ title: a.title, cost });
+      }
+      const annualRaw = base + addonsTotal;
+      const discPct = czState.tenure === 3 ? 0.10 : czState.tenure === 2 ? 0.075 : 0;
+      const multiDisc = Math.round(annualRaw * discPct);
+      const freqMap = { yearly: [1, 1, "annum"], half: [2, 1.02, "half-yr"], quarterly: [4, 1.04, "quarter"], monthly: [12, 1.05, "month"] };
+      const [div, freqMult, freqLbl] = freqMap[czState.freq] || freqMap.yearly;
+      const annualNet = Math.max(0, annualRaw - multiDisc);
+      const payablePerPeriod = Math.round((annualNet * freqMult) / div);
+      const perDay = Math.round(annualNet / 365);
+      return { base, addonsTotal, multiDisc, discPct, annualRaw, annualNet, payablePerPeriod, freqLbl, perDay, addonItems, item };
+    };
+
+    const czMemberSummary = () => {
+      const p = state.profile;
+      const parts = [];
+      if (p.adults >= 1) parts.push("Self");
+      if (p.adults >= 2) parts.push("Spouse");
+      if (p.kids > 0) parts.push(`${p.kids} Kid${p.kids > 1 ? "s" : ""}`);
+      if (p.parents > 0) parts.push(`${p.parents} Parent${p.parents > 1 ? "s" : ""}`);
+      return parts.join(" + ") || "Self";
+    };
+
+    const updateCzFooter = () => {
+      const pr = calcCzPricing();
+      if (!pr.item) return;
+      const pl = pr.item.plan;
+      const mainTxt = document.getElementById("czPremMainTxt");
+      const dayTxt = document.getElementById("czPremDayTxt");
+      const fBadge = document.getElementById("czFootBadge");
+      const fName = document.getElementById("czFootName");
+      const fSi = document.getElementById("czFootSi");
+      const fTen = document.getElementById("czFootTen");
+      if (mainTxt) mainTxt.textContent = `Premium ${fmtINR(pr.payablePerPeriod)} / ${pr.freqLbl}`;
+      if (dayTxt) dayTxt.textContent = `Just ₹ ${pr.perDay.toLocaleString("en-IN")} / day`;
+      if (fBadge) { fBadge.textContent = pl.short; fBadge.style.background = pl.color; }
+      if (fName) fName.textContent = `${pl.insurer} ${pl.name}`;
+      if (fSi) fSi.textContent = `Cover: ${fmtCover(state.profile.coverL)}`;
+      if (fTen) fTen.innerHTML = `Tenure: <b>${czState.tenure} year${czState.tenure > 1 ? "s" : ""}</b>${pr.discPct ? ` (${(pr.discPct * 100).toFixed(pr.discPct === 0.075 ? 1 : 0)}% Off)` : ""}`;
+      if (czBreakupBox) {
+        czBreakupBox.classList.toggle("show", czState.breakupOpen);
+        czBreakupBox.innerHTML = `
+          <div style="font-size:12px;font-weight:800;color:#1F181B;margin-bottom:6px;">Annual Premium Breakup</div>
+          <div class="cz-bk-row"><span>Base Plan (${fmtCover(state.profile.coverL)})</span><strong class="mono">${fmtINR(pr.base)}</strong></div>
+          ${pr.addonItems.map(a => `<div class="cz-bk-row"><span>+ ${esc(a.title)}</span><strong class="mono">${a.cost === 0 ? "Included" : fmtINR(a.cost)}</strong></div>`).join("")}
+          ${pr.multiDisc > 0 ? `<div class="cz-bk-row disc"><span>${czState.tenure}-yr Tenure Discount</span><span class="mono">− ${fmtINR(pr.multiDisc)}</span></div>` : ""}
+          <div class="cz-bk-row tot"><span>Total / year*</span><span class="mono">${fmtINR(pr.annualNet)}</span></div>
+          <div style="font-size:10px;color:#6B7280;margin-top:6px;">Est. incl. sample loading. Final quote verified on insurer portal before payment.</div>
+        `;
+      }
+      const caret = document.getElementById("czPremCaret");
+      if (caret) caret.textContent = czState.breakupOpen ? "▴" : "▾";
+    };
+
+    const renderCzAddonCard = (a, baseItem) => {
+      const added = czState.addons.has(a.id);
+      const dispPrice = a.dynamicConsumables
+        ? (baseItem.plan.consumablesIncluded ? "Included Free" : `+ ${fmtINR(Math.round(baseItem.calc.yearly * 0.10))}/yr`)
+        : `+ ${fmtINR(a.price)}/yr`;
+      return `
+        <div class="cz-addon-item ${added ? "added" : ""}">
+          <div class="cz-addon-top">
+            <div style="display:flex;align-items:flex-start;gap:10px;min-width:0;">
+              <span class="cz-addon-ico">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${a.icon}</svg>
+              </span>
+              <div style="min-width:0;">
+                <div class="cz-addon-title">${esc(a.title)}</div>
+                <div class="cz-addon-price">${dispPrice}</div>
+              </div>
+            </div>
+            <button type="button" class="cz-add-btn ${added ? "added" : ""}" data-cz-addon="${a.id}">${added ? "Added ✓" : "Add +"}</button>
+          </div>
+          <div class="cz-addon-desc">${esc(a.desc)}</div>
+        </div>
+      `;
+    };
+
+    const renderCustomizer = () => {
+      if (!czStageBody) return;
+      const item = getCzPlan();
+      if (!item) return;
+      const pl = item.plan;
+      if (czPlanSwitch) {
+        czPlanSwitch.innerHTML = lastRanked.map(i => `<option value="${esc(i.plan.id)}" ${i.plan.id === pl.id ? "selected" : ""}>${esc(i.plan.insurer)} ${esc(i.plan.name)} (${i.score})</option>`).join("");
+      }
+      const p = state.profile;
+      const siOpts = [5, 10, 15, 20, 25, 50, 100];
+      const memberRows = [];
+      memberRows.push({ key: "self", title: "SELF", age: p.age });
+      if (p.adults >= 2) memberRows.push({ key: "spouse", title: "SPOUSE", age: Math.max(18, p.age - 2) });
+      if (p.parents >= 1) memberRows.push({ key: "father", title: "SENIOR PARENT 1", age: p.parentAge });
+      if (p.parents >= 2) memberRows.push({ key: "mother", title: "SENIOR PARENT 2", age: Math.max(45, p.parentAge - 3) });
+
+      czStageBody.innerHTML = `
+        <div class="cz-left">
+          <div class="cz-card">
+            <div class="cz-buying-lbl">You are buying</div>
+            <div class="cz-buying-row">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <span class="cz-plan-badge" style="background:${esc(pl.color)};">${esc(pl.short)}</span>
+                <div style="min-width:0;">
+                  <div style="font-size:13.5px;font-weight:800;color:#1F181B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(pl.name)}</div>
+                  <div style="font-size:11px;color:#6B7280;font-weight:600;">${esc(pl.insurer)} · Score ${item.score}/100</div>
+                </div>
+              </div>
+              <button type="button" class="cz-edit-mem" id="btnCzEditMem" title="Change family members">
+                <span style="color:#6B7280;font-weight:500;">Insuring</span> <b>${esc(czMemberSummary())}</b>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="cz-card">
+            <div class="cz-type-row">
+              <div class="cz-pill-seg" role="tablist">
+                <button type="button" data-cz-type="floater" class="${czState.policyType === "floater" ? "active" : ""}">Family floater</button>
+                <button type="button" data-cz-type="individual" class="${czState.policyType === "individual" ? "active" : ""}">Multi-individual</button>
+              </div>
+              <button type="button" class="cz-diff-link" id="btnCzDiff">What's the difference?</button>
+            </div>
+            <div class="cz-diff-tip ${czState.showDiffTip ? "show" : ""}" id="czDiffTip">
+              <b>Family Floater:</b> One shared Sum Insured for everyone — usually cheaper for young families.<br/>
+              <b>Multi-Individual:</b> Each member gets a separate full Sum Insured (ideal when covering senior parents so one claim doesn't drain everyone's cover).
+            </div>
+            <div style="margin-top:12px;">
+              <label for="czFreqSel" style="display:block;font-size:10.5px;font-weight:700;color:#6B7280;margin-bottom:5px;">Premium Frequency</label>
+              <select class="cz-freq-sel" id="czFreqSel">
+                <option value="yearly" ${czState.freq === "yearly" ? "selected" : ""}>Yearly</option>
+                <option value="half" ${czState.freq === "half" ? "selected" : ""}>Half-Yearly (+2%)</option>
+                <option value="quarterly" ${czState.freq === "quarterly" ? "selected" : ""}>Quarterly (+4%)</option>
+                <option value="monthly" ${czState.freq === "monthly" ? "selected" : ""}>Monthly (+5%)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cz-card ${czState.closedGroups.has("members") ? "closed" : ""}">
+            <button type="button" class="cz-acc-head" data-cz-acc="members">
+              <span>Members Details</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>
+            </button>
+            <div class="cz-acc-body">
+              ${memberRows.map((m, idx) => `
+                <div class="cz-mem-box">
+                  <div class="cz-mem-title">${esc(m.title)}</div>
+                  ${idx === 0 || czState.policyType === "individual" ? `
+                    <div class="cz-mini-field">
+                      <label>Sum Insured</label>
+                      <select id="${idx === 0 ? "czCoverSel" : ""}" ${idx === 0 ? "" : "disabled"}>
+                        ${siOpts.map(l => `<option value="${l}" ${p.coverL === l ? "selected" : ""}>${fmtCover(l)}</option>`).join("")}
+                      </select>
+                    </div>
+                  ` : `<div style="font-size:11px;color:#6B7280;">Shared ${fmtCover(p.coverL)} floater cover</div>`}
+                  <div class="cz-mem-grid">
+                    <div class="cz-mini-field">
+                      <label>Age</label>
+                      <input type="number" min="18" max="85" value="${m.age}" data-cz-age="${m.key}" />
+                    </div>
+                    <div class="cz-mini-field">
+                      <label>Gender</label>
+                      <select id="${idx === 0 ? "czGenderSel" : ""}">
+                        <option value="Male" ${czState.gender === "Male" ? "selected" : ""}>Male</option>
+                        <option value="Female" ${czState.gender === "Female" ? "selected" : ""}>Female</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="cz-card">
+            <div style="font-size:13.5px;font-weight:800;color:#1F181B;">Select Policy Tenure</div>
+            <div class="cz-tenure-grid">
+              <button type="button" class="cz-ten-btn ${czState.tenure === 1 ? "active" : ""}" data-cz-ten="1">
+                <strong>1 year</strong>
+                <span style="color:#6B7280;font-weight:600;">Standard</span>
+              </button>
+              <button type="button" class="cz-ten-btn ${czState.tenure === 2 ? "active" : ""}" data-cz-ten="2">
+                <strong>2 years</strong>
+                <span>7.5% Off</span>
+              </button>
+              <button type="button" class="cz-ten-btn ${czState.tenure === 3 ? "active" : ""}" data-cz-ten="3">
+                <strong>3 years</strong>
+                <span>10% Off</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cz-right">
+          <p class="cz-addon-heading">Select from any of the Add-ons below</p>
+          ${CZ_ADDON_GROUPS.map(g => `
+            <div class="cz-card ${czState.closedGroups.has(g.id) ? "closed" : ""}">
+              <button type="button" class="cz-acc-head" data-cz-acc="${g.id}">
+                <span>${esc(g.title)}</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>
+              </button>
+              <div class="cz-acc-body">
+                ${g.items.map(a => renderCzAddonCard(a, item)).join("")}
+                ${g.extraItems ? `
+                  <div class="cz-extra-covers ${czState.showMoreCovers ? "open" : ""}">
+                    ${g.extraItems.map(a => renderCzAddonCard(a, item)).join("")}
+                  </div>
+                  <button type="button" class="cz-more-covers" id="btnCzMoreCovers">${czState.showMoreCovers ? "Hide extra Covers <<" : "Click to view more Covers >>"}</button>
+                ` : ""}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      // Bind interactive controls inside customizer stage
+      czStageBody.querySelectorAll("[data-cz-acc]").forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.czAcc;
+          if (czState.closedGroups.has(id)) czState.closedGroups.delete(id);
+          else czState.closedGroups.add(id);
+          btn.closest(".cz-card")?.classList.toggle("closed");
+        };
+      });
+      czStageBody.querySelectorAll("[data-cz-type]").forEach(btn => {
+        btn.onclick = () => {
+          czState.policyType = btn.dataset.czType;
+          renderCustomizer();
+        };
+      });
+      czStageBody.querySelectorAll("[data-cz-ten]").forEach(btn => {
+        btn.onclick = () => {
+          czState.tenure = Number(btn.dataset.czTen) || 1;
+          renderCustomizer();
+        };
+      });
+      czStageBody.querySelectorAll("[data-cz-addon]").forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.czAddon;
+          if (czState.addons.has(id)) czState.addons.delete(id);
+          else czState.addons.add(id);
+          if (id === "consumables_shield") {
+            state.profile.riders.consumables = czState.addons.has(id);
+            saveState();
+            renderAll();
+          }
+          renderCustomizer();
+        };
+      });
+      const diffBtn = document.getElementById("btnCzDiff");
+      if (diffBtn) diffBtn.onclick = () => {
+        czState.showDiffTip = !czState.showDiffTip;
+        document.getElementById("czDiffTip")?.classList.toggle("show", czState.showDiffTip);
+      };
+      const freqSel = document.getElementById("czFreqSel");
+      if (freqSel) freqSel.onchange = () => { czState.freq = freqSel.value; updateCzFooter(); };
+      const coverSel = document.getElementById("czCoverSel");
+      if (coverSel) coverSel.onchange = () => {
+        state.profile.coverL = Number(coverSel.value) || 15;
+        saveState();
+        renderAll();
+        renderCustomizer();
+      };
+      const genderSel = document.getElementById("czGenderSel");
+      if (genderSel) genderSel.onchange = () => { czState.gender = genderSel.value; };
+      czStageBody.querySelectorAll("[data-cz-age]").forEach(inp => {
+        inp.onchange = () => {
+          const v = clamp(Number(inp.value) || 30, 18, 85);
+          if (inp.dataset.czAge === "self") state.profile.age = v;
+          if (inp.dataset.czAge === "father") state.profile.parentAge = v;
+          saveState();
+          renderAll();
+          renderCustomizer();
+        };
+      });
+      const moreCoversBtn = document.getElementById("btnCzMoreCovers");
+      if (moreCoversBtn) moreCoversBtn.onclick = () => {
+        czState.showMoreCovers = !czState.showMoreCovers;
+        renderCustomizer();
+      };
+      const editMemBtn = document.getElementById("btnCzEditMem");
+      if (editMemBtn) editMemBtn.onclick = () => {
+        czOverlay?.classList.add("hidden");
+        openOnboarding();
+      };
+      updateCzFooter();
+    };
+
+    const openCustomizer = (planId, contact) => {
+      if (!czOverlay) return;
+      czState.planId = planId || (lastRanked[0]?.plan.id ?? null);
+      if (contact) czState.contact = { ...czState.contact, ...contact };
+      czState.breakupOpen = false;
+      if (state.profile.riders?.consumables) czState.addons.add("consumables_shield");
+      czOverlay.classList.remove("hidden");
+      czOverlay.scrollTop = 0;
+      renderCustomizer();
+    };
+    window.__openCustomizer = openCustomizer;
+
+    const closeCustomizer = () => {
+      if (czOverlay) czOverlay.classList.add("hidden");
+      czState.breakupOpen = false;
+    };
+
+    if (czPlanSwitch) czPlanSwitch.onchange = () => { czState.planId = czPlanSwitch.value; renderCustomizer(); };
+    document.getElementById("btnCzBackCompare")?.addEventListener("click", () => {
+      closeCustomizer();
+      gotoStep("compare");
+    });
+    document.getElementById("btnCzBreakup")?.addEventListener("click", () => {
+      czState.breakupOpen = !czState.breakupOpen;
+      updateCzFooter();
+    });
+    document.getElementById("btnCzBuy")?.addEventListener("click", () => {
+      const pr = calcCzPricing();
+      if (!pr.item) return;
+      const pl = pr.item.plan;
+      const buyBtn = document.getElementById("btnCzBuy");
+      if (buyBtn) { buyBtn.disabled = true; buyBtn.textContent = "Saving proposal…"; }
+      const addonNames = pr.addonItems.map(a => a.title).join(", ") || "None";
+      const slotNote = `Buy Now · ${czState.policyType === "floater" ? "Floater" : "Individual"} · ${czState.tenure}yr · ${czState.freq} · Add-ons: ${addonNames}`;
+      const nm = czState.contact.name || state.profile.name || `PIN ${state.hospPin || "NA"} Buyer`;
+      const phone = czState.contact.phone ? "+91 " + czState.contact.phone : "Not shared";
+      const email = czState.contact.email || "";
+
+      if (location.protocol.startsWith("http")) {
+        fetch("/api/leads", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: nm,
+            phone,
+            email,
+            slot: slotNote,
+            profile: { ...state.profile, pincode: state.hospPin || "" },
+            topPlan: `${pl.insurer} ${pl.name}`,
+            estYearlyINR: pr.annualNet
+          })
+        }).catch(() => {});
+      }
+      try {
+        const prev = JSON.parse(localStorage.getItem("hs_saved_leads") || "[]");
+        prev.unshift({
+          refId: "HS-" + Date.now().toString(36).toUpperCase(),
+          name: nm,
+          phone,
+          email,
+          slot: slotNote,
+          destination: "webhook",
+          topPlan: `${pl.insurer} ${pl.name}`,
+          estYearlyINR: pr.annualNet,
+          at: new Date().toISOString()
+        });
+        localStorage.setItem("hs_saved_leads", JSON.stringify(prev.slice(0, 20)));
+      } catch (_) {}
+
+      if (buyBtn) { buyBtn.disabled = false; buyBtn.textContent = "Buy now"; }
+      closeCustomizer();
+      state.pins = [pl.id, ...state.pins.filter(x => x !== pl.id)].slice(0, 3);
+      saveState();
+      gotoStep("compare");
+      showToast(`Proposal saved! ${pl.insurer} ${pl.name} · ${fmtINR(pr.annualNet)}/yr (${czState.tenure}yr)`);
+    });
 
     const reopenBtn = document.getElementById("btnReopenOb");
     if (reopenBtn) reopenBtn.onclick = openOnboarding;
