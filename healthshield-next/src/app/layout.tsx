@@ -4,7 +4,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "HealthShield AI — Conversational Health Insurance Advisor",
   description:
-    "Next.js + Gemini 2.5 Flash real-time health insurance intake agent with live auto-filling profile, 10-plan comparator, Policy X-Ray, Bill Simulator, Cashless Hospitals & Sec 80D calculator."
+    "Next.js + Gemini 2.5 Flash real-time health insurance intake agent with live auto-filling profile, 10-plan comparator, Policy X-Ray, Bill Simulator, Cashless Hospitals & Sec 80D calculator.",
+  icons: {
+    icon: "/favicon.svg",
+    apple: "/favicon.svg"
+  }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
