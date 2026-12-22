@@ -12,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1
     },
     {
+      url: `${SITE_URL}/viewplans`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.95
+    },
+    {
       url: `${SITE_URL}/enterprise`,
       lastModified: now,
       changeFrequency: "weekly",

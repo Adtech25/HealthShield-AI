@@ -204,13 +204,13 @@ export interface ChatMessage {
   role: "user" | "assistant";
   content: string;
   filledFields?: string[];
-  source?: "gemini" | "local-fallback";
+  source?: "gemini" | "groq" | "local-fallback";
   actions?: ChatAction[];
   suggestions?: string[];
 }
 
 export type StreamEvent =
-  | { type: "meta"; source: "gemini" | "local-fallback"; model?: string }
+  | { type: "meta"; source: "gemini" | "groq" | "local-fallback"; model?: string }
   | { type: "patch"; patch: ProfilePatch; filledFields: string[]; navigate?: StepId; pinIds?: string[] }
   | { type: "delta"; text: string }
   | { type: "suggestions"; items: string[]; actions?: ChatAction[] }

@@ -10,7 +10,7 @@ interface Props {
   profile: HealthProfile;
   confirmedKeys: Set<string>;
   isStreaming: boolean;
-  llmSource: "gemini" | "local-fallback";
+  llmSource: "gemini" | "groq" | "local-fallback";
   onSend: (text: string) => void;
   onAction: (action: ChatAction) => void;
   onLangChange: (lang: LangCode) => void;
@@ -189,13 +189,13 @@ export function IntakeChatPanel({
               Advisory Copilot
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
-                  llmSource === "gemini" ? "bg-[#059669]" : "bg-[#0F766E]"
+                  llmSource === "gemini" ? "bg-[#059669]" : llmSource === "groq" ? "bg-[#D97706]" : "bg-[#0F766E]"
                 }`}
-                title={llmSource === "gemini" ? "Gemini 2.5 Flash Live" : "Local Auto-Fill Mode"}
+                title={llmSource === "gemini" ? "Gemini 2.5 Flash Live" : llmSource === "groq" ? "Groq Llama 3.3 Fallback Live" : "Local Auto-Fill Mode"}
               />
             </div>
             <div className="text-[10.5px] text-[#64748B] leading-none mt-0.5">
-              {llmSource === "gemini" ? "Gemini 2.5 Flash · Live" : "Smart Intake · Auto-fill"}
+              {llmSource === "gemini" ? "Gemini 2.5 Flash · Live" : llmSource === "groq" ? "Groq Llama 3.3 · Fallback" : "Smart Intake · Auto-fill"}
             </div>
           </div>
         </div>

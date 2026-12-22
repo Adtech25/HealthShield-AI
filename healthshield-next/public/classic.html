@@ -3315,7 +3315,7 @@
         <div class="ai-pop-feed" id="aiFeed"></div>
 
         <div class="ai-quick-row">
-          <button type="button" class="ai-chip-btn" data-prompt="Compare top 3 plans for my profile">View plans</button>
+          <button type="button" class="ai-chip-btn" id="btnAiViewPlans" title="Open full View Plans page">View plans ↗</button>
           <button type="button" class="ai-chip-btn" data-prompt="Which plan do you recommend for my family?">Recommend a plan</button>
           <button type="button" class="ai-chip-btn" data-prompt="HDFC vs Niva Bupa compare karo">HDFC vs Niva?</button>
           <button type="button" class="ai-chip-btn" data-prompt="Room rent cap se kitna loss hota hai?">Room rent trap?</button>
@@ -6600,6 +6600,31 @@
     document.querySelectorAll("[data-prompt]").forEach(b => {
       b.onclick = () => askAI(b.dataset.prompt);
     });
+    const aiViewPlansBtn = document.getElementById("btnAiViewPlans");
+    if (aiViewPlansBtn) aiViewPlansBtn.onclick = () => {
+      const p = state.profile;
+      const qs = new URLSearchParams({
+        city: p.city || "Delhi NCR",
+        age: String(p.age || 30),
+        adults: String(p.adults || 1),
+        kids: String(p.kids || 0),
+        parents: String(p.parents || 0),
+        parentAge: String(p.parentAge || 62),
+        cover: String(p.coverL || 15),
+        name: p.name || ""
+      });
+      if (location.protocol.startsWith("http")) {
+        window.location.href = "/viewplans?" + qs.toString();
+      } else {
+        setAiMaximized(false);
+        state.aiOpen = false;
+        document.getElementById("onboardingOverlay")?.classList.add("hidden");
+        document.getElementById("customizeOverlay")?.classList.add("hidden");
+        document.body.classList.remove("overlay-open");
+        gotoStep("compare");
+        renderAiFeed();
+      }
+    };
     document.getElementById("aiFeed").onclick = e => {
       const btn = e.target.closest("[data-ai-act]");
       if (!btn) return;
@@ -7510,11 +7535,23 @@
     const mmReopen = document.getElementById("mmOpenOnboarding");
     if (mmReopen) mmReopen.onclick = () => { closeMobileMenu(); openOnboarding(); };
 
-    // Always start fresh page loads on Step 1 ("Who do you want to insure?")
-    // unless ?view=dashboard is explicitly requested.
+    // Support direct links from /viewplans (?customize=<id> or ?view=dashboard&step=...&plan=...)
     const urlParams = new URLSearchParams(location.search);
-    if (urlParams.get("view") === "dashboard") closeOnboarding(false);
-    else openOnboarding();
+    const czParam = urlParams.get("customize");
+    const stepParam = urlParams.get("step");
+    const planParam = urlParams.get("plan");
+    if (czParam) {
+      closeOnboarding(true);
+      setTimeout(() => {
+        if (typeof window.__openCustomizer === "function") window.__openCustomizer(czParam);
+      }, 60);
+    } else if (urlParams.get("view") === "dashboard") {
+      if (planParam && stepParam === "simulator") state.simSelectedPlan = planParam;
+      if (stepParam) gotoStep(stepParam);
+      closeOnboarding(false);
+    } else {
+      openOnboarding();
+    }
   }
 
   /* Single-place white-label branding config (authorized teams update only here) */

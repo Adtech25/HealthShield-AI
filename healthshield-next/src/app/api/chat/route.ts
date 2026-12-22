@@ -167,6 +167,113 @@ ${JSON.stringify(ranked, null, 2)}
 Available Plan IDs: ${CATALOG.plans.map((p) => `${p.id} (${p.insurer} ${p.name})`).join(", ")}`;
 }
 
+async function tryGroqFallback(
+  controller: ReadableStreamDefaultController<Uint8Array>,
+  message: string,
+  history: { role: "user" | "assistant"; content: string }[] | undefined,
+  profile: HealthProfile,
+  riders: RiderId[],
+  currentStep: string
+): Promise<boolean> {
+  const groqKey = process.env.GROQ_API_KEY?.trim() || "";
+  if (!groqKey) return false;
+  const groqModel = process.env.GROQ_MODEL?.trim() || "llama-3.3-70b-versatile";
+
+  const local = extractProfileLocally(message, profile, riders);
+  const updatedProfile: HealthProfile = {
+    ...profile,
+    ...local.patch,
+    peds: local.patch.peds || profile.peds
+  };
+  const updatedRiders: RiderId[] = local.patch.riders || riders;
+  const sysPrompt = buildSystemInstruction(updatedProfile, updatedRiders, local.navigate || currentStep);
+
+  try {
+    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${groqKey}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        model: groqModel,
+        temperature: 0.35,
+        max_tokens: 420,
+        stream: true,
+        messages: [
+          { role: "system", content: sysPrompt },
+          ...(history || []).map((m) => ({ role: m.role, content: m.content })),
+          { role: "user", content: message }
+        ]
+      })
+    });
+
+    if (!res.ok || !res.body) {
+      console.error("Groq HTTP fallback error:", res.status);
+      return false;
+    }
+
+    controller.enqueue(encodeEvent({ type: "meta", source: "groq", model: groqModel }));
+    if (local.filledFields.length || local.navigate || local.pinIds) {
+      controller.enqueue(
+        encodeEvent({
+          type: "patch",
+          patch: local.patch,
+          filledFields: local.filledFields,
+          navigate: local.navigate,
+          pinIds: local.pinIds
+        })
+      );
+    }
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = "";
+    let streamedAny = false;
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      const lines = buf.split("\n");
+      buf = lines.pop() || "";
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line.startsWith("data:")) continue;
+        const payload = line.slice(5).trim();
+        if (payload === "[DONE]") continue;
+        try {
+          const parsed = JSON.parse(payload) as {
+            choices?: { delta?: { content?: string } }[];
+          };
+          const delta = parsed.choices?.[0]?.delta?.content;
+          if (delta) {
+            streamedAny = true;
+            controller.enqueue(encodeEvent({ type: "delta", text: delta }));
+          }
+        } catch {
+          // skip malformed SSE chunk
+        }
+      }
+    }
+
+    if (!streamedAny) return false;
+
+    controller.enqueue(
+      encodeEvent({
+        type: "suggestions",
+        items: local.suggestions,
+        actions: local.actions
+      })
+    );
+    controller.enqueue(encodeEvent({ type: "done" }));
+    return true;
+  } catch (err) {
+    console.error("Groq fallback error:", err);
+    return false;
+  }
+}
+
 async function streamLocalFallback(
   controller: ReadableStreamDefaultController<Uint8Array>,
   message: string,
@@ -223,7 +330,17 @@ export async function POST(req: NextRequest) {
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       if (!apiKey) {
-        await streamLocalFallback(controller, body.message, body.profile, body.riders);
+        const groqOk = await tryGroqFallback(
+          controller,
+          body.message,
+          body.history,
+          body.profile,
+          body.riders,
+          body.currentStep || "advisor"
+        );
+        if (!groqOk) {
+          await streamLocalFallback(controller, body.message, body.profile, body.riders);
+        }
         controller.close();
         return;
       }
@@ -339,7 +456,17 @@ export async function POST(req: NextRequest) {
         controller.enqueue(encodeEvent({ type: "done" }));
       } catch (err) {
         console.error("Gemini proxy fallback:", err);
-        await streamLocalFallback(controller, body.message, body.profile, body.riders);
+        const groqOk = await tryGroqFallback(
+          controller,
+          body.message,
+          body.history,
+          body.profile,
+          body.riders,
+          body.currentStep || "advisor"
+        );
+        if (!groqOk) {
+          await streamLocalFallback(controller, body.message, body.profile, body.riders);
+        }
       } finally {
         controller.close();
       }

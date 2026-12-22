@@ -79,7 +79,7 @@ export function HealthShieldApp() {
   const [pins, setPins] = useState<string[]>([]);
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MSG]);
   const [isStreaming, setIsStreaming] = useState(false);
-  const [llmSource, setLlmSource] = useState<"gemini" | "local-fallback">("local-fallback");
+  const [llmSource, setLlmSource] = useState<"gemini" | "groq" | "local-fallback">("local-fallback");
   const [flashedFields, setFlashedFields] = useState<Set<string>>(new Set());
   const [mobileChatOpen, setMobileChatOpen] = useState(false);
   const [compareOpen, setCompareOpen] = useState(false);
