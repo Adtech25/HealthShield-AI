@@ -7448,9 +7448,11 @@
     const mmReopen = document.getElementById("mmOpenOnboarding");
     if (mmReopen) mmReopen.onclick = () => { closeMobileMenu(); openOnboarding(); };
 
-    // Show onboarding first screen automatically for first-time visitors!
-    if (!state.onboarded) openOnboarding();
-    else closeOnboarding(false);
+    // Always start fresh page loads on Step 1 ("Who do you want to insure?")
+    // unless ?view=dashboard is explicitly requested.
+    const urlParams = new URLSearchParams(location.search);
+    if (urlParams.get("view") === "dashboard") closeOnboarding(false);
+    else openOnboarding();
   }
 
   /* Single-place white-label branding config (authorized teams update only here) */
