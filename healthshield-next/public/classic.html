@@ -2102,13 +2102,13 @@
   .ob-stage {
     flex: 1;
     display: grid;
-    grid-template-columns: 1fr minmax(340px, 460px);
+    grid-template-columns: 1fr minmax(380px, 510px);
     align-items: center;
-    gap: 48px;
-    max-width: 1080px;
+    gap: 44px;
+    max-width: 1120px;
     width: 100%;
     margin: 0 auto;
-    padding: 36px 28px 48px;
+    padding: 34px 24px 48px;
   }
   .ob-illus-wrap {
     display: flex;
@@ -2125,7 +2125,7 @@
     background: #FFFFFF;
     border: 1px solid #ECEFF5;
     border-radius: 18px;
-    padding: 30px 28px 26px;
+    padding: 26px 22px 24px;
     box-shadow: 0 14px 40px rgba(15, 23, 42, 0.06);
   }
   .ob-card-brand {
@@ -2183,6 +2183,8 @@
     background: #FBEFF4;
     border-color: #97144D;
     color: #7A0E3D;
+    padding: 8px 9px;
+    gap: 6px;
     box-shadow: 0 4px 12px rgba(151, 20, 77, 0.12);
   }
   .ob-mem-ico {
@@ -2203,12 +2205,12 @@
   }
   .ob-mem-lbl { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ob-age-inp {
-    width: 72px;
+    width: 58px;
     height: 28px;
     border-radius: 999px;
     border: 1px solid #E5CFD6;
     background: #FFFFFF;
-    padding: 0 9px;
+    padding: 0 6px;
     font-size: 11px;
     font-weight: 600;
     color: #1F181B;
@@ -7572,6 +7574,10 @@
      11. BOOT: LOAD EXTERNAL ./health-plans.json IF SERVED OVER HTTP/HTTPS
      ========================================================================= */
   async function boot() {
+    // Always start fresh loads with the AI drawer cleanly collapsed
+    // (chat history stays saved in localStorage).
+    state.aiOpen = false;
+    saveState();
     applyBrandConfig();
     bindStaticEvents();
     renderAll();

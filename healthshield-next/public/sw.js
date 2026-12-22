@@ -1,5 +1,5 @@
-// Lightweight offline-safe Service Worker for HealthShield AI PWA
-const CACHE_NAME = "healthshield-ai-v1";
+// Lightweight offline-safe Service Worker for AarogyaMax Capital PWA
+const CACHE_NAME = "aarogyamax-v2";
 const SHELL_ASSETS = [
   "/",
   "/classic.html",
@@ -33,10 +33,11 @@ self.addEventListener("fetch", (event) => {
   // Never cache live API routes
   if (url.pathname.startsWith("/api/") || url.pathname === "/og") return;
 
+  const isHtmlNav = req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
   event.respondWith(
-    fetch(req)
+    fetch(isHtmlNav ? new Request(req, { cache: "no-store" }) : req)
       .then((res) => {
-        if (res && res.ok && url.origin === self.location.origin) {
+        if (res && res.ok && url.origin === self.location.origin && !isHtmlNav) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
         }
