@@ -1980,6 +1980,429 @@
     .opt-bar-row { grid-template-columns: 100px 1fr 68px; font-size: 11px; }
   }
 
+  /* First Screen Onboarding Overlay ("Who do you want to insure?") */
+  .ob-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: #F4F6FB;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    animation: fadeUp 0.22s ease both;
+  }
+  .ob-overlay.hidden { display: none; }
+  .ob-topbar {
+    flex: none;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E6EAF2;
+  }
+  .ob-accent-row {
+    display: flex;
+    align-items: stretch;
+    height: 44px;
+  }
+  .ob-brand-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 22px;
+    background: #FFFFFF;
+    flex: none;
+  }
+  .ob-stripe {
+    flex: 1;
+    background: linear-gradient(90deg, #97144D 0%, #B8163A 55%, #0D6B57 100%);
+  }
+  .ob-subbar {
+    padding: 7px 22px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #97144D;
+    background: #FFFFFF;
+    border-top: 1px solid #F1ECEF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .ob-stage {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr minmax(340px, 460px);
+    align-items: center;
+    gap: 48px;
+    max-width: 1080px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 36px 28px 48px;
+  }
+  .ob-illus-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .ob-illus-wrap svg {
+    width: min(410px, 100%);
+    height: auto;
+    display: block;
+  }
+  .ob-card {
+    background: #FFFFFF;
+    border: 1px solid #ECEFF5;
+    border-radius: 18px;
+    padding: 30px 28px 26px;
+    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.06);
+  }
+  .ob-card-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid #97144D;
+    margin-bottom: 22px;
+  }
+  .ob-card-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #97144D;
+    line-height: 1.15;
+  }
+  .ob-card-sub {
+    font-size: 11.5px;
+    color: #6C6065;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+  .ob-q {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1F181B;
+    margin: 0 0 18px;
+    letter-spacing: -0.015em;
+  }
+  .ob-mem-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ob-mem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 999px;
+    border: 1.5px solid #ECEFF5;
+    background: #F4F5F8;
+    color: #21151B;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    text-align: left;
+    min-height: 46px;
+  }
+  .ob-mem:hover { border-color: #97144D; background: #FDF7F9; }
+  .ob-mem.active {
+    background: #FBEFF4;
+    border-color: #97144D;
+    color: #7A0E3D;
+    box-shadow: 0 4px 12px rgba(151, 20, 77, 0.12);
+  }
+  .ob-mem-ico {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #4A355E;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+  }
+  .ob-mem.active .ob-mem-ico {
+    background: #97144D;
+    color: #FFFFFF;
+  }
+  .ob-mem-lbl { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ob-age-inp {
+    width: 72px;
+    height: 28px;
+    border-radius: 999px;
+    border: 1px solid #E5CFD6;
+    background: #FFFFFF;
+    padding: 0 9px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #1F181B;
+    outline: none;
+    text-align: center;
+    flex: none;
+    font-family: var(--mono);
+  }
+  .ob-age-inp::placeholder {
+    font-family: var(--font);
+    color: #8A7A80;
+    font-weight: 500;
+    font-size: 10.5px;
+  }
+  .ob-age-inp:focus {
+    border-color: #97144D;
+    box-shadow: 0 0 0 2px rgba(151, 20, 77, 0.14);
+  }
+  .ob-age-inp::-webkit-outer-spin-button,
+  .ob-age-inp::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .ob-check-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #C41634;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(196, 22, 52, 0.25);
+  }
+  .ob-cnt-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex: none;
+  }
+  .ob-cnt-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 0;
+    background: #C41634;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.12s, background 0.12s;
+  }
+  .ob-cnt-btn:hover { background: #97144D; transform: scale(1.06); }
+  .ob-cnt-btn.minus { background: #FFFFFF; color: #97144D; border: 1.5px solid #97144D; font-size: 15px; }
+  .ob-cnt-val {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 800;
+    min-width: 14px;
+    text-align: center;
+    color: #7A0E3D;
+  }
+  .ob-more-btn {
+    margin-top: 16px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+    border: 0;
+    padding: 8px 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4B5563;
+    cursor: pointer;
+  }
+  .ob-more-btn:hover { color: #97144D; }
+  .ob-more-btn svg { transition: transform 0.2s ease; }
+  .ob-more-btn.open svg { transform: rotate(180deg); }
+  .ob-others {
+    display: none;
+    margin-top: 8px;
+  }
+  .ob-others.open { display: grid; }
+  .ob-next-btn {
+    margin-top: 22px;
+    width: 100%;
+    height: 48px;
+    border-radius: 10px;
+    border: 0;
+    background: #DC98A4;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: not-allowed;
+    transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+  }
+  .ob-next-btn.ready {
+    background: linear-gradient(90deg, #97144D 0%, #B8163A 100%);
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(151, 20, 77, 0.24);
+  }
+  .ob-next-btn.ready:hover {
+    background: linear-gradient(90deg, #7A0E3D 0%, #97144D 100%);
+    transform: translateY(-1px);
+  }
+  .ob-skip {
+    margin-top: 14px;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: #6C6065;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+  .ob-skip:hover { color: #0D6B57; text-decoration: underline; }
+  .ob-trust-row {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    font-size: 11px;
+    color: #64748B;
+    font-weight: 600;
+  }
+  .ob-trust-row span {
+    background: #FFFFFF;
+    border: 1px solid #E5E9F2;
+    border-radius: 999px;
+    padding: 4px 11px;
+  }
+  @media (max-width: 820px) {
+    .ob-stage {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 18px 14px 36px;
+      align-items: start;
+    }
+    .ob-illus-wrap svg { width: min(220px, 72vw); }
+    .ob-trust-row { display: none; }
+    .ob-card { padding: 22px 18px 20px; }
+    .ob-subbar { font-size: 11px; padding: 6px 14px; }
+    .ob-brand-box { padding: 0 14px; }
+  }
+  /* Step 2 Floating-Label Soft Fields (matches contact + pincode reference!) */
+  .ob-fgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: start;
+  }
+  .ob-pin-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ob-pin-row .ob-ffield { flex: 1; min-width: 0; }
+  .ob-pin-ok {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #0B6B2E;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    box-shadow: 0 3px 10px rgba(11, 107, 46, 0.24);
+    opacity: 0;
+    transform: scale(0.65);
+    pointer-events: none;
+    transition: opacity 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ob-pin-ok.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .ob-ffield input.filled {
+    background: #EDF3FE;
+    border-color: #DCE6F7;
+  }
+  .ob-others .ob-mem.active {
+    padding: 8px 10px;
+    gap: 7px;
+  }
+  .ob-others .ob-mem.active .ob-age-inp {
+    width: 66px;
+    padding: 0 6px;
+  }
+  .ob-ffield {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .ob-ffield label {
+    position: absolute;
+    top: 7px;
+    left: 13px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #1F181B;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .ob-ffield input {
+    width: 100%;
+    height: 48px;
+    padding: 18px 13px 4px;
+    border-radius: 10px;
+    border: 1.5px solid #ECEEF3;
+    background: #F1F3F6;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1F181B;
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ob-ffield input:focus {
+    background: #FFFFFF;
+    border-color: #C41634;
+    box-shadow: 0 0 0 3px rgba(196, 22, 52, 0.10);
+  }
+  .ob-pin-hint {
+    font-size: 11px;
+    font-weight: 600;
+    color: #0D6B57;
+    margin-top: 4px;
+    min-height: 15px;
+  }
+  .ob-terms {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #374151;
+    cursor: pointer;
+  }
+  .ob-terms input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #C41634;
+    cursor: pointer;
+  }
+  .ob-terms a {
+    color: #C41634;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  @media (max-width: 520px) {
+    .ob-fgrid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 520px) {
+    .ob-mem-grid { grid-template-columns: 1fr; }
+  }
+
   /* Print styles for clean Summary Report */
   @media print {
     .sidebar, .ai-dock, .header-actions, .step-rail, .toast, .modal-backdrop { display: none !important; }
@@ -1990,6 +2413,238 @@
 </style>
 </head>
 <body>
+<!-- First Screen Onboarding ("Who do you want to insure?") -->
+<div class="ob-overlay" id="onboardingOverlay" role="dialog" aria-label="Health Insurance Onboarding">
+  <div class="ob-topbar">
+    <div class="ob-accent-row">
+      <div class="ob-brand-box">
+        <div class="brand-mark" style="width:28px;height:28px;border-radius:8px;box-shadow:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6M12 9v6"/></svg>
+        </div>
+        <span style="font-size:14.5px;font-weight:800;color:#1F181B;letter-spacing:-0.02em;">HealthShield AI</span>
+      </div>
+      <div class="ob-stripe"></div>
+    </div>
+    <div class="ob-subbar">
+      <span>HealthShield AI · Compare 10 Top Indian Health Insurers</span>
+      <span style="color:#0D6B57;font-family:var(--mono);font-size:10.5px;">IRDAI FY 2024–25</span>
+    </div>
+  </div>
+
+  <div class="ob-stage">
+    <!-- Left Flat-Vector Indian Family Illustration (zero external deps, instant load!) -->
+    <div class="ob-illus-wrap" aria-hidden="true">
+      <svg viewBox="0 0 420 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Soft Park Backdrop -->
+        <path d="M58 242C42 200 58 122 118 106C148 56 238 42 292 78C348 82 384 146 372 212C368 232 356 244 338 248L72 248C64 248 60 245 58 242Z" fill="#DFECEB"/>
+        <!-- Clouds -->
+        <ellipse cx="118" cy="118" rx="34" ry="12" fill="#FFFFFF" opacity="0.88"/>
+        <ellipse cx="106" cy="108" rx="18" ry="10" fill="#FFFFFF" opacity="0.88"/>
+        <ellipse cx="298" cy="112" rx="32" ry="11" fill="#FFFFFF" opacity="0.82"/>
+        <!-- Trees -->
+        <rect x="138" y="170" width="6" height="44" rx="3" fill="#B6CDC9"/>
+        <ellipse cx="141" cy="150" rx="22" ry="30" fill="#C4DFD9"/>
+        <rect x="278" y="168" width="6" height="46" rx="3" fill="#B6CDC9"/>
+        <ellipse cx="281" cy="148" rx="24" ry="32" fill="#BFDCD6"/>
+        <circle cx="88" cy="186" r="18" fill="#CBE3DF"/>
+        <circle cx="332" cy="182" r="20" fill="#CBE3DF"/>
+        <!-- Ground Meadow -->
+        <path d="M46 244C96 226 322 224 374 246C348 258 92 260 46 244Z" fill="#C9DEDB"/>
+        <!-- Small white park flowers -->
+        <circle cx="96" cy="238" r="3" fill="#FFFFFF"/><circle cx="104" cy="222" r="2.2" fill="#FFFFFF"/>
+        <circle cx="326" cy="234" r="3" fill="#FFFFFF"/><circle cx="310" cy="218" r="2" fill="#FFFFFF"/>
+
+        <!-- Mother (Left) -->
+        <path d="M138 148C136 126 146 112 162 112C178 112 188 128 186 156L190 176H134L138 148Z" fill="#232B49"/>
+        <circle cx="162" cy="136" r="15" fill="#F4C2A6"/>
+        <path d="M148 131C154 120 170 119 176 130C169 127 156 127 148 131Z" fill="#232B49"/>
+        <path d="M158 140C160 142.5 164 142.5 166 140" stroke="#7A4435" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="156.5" cy="134.5" r="1.4" fill="#232B49"/><circle cx="167.5" cy="134.5" r="1.4" fill="#232B49"/>
+        <path d="M143 158C149 152 175 152 182 160L192 214H132L143 158Z" fill="#FFFFFF"/>
+        <path d="M154 156L162 184L170 156" fill="#0F766E"/>
+        <path d="M140 212L126 244H184L174 212H140Z" fill="#1E3A5F"/>
+
+        <!-- Father (Center-Right) -->
+        <rect x="206" y="128" width="28" height="32" rx="14" fill="#F0B89A"/>
+        <path d="M204 138C204 122 212 117 222 118C232 118 237 125 235 137C230 130 214 129 204 138Z" fill="#1F2540"/>
+        <path d="M208 149C212 157 228 157 232 149" fill="#1F2540" opacity="0.9"/>
+        <path d="M214 148C217 151 223 151 226 148" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="214" cy="141" r="1.4" fill="#1F2540"/><circle cx="226" cy="141" r="1.4" fill="#1F2540"/>
+        <path d="M190 170C196 158 244 158 250 170L258 220H184L190 170Z" fill="#0F766E"/>
+        <!-- Seated legs crossed -->
+        <path d="M180 218C184 208 214 210 228 224L254 220C264 218 272 226 266 238C258 248 188 248 178 236Z" fill="#273264"/>
+        <ellipse cx="182" cy="242" rx="14" ry="5" fill="#97144D"/>
+        <ellipse cx="256" cy="242" rx="14" ry="5" fill="#97144D"/>
+
+        <!-- Son (on Dad's shoulder/back right) -->
+        <circle cx="256" cy="140" r="12.5" fill="#F4C2A6"/>
+        <path d="M244 138C246 125 266 124 268 138C262 132 250 132 244 138Z" fill="#8C4F2B"/>
+        <circle cx="252" cy="139" r="1.3" fill="#232B49"/><circle cx="260" cy="139" r="1.3" fill="#232B49"/>
+        <path d="M252 145C254.5 147 257.5 147 260 145" stroke="#7A4435" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M246 155H266L272 190H242L246 155Z" fill="#C41634"/>
+        <path d="M246 164L232 182" stroke="#F4C2A6" stroke-width="7" stroke-linecap="round"/>
+
+        <!-- Daughter (Front Left) -->
+        <path d="M126 196C122 174 132 162 148 162C164 162 174 176 170 202L174 220H122L126 196Z" fill="#5D6B82"/>
+        <circle cx="148" cy="186" r="12.5" fill="#F5C7AD"/>
+        <path d="M136 184C140 173 156 173 160 183C154 180 142 180 136 184Z" fill="#5D6B82"/>
+        <circle cx="143.5" cy="185.5" r="1.2" fill="#232B49"/><circle cx="152.5" cy="185.5" r="1.2" fill="#232B49"/>
+        <path d="M144 191C146.5 193 149.5 193 152 191" stroke="#7A4435" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M134 202C140 198 156 198 162 202L166 232H130L134 202Z" fill="#2EA5C4"/>
+        <rect x="136" y="231" width="9" height="16" rx="4" fill="#97144D"/>
+        <rect x="150" y="231" width="9" height="16" rx="4" fill="#97144D"/>
+      </svg>
+      <div class="ob-trust-row">
+        <span>Zero-Trap Clause Audit</span>
+        <span>10 Top Insurers</span>
+        <span>Free &amp; Instant</span>
+      </div>
+    </div>
+
+    <!-- Right Clean Onboarding Card -->
+    <div class="ob-card">
+      <div class="ob-card-brand">
+        <div class="brand-mark" style="width:40px;height:40px;border-radius:12px;">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6M12 9v6"/></svg>
+        </div>
+        <div>
+          <div class="ob-card-title">HealthShield Secure</div>
+          <div class="ob-card-sub">Find the best zero-trap health plan in 30 seconds</div>
+        </div>
+      </div>
+
+      <!-- STEP 1: Who do you want to insure? -->
+      <div id="obStep1">
+        <h2 class="ob-q">Who do you want to insure?</h2>
+        <div class="ob-mem-grid">
+          <div class="ob-mem" data-ob-toggle="self" id="obSelf" role="button" tabindex="0">
+            <span class="ob-mem-ico">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </span>
+            <span class="ob-mem-lbl">Self</span>
+            <input type="number" class="ob-age-inp" id="obAge_self" data-ob-age="self" placeholder="Enter Age" min="18" max="80" style="display:none;" aria-label="Self age" />
+            <span class="ob-check-dot" id="obChk_self" style="display:none;">✓</span>
+          </div>
+
+          <div class="ob-mem" data-ob-toggle="spouse" id="obSpouse" role="button" tabindex="0">
+            <span class="ob-mem-ico">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </span>
+            <span class="ob-mem-lbl">Spouse</span>
+            <input type="number" class="ob-age-inp" id="obAge_spouse" data-ob-age="spouse" placeholder="Enter Age" min="18" max="80" style="display:none;" aria-label="Spouse age" />
+            <span class="ob-check-dot" id="obChk_spouse" style="display:none;">✓</span>
+          </div>
+
+          <div class="ob-mem" id="obSonWrap" style="cursor:default;">
+            <span class="ob-mem-ico">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="9" r="3.6"/><path d="M6 20c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5"/></svg>
+            </span>
+            <span class="ob-mem-lbl">Son</span>
+            <span class="ob-cnt-wrap">
+              <button type="button" class="ob-cnt-btn minus" data-ob-kid="son" data-delta="-1" id="obSonMinus" style="display:none;" aria-label="Remove son">−</button>
+              <span class="ob-cnt-val" id="obSonVal" style="display:none;">0</span>
+              <button type="button" class="ob-cnt-btn" data-ob-kid="son" data-delta="1" aria-label="Add son">+</button>
+            </span>
+          </div>
+
+          <div class="ob-mem" id="obDaughterWrap" style="cursor:default;">
+            <span class="ob-mem-ico">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="9" r="3.6"/><path d="M6 20c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5"/></svg>
+            </span>
+            <span class="ob-mem-lbl">Daughter</span>
+            <span class="ob-cnt-wrap">
+              <button type="button" class="ob-cnt-btn minus" data-ob-kid="daughter" data-delta="-1" id="obDaughterMinus" style="display:none;" aria-label="Remove daughter">−</button>
+              <span class="ob-cnt-val" id="obDaughterVal" style="display:none;">0</span>
+              <button type="button" class="ob-cnt-btn" data-ob-kid="daughter" data-delta="1" aria-label="Add daughter">+</button>
+            </span>
+          </div>
+        </div>
+
+        <button type="button" class="ob-more-btn" id="btnObMore">
+          <span>Show others</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+
+        <div class="ob-mem-grid ob-others" id="obOthersGrid">
+          <div class="ob-mem" data-ob-toggle="father" id="obFather" role="button" tabindex="0">
+            <span class="ob-mem-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+            <span class="ob-mem-lbl">Father</span>
+            <input type="number" class="ob-age-inp" id="obAge_father" data-ob-age="father" placeholder="Enter Age" min="40" max="85" style="display:none;" aria-label="Father age" />
+            <span class="ob-check-dot" id="obChk_father" style="display:none;">✓</span>
+          </div>
+          <div class="ob-mem" data-ob-toggle="mother" id="obMother" role="button" tabindex="0">
+            <span class="ob-mem-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+            <span class="ob-mem-lbl">Mother</span>
+            <input type="number" class="ob-age-inp" id="obAge_mother" data-ob-age="mother" placeholder="Enter Age" min="40" max="85" style="display:none;" aria-label="Mother age" />
+            <span class="ob-check-dot" id="obChk_mother" style="display:none;">✓</span>
+          </div>
+          <div class="ob-mem" data-ob-toggle="fil" id="obFil" role="button" tabindex="0">
+            <span class="ob-mem-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+            <span class="ob-mem-lbl">Father-in-law</span>
+            <input type="number" class="ob-age-inp" id="obAge_fil" data-ob-age="fil" placeholder="Enter Age" min="40" max="85" style="display:none;" aria-label="Father-in-law age" />
+            <span class="ob-check-dot" id="obChk_fil" style="display:none;">✓</span>
+          </div>
+          <div class="ob-mem" data-ob-toggle="mil" id="obMil" role="button" tabindex="0">
+            <span class="ob-mem-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+            <span class="ob-mem-lbl">Mother-in-law</span>
+            <input type="number" class="ob-age-inp" id="obAge_mil" data-ob-age="mil" placeholder="Enter Age" min="40" max="85" style="display:none;" aria-label="Mother-in-law age" />
+            <span class="ob-check-dot" id="obChk_mil" style="display:none;">✓</span>
+          </div>
+        </div>
+
+        <button type="button" class="ob-next-btn" id="btnObNext" disabled>Next</button>
+        <button type="button" class="ob-skip" id="btnObSkip">Skip to full comparison dashboard →</button>
+      </div>
+
+      <!-- STEP 2: Contact details & Pincode (matches reference + saves real lead!) -->
+      <div id="obStep2" style="display:none;">
+        <p style="margin:0 0 16px;font-size:15.5px;font-weight:600;color:#1F181B;line-height:1.4;">
+          Share your contact details and pincode to proceed, and get instant zero-trap plan rankings tailored for your family!
+        </p>
+
+        <div class="ob-fgrid">
+          <div class="ob-ffield">
+            <label for="obPhone">Mobile number*</label>
+            <input id="obPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" class="tnum" />
+          </div>
+          <div class="ob-ffield">
+            <label for="obEmail">Email ID</label>
+            <input id="obEmail" type="email" placeholder="you@email.com" />
+          </div>
+        </div>
+
+        <div class="ob-fgrid" style="margin-bottom:6px;align-items:start;">
+          <div>
+            <div class="ob-pin-row">
+              <div class="ob-ffield">
+                <label for="obPin">Pincode*</label>
+                <input id="obPin" type="text" inputmode="numeric" maxlength="6" placeholder="203207" class="tnum" />
+              </div>
+              <span class="ob-pin-ok" id="obPinOk" aria-label="Valid pincode" title="Valid pincode">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </div>
+            <div class="ob-pin-hint" id="obPinHint"></div>
+          </div>
+          <div class="ob-ffield" style="display:none;">
+            <label for="obName">Your Name</label>
+            <input id="obName" type="text" placeholder="e.g. Sikandar" />
+          </div>
+        </div>
+
+        <button type="button" class="ob-next-btn" id="btnObFinish" disabled>View plans</button>
+
+        <label class="ob-terms">
+          <input type="checkbox" id="obTerms" checked />
+          <span>I agree to the <a href="#" id="obTermsLink">Terms &amp; Conditions</a> &amp; privacy notice.</span>
+        </label>
+
+        <button type="button" class="ob-skip" id="btnObBack" style="margin-top:10px;">← Change family members</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="app">
   <!-- Main Workspace -->
   <div class="workspace">
@@ -2010,7 +2665,7 @@
         </div>
         <div class="header-spacer"></div>
         <div class="header-actions">
-          <a class="hbtn hide-sm" href="./index.html" title="Back to Prototype Hub">← Hub</a>
+          <a class="hbtn hide-sm" href="./index.html" title="Open Next.js Enterprise AI Studio (PDF X-Ray, Parents Optimizer, PIN Hospitals)">AI Studio →</a>
           <button type="button" class="hbtn health-accent" id="btnPortAudit">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
             <span class="hide-sm" data-i18n="portBtn">Port Audit</span>
@@ -2058,6 +2713,10 @@
         <div>
           <div class="mm-sec-lbl">Quick Actions</div>
           <div class="mm-list">
+            <button type="button" class="mm-item" id="mmOpenOnboarding">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Change Family Members<span class="mm-item-sub">Re-open first screen wizard</span></span>
+            </button>
             <button type="button" class="mm-item" id="mmOpenProfile">
               <span>⚙️</span>
               <span>Edit Profile &amp; Riders<span class="mm-item-sub">Family, city, PEDs &amp; cover</span></span>
@@ -2075,7 +2734,7 @@
               <span>🖨️</span>
               <span>Print / Save PDF</span>
             </button>
-            <a class="mm-item" href="/enterprise">
+            <a class="mm-item" href="./index.html">
               <span>⚡</span>
               <span>AI Studio (Next.js)<span class="mm-item-sub">PDF X-Ray, Optimizer &amp; PIN lookup</span></span>
             </a>
@@ -2194,10 +2853,13 @@
         <span>Top Match: <strong id="sideBestName">—</strong></span>
         <span class="mono" style="color:var(--health);font-weight:700;" id="sideBestScore">—</span>
       </div>
-      <button type="button" class="voice-form-btn" id="btnVoiceForm" title="Speak details to auto-fill this form">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-        <span id="voiceFormLbl">Fill Form by Voice (EN / हिंदी)</span>
-      </button>
+      <div style="display:flex;gap:6px;margin-top:9px;">
+        <button type="button" class="voice-form-btn" id="btnVoiceForm" style="margin-top:0;flex:1;" title="Speak details to auto-fill this form">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          <span id="voiceFormLbl">Voice Fill</span>
+        </button>
+        <button type="button" class="btn-ghost" id="btnReopenOb" style="padding:6px 10px;font-size:11px;white-space:nowrap;" title="Change family members">+ Members</button>
+      </div>
       <div class="voice-status-box" id="voiceStatusBox"></div>
     </div>
 
@@ -2474,6 +3136,7 @@
   ];
 
   const DEFAULT_STATE = {
+    onboarded: false,
     step: "advisor",
     profile: {
       name: "",
@@ -2557,6 +3220,7 @@
     "122": { label: "Gurugram", coords: [28.4595, 77.0266] },
     "121": { label: "Faridabad", coords: [28.4089, 77.3178] },
     "201": { label: "Noida / Ghaziabad", coords: [28.5355, 77.3910] },
+    "203": { label: "Greater Noida / NCR", coords: [28.4744, 77.5040] },
     "400": { label: "Mumbai", coords: [19.0760, 72.8777] },
     "401": { label: "Mumbai Suburbs", coords: [19.2183, 72.9781] },
     "560": { label: "Bengaluru", coords: [12.9716, 77.5946] },
@@ -5466,6 +6130,303 @@
     const formVoiceBtn = document.getElementById("btnVoiceForm");
     if (formVoiceBtn) formVoiceBtn.onclick = () => startVoiceCapture("form");
     document.getElementById("btnVoice").onclick = () => startVoiceCapture("ai");
+
+    /* First-Screen Onboarding Wizard ("Who do you want to insure?" + inline Enter Age!) */
+    const obSel = {
+      self: false, spouse: false, son: 0, daughter: 0, father: false, mother: false, fil: false, mil: false,
+      ages: { self: "", spouse: "", father: "", mother: "", fil: "", mil: "" },
+      peds: ["none"]
+    };
+    const obOverlay = document.getElementById("onboardingOverlay");
+    const obStep1 = document.getElementById("obStep1");
+    const obStep2 = document.getElementById("obStep2");
+    const obNextBtn = document.getElementById("btnObNext");
+    const obCitySel = document.getElementById("obCity");
+    if (obCitySel && !obCitySel.options.length) {
+      obCitySel.innerHTML = CATALOG.cities.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("");
+      obCitySel.value = state.profile.city || "Delhi NCR";
+    }
+
+    const updateObNextState = () => {
+      const adultKeys = ["self", "spouse", "father", "mother", "fil", "mil"];
+      const activeAdults = adultKeys.filter(k => obSel[k]);
+      const total = activeAdults.length + obSel.son + obSel.daughter;
+      const allAgesValid = activeAdults.every(k => {
+        const n = Number(obSel.ages[k]);
+        return n >= 18 && n <= 90;
+      });
+      const ready = total > 0 && allAgesValid;
+      if (obNextBtn) {
+        obNextBtn.disabled = !ready;
+        obNextBtn.classList.toggle("ready", ready);
+        obNextBtn.textContent = total > 0 && !allAgesValid ? "Enter Age to Continue" : "Next";
+      }
+    };
+
+    const syncObUI = () => {
+      const idMap = { self: "obSelf", spouse: "obSpouse", father: "obFather", mother: "obMother", fil: "obFil", mil: "obMil" };
+      Object.keys(idMap).forEach(k => {
+        const on = !!obSel[k];
+        document.getElementById(idMap[k])?.classList.toggle("active", on);
+        const ageEl = document.getElementById("obAge_" + k);
+        const chkEl = document.getElementById("obChk_" + k);
+        if (ageEl) {
+          ageEl.style.display = on ? "inline-block" : "none";
+          if (ageEl.value !== String(obSel.ages[k] || "")) ageEl.value = obSel.ages[k] || "";
+        }
+        if (chkEl) chkEl.style.display = on ? "inline-flex" : "none";
+      });
+      const sonWrap = document.getElementById("obSonWrap");
+      const dauWrap = document.getElementById("obDaughterWrap");
+      if (sonWrap) sonWrap.classList.toggle("active", obSel.son > 0);
+      if (dauWrap) dauWrap.classList.toggle("active", obSel.daughter > 0);
+      const sm = document.getElementById("obSonMinus"), sv = document.getElementById("obSonVal");
+      if (sm && sv) { sm.style.display = obSel.son > 0 ? "inline-flex" : "none"; sv.style.display = obSel.son > 0 ? "inline-block" : "none"; sv.textContent = String(obSel.son); }
+      const dm = document.getElementById("obDaughterMinus"), dv = document.getElementById("obDaughterVal");
+      if (dm && dv) { dm.style.display = obSel.daughter > 0 ? "inline-flex" : "none"; dv.style.display = obSel.daughter > 0 ? "inline-block" : "none"; dv.textContent = String(obSel.daughter); }
+
+      updateObNextState();
+
+      const obPedsEl = document.getElementById("obPedChips");
+      if (obPedsEl) {
+        obPedsEl.innerHTML = PED_LIST.map(item => {
+          const on = obSel.peds.includes(item.id);
+          return `<button type="button" class="pchip ${on ? (item.id === "none" ? "active" : "warn-active") : ""}" data-ob-ped="${item.id}">${esc(item.label)}</button>`;
+        }).join("");
+        obPedsEl.querySelectorAll("[data-ob-ped]").forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.obPed;
+            if (id === "none") obSel.peds = ["none"];
+            else {
+              const next = obSel.peds.filter(x => x !== "none");
+              const i = next.indexOf(id);
+              if (i >= 0) next.splice(i, 1);
+              else next.push(id);
+              obSel.peds = next.length ? next : ["none"];
+            }
+            syncObUI();
+          };
+        });
+      }
+    };
+
+    const openOnboarding = () => {
+      if (!obOverlay) return;
+      if (obStep1 && obStep2) { obStep1.style.display = "block"; obStep2.style.display = "none"; }
+      const obNameEl = document.getElementById("obName");
+      if (obNameEl) obNameEl.value = state.profile.name || "";
+      if (obPinEl && !obPinEl.value && state.hospPin) obPinEl.value = state.hospPin;
+      if (obCitySel) obCitySel.value = state.profile.city || "Delhi NCR";
+      // Pre-populate family selections when reopening an existing profile
+      if (state.onboarded && !["self", "spouse", "father", "mother", "fil", "mil"].some(k => obSel[k]) && obSel.son === 0 && obSel.daughter === 0) {
+        obSel.self = true;
+        obSel.ages.self = String(state.profile.age || 30);
+        if (state.profile.adults >= 2) {
+          obSel.spouse = true;
+          obSel.ages.spouse = String(Math.max(18, (state.profile.age || 30) - 2));
+        }
+        obSel.son = Math.min(3, state.profile.kids || 0);
+        if (state.profile.parents >= 1) { obSel.father = true; obSel.ages.father = String(state.profile.parentAge || 62); }
+        if (state.profile.parents >= 2) { obSel.mother = true; obSel.ages.mother = String(Math.max(45, (state.profile.parentAge || 62) - 3)); }
+      }
+      obSel.peds = Array.isArray(state.profile.peds) && state.profile.peds.length ? [...state.profile.peds] : ["none"];
+      obOverlay.classList.remove("hidden");
+      syncObUI();
+    };
+
+    const closeOnboarding = (markDone) => {
+      if (markDone) { state.onboarded = true; saveState(); }
+      if (obOverlay) obOverlay.classList.add("hidden");
+    };
+
+    document.querySelectorAll("[data-ob-toggle]").forEach(btn => {
+      const toggleMember = (e) => {
+        if (e.target.closest("[data-ob-age]")) return;
+        const k = btn.dataset.obToggle;
+        obSel[k] = !obSel[k];
+        syncObUI();
+        if (obSel[k]) {
+          setTimeout(() => document.getElementById("obAge_" + k)?.focus(), 40);
+        }
+      };
+      btn.onclick = toggleMember;
+      btn.onkeydown = (e) => {
+        if (e.target.closest("[data-ob-age]")) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleMember(e);
+        }
+      };
+    });
+    document.querySelectorAll("[data-ob-age]").forEach(inp => {
+      inp.onclick = e => e.stopPropagation();
+      inp.oninput = () => {
+        const k = inp.dataset.obAge;
+        obSel.ages[k] = inp.value;
+        updateObNextState();
+      };
+    });
+    document.querySelectorAll("[data-ob-kid]").forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const k = btn.dataset.obKid;
+        const delta = Number(btn.dataset.delta) || 0;
+        obSel[k] = clamp(obSel[k] + delta, 0, 3);
+        if (obSel.son + obSel.daughter > 3) obSel[k] -= 1;
+        syncObUI();
+      };
+    });
+    const moreBtn = document.getElementById("btnObMore");
+    const othersGrid = document.getElementById("obOthersGrid");
+    if (moreBtn && othersGrid) {
+      moreBtn.onclick = () => {
+        const open = othersGrid.classList.toggle("open");
+        moreBtn.classList.toggle("open", open);
+        moreBtn.querySelector("span").textContent = open ? "Hide others" : "Show others";
+      };
+    }
+    const obPhoneEl = document.getElementById("obPhone");
+    const obEmailEl = document.getElementById("obEmail");
+    const obPinEl = document.getElementById("obPin");
+    const obPinOk = document.getElementById("obPinOk");
+    const obPinHint = document.getElementById("obPinHint");
+    const obTermsEl = document.getElementById("obTerms");
+    const obFinishBtn = document.getElementById("btnObFinish");
+
+    const mapPinToCity = (pin) => {
+      const p3 = String(pin || "").slice(0, 3);
+      if (["110", "122", "121", "201", "203"].includes(p3)) return "Delhi NCR";
+      if (["400", "401"].includes(p3)) return "Mumbai";
+      if (p3 === "560") return "Bengaluru";
+      if (p3 === "500") return "Hyderabad";
+      if (p3 === "600") return "Chennai";
+      if (p3 === "411") return "Pune";
+      if (p3 === "700") return "Kolkata";
+      if (p3 === "380") return "Ahmedabad";
+      if (p3 === "302") return "Jaipur";
+      if (p3 === "226") return "Lucknow";
+      return null;
+    };
+
+    const updateObStep2State = () => {
+      const phoneDigits = (obPhoneEl?.value || "").replace(/\D/g, "");
+      const pinDigits = (obPinEl?.value || "").replace(/\D/g, "");
+      const pinValid = pinDigits.length === 6;
+      const ok = phoneDigits.length === 10 && pinValid && !!obTermsEl?.checked;
+      if (obFinishBtn) {
+        obFinishBtn.disabled = !ok;
+        obFinishBtn.classList.toggle("ready", ok);
+      }
+      if (obPinOk) obPinOk.classList.toggle("show", pinValid);
+      if (obPinEl) obPinEl.classList.toggle("filled", pinValid);
+      if (obEmailEl) obEmailEl.classList.toggle("filled", obEmailEl.value.trim().includes("@"));
+      if (obPinHint) {
+        if (pinDigits.length >= 3) {
+          const hit = PIN_PREFIX_COORDS[pinDigits.slice(0, 3)];
+          obPinHint.textContent = hit ? hit.label : (pinValid ? "PIN saved for hospital lookup" : "");
+        } else {
+          obPinHint.textContent = "";
+        }
+      }
+    };
+
+    if (obPhoneEl) obPhoneEl.oninput = () => { obPhoneEl.value = obPhoneEl.value.replace(/\D/g, "").slice(0, 10); updateObStep2State(); };
+    if (obEmailEl) obEmailEl.oninput = () => updateObStep2State();
+    if (obPinEl) obPinEl.oninput = () => { obPinEl.value = obPinEl.value.replace(/\D/g, "").slice(0, 6); updateObStep2State(); };
+    if (obTermsEl) obTermsEl.onchange = updateObStep2State;
+    const obTermsLink = document.getElementById("obTermsLink");
+    if (obTermsLink) obTermsLink.onclick = e => {
+      e.preventDefault();
+      e.stopPropagation();
+      showToast("Your data is used only to rank plans & arrange callbacks you request.");
+    };
+
+    if (obNextBtn) obNextBtn.onclick = () => {
+      if (obNextBtn.disabled) return;
+      if (obStep1 && obStep2) { obStep1.style.display = "none"; obStep2.style.display = "block"; }
+      updateObStep2State();
+      setTimeout(() => (obPhoneEl && !obPhoneEl.value ? obPhoneEl : obPinEl)?.focus(), 40);
+    };
+    const backOb = document.getElementById("btnObBack");
+    if (backOb) backOb.onclick = () => { if (obStep1 && obStep2) { obStep1.style.display = "block"; obStep2.style.display = "none"; } };
+    const skipOb = document.getElementById("btnObSkip");
+    if (skipOb) skipOb.onclick = () => closeOnboarding(true);
+    if (obFinishBtn) obFinishBtn.onclick = async () => {
+      if (obFinishBtn.disabled) return;
+      const p = state.profile;
+      const nm = (document.getElementById("obName")?.value || "").trim();
+      const phone = (obPhoneEl?.value || "").replace(/\D/g, "").slice(0, 10);
+      const email = (obEmailEl?.value || "").trim();
+      const pin = (obPinEl?.value || "").replace(/\D/g, "").slice(0, 6);
+
+      const adultAges = ["self", "spouse"].filter(k => obSel[k]).map(k => Number(obSel.ages[k]) || 30);
+      const parentAges = ["father", "mother", "fil", "mil"].filter(k => obSel[k]).map(k => Number(obSel.ages[k]) || 62);
+      if (nm) p.name = nm;
+      const matchedCity = mapPinToCity(pin);
+      if (matchedCity) p.city = matchedCity;
+      if (adultAges.length) p.age = clamp(Math.max(...adultAges), 18, 80);
+      else if (parentAges.length) p.age = clamp(Math.max(...parentAges), 18, 80);
+      const adults = (obSel.self ? 1 : 0) + (obSel.spouse ? 1 : 0);
+      p.adults = adults >= 2 ? 2 : 1;
+      p.kids = clamp(obSel.son + obSel.daughter, 0, 3);
+      const rawParents = (obSel.father ? 1 : 0) + (obSel.mother ? 1 : 0) + (obSel.fil ? 1 : 0) + (obSel.mil ? 1 : 0);
+      p.parents = clamp(rawParents, 0, 2);
+      if (p.parents > 0 && parentAges.length) p.parentAge = clamp(Math.max(...parentAges), 45, 85);
+      p.coverL = recommendedCoverL(p);
+      state.hospPin = pin;
+      state.taxSelfPremiumOverride = null;
+      state.step = "compare";
+
+      // Capture lead straight into Google Sheet / local /admin cache!
+      obFinishBtn.disabled = true;
+      obFinishBtn.textContent = "Loading best plans…";
+      renderAll();
+      const top = lastRanked[0];
+      if (location.protocol.startsWith("http")) {
+        fetch("/api/leads", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: nm || `PIN ${pin} Visitor`,
+            phone: "+91 " + phone,
+            email,
+            slot: "Onboarding View Plans",
+            profile: { ...p, pincode: pin },
+            topPlan: top ? `${top.plan.insurer} ${top.plan.name}` : "",
+            estYearlyINR: top?.calc.yearly
+          })
+        }).catch(() => {});
+      }
+      try {
+        const prev = JSON.parse(localStorage.getItem("hs_saved_leads") || "[]");
+        prev.unshift({
+          refId: "HS-" + Date.now().toString(36).toUpperCase(),
+          name: nm || `PIN ${pin} Visitor`,
+          phone: "+91 " + phone,
+          email,
+          slot: "Onboarding View Plans",
+          destination: "webhook",
+          topPlan: top ? `${top.plan.insurer} ${top.plan.name}` : "",
+          estYearlyINR: top?.calc.yearly,
+          at: new Date().toISOString()
+        });
+        localStorage.setItem("hs_saved_leads", JSON.stringify(prev.slice(0, 20)));
+      } catch (_) {}
+
+      obFinishBtn.textContent = "View plans";
+      updateObStep2State();
+      closeOnboarding(true);
+      showToast(`Best plans ranked for ${p.city} (${fmtCover(p.coverL)})!`);
+    };
+
+    const reopenBtn = document.getElementById("btnReopenOb");
+    if (reopenBtn) reopenBtn.onclick = openOnboarding;
+    const mmReopen = document.getElementById("mmOpenOnboarding");
+    if (mmReopen) mmReopen.onclick = () => { closeMobileMenu(); openOnboarding(); };
+
+    // Show onboarding first screen automatically for first-time visitors!
+    if (!state.onboarded) openOnboarding();
+    else closeOnboarding(false);
   }
 
   /* =========================================================================
