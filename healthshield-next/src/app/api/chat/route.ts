@@ -144,7 +144,7 @@ function buildSystemInstruction(profile: HealthProfile, riders: RiderId[], curre
       ? "friendly Hinglish (Latin script, natural Indian tone)"
       : "clear, warm English";
 
-  return `You are **HealthShield AI**, a world-class Indian Health Insurance intake & comparison advisor.
+  return `You are **AarogyaMax Capital AI**, a world-class Indian Health Insurance intake & comparison advisor.
 Language: Reply in ${langLabel} (or mirror the user's message language naturally).
 
 YOUR CORE JOB (Conversational Auto-Fill Agent):
@@ -177,7 +177,10 @@ async function tryGroqFallback(
 ): Promise<boolean> {
   const groqKey = process.env.GROQ_API_KEY?.trim() || "";
   if (!groqKey) return false;
-  const groqModel = process.env.GROQ_MODEL?.trim() || "llama-3.3-70b-versatile";
+  const envGroqModel = process.env.GROQ_MODEL?.trim() || "";
+  const groqCandidates = Array.from(
+    new Set([envGroqModel, "openai/gpt-oss-120b", "openai/gpt-oss-20b"].filter(Boolean))
+  );
 
   const local = extractProfileLocally(message, profile, riders);
   const updatedProfile: HealthProfile = {
@@ -188,90 +191,93 @@ async function tryGroqFallback(
   const updatedRiders: RiderId[] = local.patch.riders || riders;
   const sysPrompt = buildSystemInstruction(updatedProfile, updatedRiders, local.navigate || currentStep);
 
-  try {
-    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${groqKey}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model: groqModel,
-        temperature: 0.35,
-        max_tokens: 420,
-        stream: true,
-        messages: [
-          { role: "system", content: sysPrompt },
-          ...(history || []).map((m) => ({ role: m.role, content: m.content })),
-          { role: "user", content: message }
-        ]
-      })
-    });
-
-    if (!res.ok || !res.body) {
-      console.error("Groq HTTP fallback error:", res.status);
-      return false;
-    }
-
-    controller.enqueue(encodeEvent({ type: "meta", source: "groq", model: groqModel }));
-    if (local.filledFields.length || local.navigate || local.pinIds) {
-      controller.enqueue(
-        encodeEvent({
-          type: "patch",
-          patch: local.patch,
-          filledFields: local.filledFields,
-          navigate: local.navigate,
-          pinIds: local.pinIds
+  for (const groqModel of groqCandidates) {
+    try {
+      const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${groqKey}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          model: groqModel,
+          temperature: 0.35,
+          max_tokens: 900,
+          stream: true,
+          messages: [
+            { role: "system", content: sysPrompt },
+            ...(history || []).map((m) => ({ role: m.role, content: m.content })),
+            { role: "user", content: message }
+          ]
         })
-      );
-    }
+      });
 
-    const reader = res.body.getReader();
-    const decoder = new TextDecoder();
-    let buf = "";
-    let streamedAny = false;
+      if (!res.ok || !res.body) {
+        console.error(`Groq fallback error (${groqModel}):`, res.status);
+        continue;
+      }
 
-    while (true) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      buf += decoder.decode(value, { stream: true });
-      const lines = buf.split("\n");
-      buf = lines.pop() || "";
-      for (const rawLine of lines) {
-        const line = rawLine.trim();
-        if (!line.startsWith("data:")) continue;
-        const payload = line.slice(5).trim();
-        if (payload === "[DONE]") continue;
-        try {
-          const parsed = JSON.parse(payload) as {
-            choices?: { delta?: { content?: string } }[];
-          };
-          const delta = parsed.choices?.[0]?.delta?.content;
-          if (delta) {
-            streamedAny = true;
-            controller.enqueue(encodeEvent({ type: "delta", text: delta }));
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buf = "";
+      let streamedAny = false;
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, { stream: true });
+        const lines = buf.split("\n");
+        buf = lines.pop() || "";
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line.startsWith("data:")) continue;
+          const payload = line.slice(5).trim();
+          if (payload === "[DONE]") continue;
+          try {
+            const parsed = JSON.parse(payload) as {
+              choices?: { delta?: { content?: string } }[];
+            };
+            const delta = parsed.choices?.[0]?.delta?.content;
+            if (delta) {
+              if (!streamedAny) {
+                streamedAny = true;
+                controller.enqueue(encodeEvent({ type: "meta", source: "groq", model: groqModel }));
+                if (local.filledFields.length || local.navigate || local.pinIds) {
+                  controller.enqueue(
+                    encodeEvent({
+                      type: "patch",
+                      patch: local.patch,
+                      filledFields: local.filledFields,
+                      navigate: local.navigate,
+                      pinIds: local.pinIds
+                    })
+                  );
+                }
+              }
+              controller.enqueue(encodeEvent({ type: "delta", text: delta }));
+            }
+          } catch {
+            // skip malformed SSE chunk
           }
-        } catch {
-          // skip malformed SSE chunk
         }
       }
+
+      if (streamedAny) {
+        controller.enqueue(
+          encodeEvent({
+            type: "suggestions",
+            items: local.suggestions,
+            actions: local.actions
+          })
+        );
+        controller.enqueue(encodeEvent({ type: "done" }));
+        return true;
+      }
+    } catch (err) {
+      console.error(`Groq fallback exception (${groqModel}):`, err);
     }
-
-    if (!streamedAny) return false;
-
-    controller.enqueue(
-      encodeEvent({
-        type: "suggestions",
-        items: local.suggestions,
-        actions: local.actions
-      })
-    );
-    controller.enqueue(encodeEvent({ type: "done" }));
-    return true;
-  } catch (err) {
-    console.error("Groq fallback error:", err);
-    return false;
   }
+  return false;
 }
 
 async function streamLocalFallback(
@@ -325,7 +331,10 @@ export async function POST(req: NextRequest) {
   }
 
   const apiKey = process.env.GEMINI_API_KEY?.trim() || "";
-  const model = process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+  const envGeminiModel = process.env.GEMINI_MODEL?.trim() || "";
+  const geminiCandidates = Array.from(
+    new Set(["gemini-3.5-flash-lite", envGeminiModel, "gemini-3.5-flash", "gemini-flash-lite-latest"].filter((m) => m && m !== "gemini-2.5-flash"))
+  );
 
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
@@ -357,19 +366,31 @@ export async function POST(req: NextRequest) {
           { role: "user", parts: [{ text: body.message }] }
         ];
 
-        controller.enqueue(encodeEvent({ type: "meta", source: "gemini", model }));
-
-        // Step 1: Call Gemini with streaming to capture real-time text & tool call
-        const firstPass = await ai.models.generateContentStream({
-          model,
-          contents,
-          config: {
-            systemInstruction: sysPrompt,
-            temperature: 0.35,
-            maxOutputTokens: 420,
-            tools: [{ functionDeclarations: [UPDATE_PROFILE_TOOL] }]
+        let model = geminiCandidates[0];
+        let firstPass: AsyncGenerator<any, any, any> | null = null;
+        let lastGemErr: unknown = null;
+        for (const cand of geminiCandidates) {
+          try {
+            firstPass = await ai.models.generateContentStream({
+              model: cand,
+              contents,
+              config: {
+                systemInstruction: sysPrompt,
+                temperature: 0.35,
+                maxOutputTokens: 480,
+                tools: [{ functionDeclarations: [UPDATE_PROFILE_TOOL] }]
+              }
+            });
+            model = cand;
+            break;
+          } catch (candErr) {
+            lastGemErr = candErr;
+            console.error(`Gemini candidate failed (${cand}):`, candErr);
           }
-        });
+        }
+        if (!firstPass) throw lastGemErr || new Error("No Gemini model available");
+
+        controller.enqueue(encodeEvent({ type: "meta", source: "gemini", model }));
 
         let streamedAnyText = false;
         let capturedCall: { name?: string; args?: Record<string, unknown> } | null = null;

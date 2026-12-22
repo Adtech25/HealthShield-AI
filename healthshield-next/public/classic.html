@@ -6006,77 +6006,105 @@
     const filledBanner = filledFields.length
       ? `<span class="badge green" style="margin-bottom:5px;">✓ Auto-filled: ${esc(filledFields.join(", "))}</span><br>`
       : "";
-    state.aiMessages.push({ role: "bot", html: filledBanner + local.text, actions: local.actions || [] });
+
+    // Live Vercel /api/chat (Gemini 3.5 Flash-Lite -> Groq GPT-OSS 120B -> Local fallback)
+    const activeProxy = state.proxyUrl || (location.protocol.startsWith("http") ? "/api/chat" : "");
+    if (!activeProxy) {
+      state.aiMessages.push({ role: "bot", html: filledBanner + local.text, actions: local.actions || [] });
+      saveState();
+      renderAiFeed();
+      return;
+    }
+
+    const botIdx = state.aiMessages.length;
+    state.aiMessages.push({
+      role: "bot",
+      html: `${filledBanner}<span style="color:var(--text-muted);font-style:italic;">Thinking…</span>`
+    });
     saveState();
     renderAiFeed();
 
-    // Live Vercel /api/chat Gemini 2.5 Flash streaming upgrade (falls back cleanly if offline)
-    const activeProxy = state.proxyUrl || (location.protocol.startsWith("http") ? "/api/chat" : "");
-    if (activeProxy) {
-      try {
-        const res = await fetch(activeProxy, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            message: q,
-            profile: state.profile,
-            riders: state.riders,
-            currentStep: state.step
-          })
-        });
-        if (res.ok && res.body) {
-          const contentType = res.headers.get("content-type") || "";
-          if (contentType.includes("ndjson")) {
-            const reader = res.body.getReader();
-            const decoder = new TextDecoder();
-            let buf = "";
-            let liveText = "";
-            let src = "gemini";
-            while (true) {
-              const { value, done } = await reader.read();
-              if (done) break;
-              buf += decoder.decode(value, { stream: true });
-              const lines = buf.split("\n");
-              buf = lines.pop() || "";
-              for (const line of lines) {
-                if (!line.trim()) continue;
-                try {
-                  const ev = JSON.parse(line);
-                  if (ev.type === "meta") src = ev.source;
-                  else if (ev.type === "delta" && ev.text) liveText += ev.text;
-                  else if (ev.type === "patch" && ev.patch && src === "gemini") {
-                    const { riders: pRiders, ...profPatch } = ev.patch;
-                    Object.assign(state.profile, profPatch);
-                    if (Array.isArray(pRiders)) state.riders = pRiders;
-                    saveState();
-                    renderAll();
-                  }
-                } catch (_) {}
-              }
-            }
-            if (src === "gemini" && liveText.trim()) {
-              const formatted = esc(liveText.trim()).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
-              state.aiMessages.push({
-                role: "bot",
-                html: `<span class="badge green" style="margin-bottom:4px;">Gemini 2.5 Flash · Live</span><br>${formatted}`
-              });
-              saveState();
-              renderAiFeed();
-            }
-          } else {
-            const data = await res.json();
-            if (data && data.answer) {
-              state.aiMessages.push({
-                role: "bot",
-                html: `<span class="badge green" style="margin-bottom:4px;">Live LLM Note</span><br>${esc(data.answer)}`
-              });
-              saveState();
-              renderAiFeed();
+    try {
+      const res = await fetch(activeProxy, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: q,
+          history: state.aiMessages.slice(0, botIdx).slice(-8).map(m => ({
+            role: m.role === "user" ? "user" : "assistant",
+            content: String(m.text || m.html || "").replace(/<[^>]+>/g, " ").trim().slice(0, 600)
+          })).filter(m => m.content),
+          profile: state.profile,
+          riders: state.riders,
+          currentStep: state.step
+        })
+      });
+      if (res.ok && res.body) {
+        const contentType = res.headers.get("content-type") || "";
+        if (contentType.includes("ndjson")) {
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder();
+          let buf = "";
+          let liveText = "";
+          let src = "local-fallback";
+          let modelName = "";
+          const fmtLive = () => {
+            const formatted = esc(liveText.trim()).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
+            const badge = src === "gemini"
+              ? `<span class="badge green" style="margin-bottom:5px;">Gemini Live · ${esc(modelName || "3.5-flash-lite")}</span><br>`
+              : src === "groq"
+              ? `<span class="badge amber" style="margin-bottom:5px;">Groq Fallback · ${esc(modelName || "gpt-oss-120b")}</span><br>`
+              : `<span class="badge gray" style="margin-bottom:5px;">Smart Local Engine</span><br>`;
+            return `${filledBanner}${badge}${formatted}`;
+          };
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buf += decoder.decode(value, { stream: true });
+            const lines = buf.split("\n");
+            buf = lines.pop() || "";
+            for (const line of lines) {
+              if (!line.trim()) continue;
+              try {
+                const ev = JSON.parse(line);
+                if (ev.type === "meta") { src = ev.source; modelName = ev.model || ""; }
+                else if (ev.type === "delta" && ev.text) {
+                  liveText += ev.text;
+                  state.aiMessages[botIdx].html = fmtLive();
+                  renderAiFeed();
+                } else if (ev.type === "patch" && ev.patch && (src === "gemini" || src === "groq")) {
+                  const { riders: pRiders, ...profPatch } = ev.patch;
+                  Object.assign(state.profile, profPatch);
+                  if (Array.isArray(pRiders)) state.riders = pRiders;
+                  saveState();
+                  renderAll();
+                }
+              } catch (_) {}
             }
           }
+          if (liveText.trim()) {
+            state.aiMessages[botIdx].html = fmtLive();
+            if (src === "local-fallback") state.aiMessages[botIdx].actions = local.actions || [];
+            saveState();
+            renderAiFeed();
+            return;
+          }
+        } else {
+          const data = await res.json();
+          if (data && data.answer) {
+            state.aiMessages[botIdx].html = `${filledBanner}<span class="badge green" style="margin-bottom:5px;">Live LLM</span><br>${esc(data.answer)}`;
+            saveState();
+            renderAiFeed();
+            return;
+          }
         }
-      } catch (_) {}
-    }
+      }
+    } catch (_) {}
+
+    // Final graceful fallback if network/LLM completely unreachable
+    state.aiMessages[botIdx] = { role: "bot", html: filledBanner + local.text, actions: local.actions || [] };
+    saveState();
+    renderAiFeed();
   }
 
   /* =========================================================================
@@ -7642,7 +7670,7 @@
         .then(st => {
           if (st && st.geminiConfigured) {
             const sub = document.getElementById("brandSub");
-            if (sub) sub.textContent = "Dedicated Indian Health Insurance Advisor · Gemini 2.5 Flash Live";
+            if (sub) sub.textContent = "Independent Health Insurance Advisor · AI Live (Gemini + Groq)";
           }
         })
         .catch(() => {});

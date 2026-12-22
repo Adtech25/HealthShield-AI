@@ -137,7 +137,10 @@ export async function POST(req: NextRequest) {
     }
 
     const apiKey = process.env.GEMINI_API_KEY?.trim() || "";
-    const model = process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+    const model =
+      process.env.GEMINI_MODEL?.trim() && process.env.GEMINI_MODEL.trim() !== "gemini-2.5-flash"
+        ? process.env.GEMINI_MODEL.trim()
+        : "gemini-3.5-flash-lite";
 
     if (!apiKey) {
       return Response.json({
