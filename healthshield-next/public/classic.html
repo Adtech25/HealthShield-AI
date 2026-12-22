@@ -1239,45 +1239,165 @@
   }
   .check-item.done .check-box { background: var(--health); border-color: var(--health); }
 
-  /* Floating Bottom AI Bar + Popover Drawer */
+  /* Floating "Explore with AI" Pill Launcher + Premium Assistant Drawer */
+  .explore-ai-btn {
+    position: fixed;
+    right: 348px;
+    bottom: 22px;
+    z-index: 35;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    border: 0;
+    background: #0D3A6D;
+    color: #FFFFFF;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(13, 58, 109, 0.34);
+    transition: right 0.24s ease, transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, opacity 0.18s ease;
+  }
+  .explore-ai-btn:hover {
+    background: #0B315C;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(13, 58, 109, 0.42);
+  }
+  .explore-ai-btn.rail-collapsed { right: 24px; }
+  .explore-ai-btn.hidden { opacity: 0; pointer-events: none; transform: translateY(10px) scale(0.95); }
+
   .ai-dock {
-    position: absolute;
-    left: 20px;
-    right: 20px;
-    bottom: 14px;
-    z-index: 25;
+    position: fixed;
+    right: 344px;
+    bottom: 18px;
+    z-index: 45;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-end;
     pointer-events: none;
+    transition: right 0.24s ease;
   }
+  .ai-dock.rail-collapsed { right: 20px; }
   .ai-popover {
-    width: min(820px, 100%);
-    max-height: 360px;
-    background: #fff;
-    border: 1px solid var(--border-strong);
-    border-radius: 18px;
-    box-shadow: var(--shadow-lg);
-    margin-bottom: 10px;
+    width: min(390px, calc(100vw - 24px));
+    height: min(630px, calc(100vh - 86px));
+    background: #FAF7F6;
+    border: 1px solid #E5DCDF;
+    border-radius: 22px;
+    box-shadow: 0 22px 60px rgba(20, 12, 18, 0.22);
     display: flex;
     flex-direction: column;
     overflow: hidden;
     pointer-events: auto;
-    animation: fadeUp 0.2s ease both;
+    animation: fadeUp 0.22s ease both;
+    transition: width 0.22s ease, height 0.22s ease;
+  }
+  .ai-popover.expanded {
+    width: min(560px, calc(100vw - 28px));
+    height: min(740px, calc(100vh - 54px));
   }
   .ai-popover.hidden { display: none; }
+
   .ai-pop-head {
-    padding: 10px 15px;
-    background: linear-gradient(90deg, #F5FCF9, #FDF7F9);
-    border-bottom: 1px solid var(--border);
+    padding: 13px 15px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #EFE8E6;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    font-size: 12px;
-    font-weight: 700;
+    gap: 11px;
   }
+  .ai-app-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #8E1148 0%, #680B34 100%);
+    color: #F3C86B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    box-shadow: 0 4px 12px rgba(142, 17, 72, 0.26);
+  }
+  .ai-head-copy { flex: 1; min-width: 0; }
+  .ai-head-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #1F181B;
+    line-height: 1.2;
+  }
+  .ai-head-sub {
+    font-size: 11.5px;
+    color: #6E5F66;
+    font-weight: 500;
+    margin-top: 1px;
+  }
+  .ai-head-btns { display: flex; align-items: center; gap: 5px; }
+  .ai-hdr-ico {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid #EAE2DF;
+    background: #FFFFFF;
+    color: #5C4F55;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.14s ease;
+    padding: 0;
+  }
+  .ai-hdr-ico:hover { border-color: #97144D; color: #97144D; background: #FBEFF4; }
+
+  .ai-carried-card {
+    margin: 12px 14px 4px;
+    background: #F4F8FD;
+    border: 1px solid #DCE7F5;
+    border-radius: 14px;
+    padding: 11px 13px;
+    position: relative;
+  }
+  .ai-carried-card.hidden { display: none; }
+  .ai-carried-lbl {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #14477D;
+    margin-bottom: 7px;
+  }
+  .ai-carried-x {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    border: 0;
+    background: transparent;
+    color: #6B7B93;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 2px 5px;
+  }
+  .ai-carried-x:hover { color: #14477D; }
+  .ai-carried-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ai-cpill {
+    background: #FFFFFF;
+    border: 1px solid #D7E3F2;
+    color: #1E3A5F;
+    border-radius: 999px;
+    padding: 3.5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
   .ai-pop-feed {
-    padding: 12px 15px;
+    padding: 10px 14px 12px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -1285,43 +1405,68 @@
     flex: 1;
   }
   .ai-msg {
-    padding: 9px 12px;
-    border-radius: 12px;
-    font-size: 12.5px;
-    line-height: 1.5;
+    padding: 11px 14px;
+    border-radius: 15px;
+    font-size: 13px;
+    line-height: 1.55;
     max-width: 90%;
   }
   .ai-msg.user {
     align-self: flex-end;
-    background: var(--brand);
+    background: #0D3A6D;
     color: #fff;
     border-bottom-right-radius: 4px;
   }
   .ai-msg.bot {
     align-self: flex-start;
-    background: #F6F3F0;
-    color: var(--text);
-    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: #2C2227;
+    border: 1px solid #EBE3E1;
     border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 8px rgba(31, 24, 27, 0.03);
   }
   .ai-msg-actions {
-    margin-top: 7px;
+    margin-top: 8px;
     display: flex;
     gap: 6px;
     flex-wrap: wrap;
   }
-  .ai-bar {
-    width: min(820px, 100%);
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(12px);
-    border: 1.5px solid var(--border-strong);
+
+  .ai-quick-row {
+    padding: 6px 14px 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ai-chip-btn {
+    border: 1px solid #D6E2F0;
+    background: #FFFFFF;
+    color: #14477D;
     border-radius: 999px;
-    padding: 6px 8px 6px 14px;
+    padding: 5px 11px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.14s ease;
+  }
+  .ai-chip-btn:hover { background: #14477D; border-color: #14477D; color: #fff; }
+
+  .ai-bar {
+    margin: 0 14px 10px;
+    background: #FFFFFF;
+    border: 1px solid #E2D9D6;
+    border-radius: 999px;
+    padding: 5px 6px 5px 15px;
     display: flex;
     align-items: center;
-    gap: 8px;
-    box-shadow: 0 10px 28px rgba(31, 24, 27, 0.12);
+    gap: 6px;
+    box-shadow: 0 2px 10px rgba(31, 24, 27, 0.05);
     pointer-events: auto;
+  }
+  .ai-bar:focus-within {
+    border-color: #14477D;
+    box-shadow: 0 0 0 3px rgba(20, 71, 125, 0.10);
   }
   .ai-bar input {
     flex: 1;
@@ -1332,25 +1477,13 @@
     outline: none;
     min-width: 0;
   }
-  .ai-chip-btn {
-    border: 1px solid var(--health-border);
-    background: var(--health-soft);
-    color: var(--health-dark);
-    border-radius: 999px;
-    padding: 5px 10px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .ai-chip-btn:hover { background: var(--health); color: #fff; }
   .icon-btn {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    border: 1px solid var(--border-strong);
-    background: #fff;
-    color: var(--navy);
+    border: 0;
+    background: #EEF3FA;
+    color: #14477D;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1358,16 +1491,78 @@
     flex: none;
     transition: all 0.15s;
   }
+  .icon-btn:hover { background: #DCE6F3; }
   .icon-btn.recording {
     background: var(--brand);
     color: #fff;
-    border-color: var(--brand);
     animation: pulseRing 1.4s infinite;
   }
   .icon-btn.send {
     background: var(--brand);
     color: #fff;
-    border-color: var(--brand);
+  }
+  .icon-btn.send:hover { background: var(--brand-dark); }
+
+  .ai-resume-card {
+    margin: 0 14px 8px;
+    background: #F4F8FD;
+    border: 1px solid #DCE7F5;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .ai-resume-card:hover { border-color: #14477D; background: #EAF2FC; }
+  .ai-resume-ico {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1px solid #D7E3F2;
+    color: #14477D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .ai-resume-copy { flex: 1; min-width: 0; }
+  .ai-resume-title { font-size: 12px; font-weight: 700; color: #14477D; line-height: 1.25; }
+  .ai-resume-sub { font-size: 10.5px; color: #5C6C80; margin-top: 1px; }
+  .ai-resume-dots {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding-left: 8px;
+    border-left: 1px solid #D8E3F0;
+    flex: none;
+  }
+  .ai-rdot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ai-back-link {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: 3px 12px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #6E5F66;
+    cursor: pointer;
+    text-align: center;
+  }
+  .ai-back-link:hover { color: #14477D; }
   }
   .icon-btn.send:hover { background: var(--brand-dark); }
 
@@ -1624,15 +1819,16 @@
     .sidebar.open { right: 0; }
     .sidebar-scrim.open { display: block; }
     .side-close { display: inline-flex; }
-    .ai-chip-btn { display: none; }
+    .explore-ai-btn { right: 16px !important; bottom: 16px; padding: 11px 18px; font-size: 13.5px; }
+    .ai-dock { right: 12px !important; bottom: 12px; }
   }
   @media (max-width: 640px) {
     .header { padding: 10px 14px; }
-    .content { padding: 14px 12px 100px; }
+    .content { padding: 14px 12px 92px; }
     .grid-2, .grid-3, .grid-4, .pc-kpis, .pc-details { grid-template-columns: 1fr; }
     .sim-bar-row { grid-template-columns: 1fr; gap: 5px; }
     .hide-sm { display: none; }
-    .ai-dock { left: 10px; right: 10px; }
+    .ai-popover { height: calc(100vh - 24px); }
   }
 
   /* Print styles for clean Summary Report */
@@ -1749,30 +1945,79 @@
       </div>
     </main>
 
-    <!-- Floating Bottom AI Assistant Dock -->
-    <div class="ai-dock">
-      <div class="ai-popover hidden" id="aiPopover">
+    <!-- Floating "Explore with AI" Pill Launcher -->
+    <button type="button" class="explore-ai-btn" id="btnExploreAI" aria-label="Explore with AI">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+      </svg>
+      <span>Explore with AI</span>
+    </button>
+
+    <!-- Floating Health Assistant Drawer (matches reference design!) -->
+    <div class="ai-dock" id="aiDock">
+      <div class="ai-popover hidden" id="aiPopover" role="dialog" aria-label="Health Insurance Assistant">
         <div class="ai-pop-head">
-          <span>✨ HealthShield AI Advisor <span id="aiModeTag" class="badge green" style="margin-left:6px;">Local Grounded</span></span>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <button type="button" class="fchip" id="btnAiClear" style="padding:2px 8px;font-size:10px;">Clear</button>
-            <button type="button" class="fchip" id="btnAiClose" style="padding:2px 8px;font-size:10px;">✕</button>
+          <div class="ai-app-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+            </svg>
+          </div>
+          <div class="ai-head-copy">
+            <div class="ai-head-title">Insurance Assistant</div>
+            <div class="ai-head-sub" id="aiCarriedSub">4 of 6 details carried over</div>
+          </div>
+          <div class="ai-head-btns">
+            <button type="button" class="ai-hdr-ico" id="btnAiExpand" title="Expand / Compact drawer">⇤</button>
+            <button type="button" class="ai-hdr-ico" id="btnAiClear" title="Clear conversation">—</button>
+            <button type="button" class="ai-hdr-ico" id="btnAiClose" title="Close assistant">✕</button>
           </div>
         </div>
+
+        <div class="ai-carried-card" id="aiCarriedCard">
+          <div class="ai-carried-lbl">Carried over from calculator</div>
+          <button type="button" class="ai-carried-x" id="btnHideCarried" title="Dismiss banner">✕</button>
+          <div class="ai-carried-pills" id="aiCarriedPills"></div>
+        </div>
+
         <div class="ai-pop-feed" id="aiFeed"></div>
+
+        <div class="ai-quick-row">
+          <button type="button" class="ai-chip-btn" data-prompt="Compare top 3 plans for my profile">View plans</button>
+          <button type="button" class="ai-chip-btn" data-prompt="Which plan do you recommend for my family?">Recommend a plan</button>
+          <button type="button" class="ai-chip-btn" data-prompt="HDFC vs Niva Bupa compare karo">HDFC vs Niva?</button>
+          <button type="button" class="ai-chip-btn" data-prompt="Room rent cap se kitna loss hota hai?">Room rent trap?</button>
+          <button type="button" class="ai-chip-btn" data-prompt="80D tax saving batao">80D tax saving</button>
+        </div>
+
+        <form class="ai-bar" id="aiForm" autocomplete="off">
+          <input id="aiInput" type="text" placeholder="Ask anything" />
+          <button type="button" class="icon-btn" id="btnVoice" title="Voice input (EN / Hinglish / हिंदी)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="16" y1="7" x2="16" y2="17"/><line x1="20" y1="10" x2="20" y2="14"/>
+            </svg>
+          </button>
+          <button type="submit" class="icon-btn send" id="btnAiSend" title="Send" style="display:none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+
+        <button type="button" class="ai-resume-card" id="btnAiResume">
+          <div class="ai-resume-ico" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          </div>
+          <div class="ai-resume-copy">
+            <div class="ai-resume-title">Resume journey on the website</div>
+            <div class="ai-resume-sub">Opens 80D &amp; shortlist summary — no lead created yet</div>
+          </div>
+          <div class="ai-resume-dots">
+            <span class="ai-rdot" style="background:#15803D;">W</span>
+            <span class="ai-rdot" style="background:#97144D;">☎</span>
+            <span style="color:#64748B;font-weight:700;font-size:13px;">›</span>
+          </div>
+        </button>
+
+        <button type="button" class="ai-back-link" id="btnAiBack">‹ Back to the advisor — your chat stays open</button>
       </div>
-      <form class="ai-bar" id="aiForm" autocomplete="off">
-        <button type="button" class="ai-chip-btn" id="btnAiToggle" title="Open AI chat">💬 AI</button>
-        <input id="aiInput" type="text" placeholder="Ask anything: e.g. 'Parents 62 diabetes best plan' or 'HDFC vs Niva'" />
-        <button type="button" class="ai-chip-btn" data-prompt="Compare top 3 plans for my profile">Top 3</button>
-        <button type="button" class="ai-chip-btn" data-prompt="Room rent cap se kitna loss hota hai?">Room Trap?</button>
-        <button type="button" class="icon-btn" id="btnVoice" title="Voice input (EN / Hinglish / हिंदी)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-        </button>
-        <button type="submit" class="icon-btn send" title="Ask HealthShield AI">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-        </button>
-      </form>
     </div>
   </div>
 
@@ -2557,7 +2802,8 @@
       document.getElementById("sideMatchFill").style.width = `${top.score}%`;
     }
     document.getElementById("pinCount").textContent = state.pins.length;
-    document.getElementById("aiModeTag").textContent = state.proxyUrl ? "Proxy Connected" : "Local Grounded";
+    const tagEl = document.getElementById("aiModeTag");
+    if (tagEl) tagEl.textContent = state.proxyUrl ? "Proxy Connected" : "Local Grounded";
   }
 
   function renderAdvisorView() {
@@ -3702,10 +3948,29 @@
 
   function renderAiFeed() {
     const pop = document.getElementById("aiPopover");
-    pop.classList.toggle("hidden", !state.aiOpen);
+    const fab = document.getElementById("btnExploreAI");
+    if (pop) pop.classList.toggle("hidden", !state.aiOpen);
+    if (fab) fab.classList.toggle("hidden", !!state.aiOpen);
+
+    // Sync live "Carried over from calculator" pills
+    const p = state.profile;
+    const pills = [];
+    if (p.name) pills.push(p.name);
+    if (p.city) pills.push(p.city);
+    pills.push(`Age ${p.age}`);
+    pills.push(`${p.adults} Adult${p.adults > 1 ? "s" : ""}${p.kids ? ` · ${p.kids}K` : ""}${p.parents ? ` · ${p.parents}P` : ""}`);
+    pills.push(`${fmtCover(p.coverL)} Cover`);
+    if (p.peds && !p.peds.includes("none")) pills.push(p.peds.map(x => x.toUpperCase()).join(", "));
+    const carriedCount = Math.min(6, (p.name ? 1 : 0) + 1 + 1 + 1 + 1 + (p.peds && !p.peds.includes("none") ? 1 : 0));
+    const subEl = document.getElementById("aiCarriedSub");
+    if (subEl) subEl.textContent = `${carriedCount} of 6 details carried over`;
+    const pillsEl = document.getElementById("aiCarriedPills");
+    if (pillsEl) pillsEl.innerHTML = pills.map(x => `<span class="ai-cpill">${esc(x)}</span>`).join("");
+
     const feed = document.getElementById("aiFeed");
     if (!state.aiMessages.length) {
-      feed.innerHTML = `<div class="ai-msg bot">Hi! Ask me anything about Indian Health Insurance — e.g. <i>"HDFC vs Niva Bupa"</i>, <i>"Parents 62 diabetes"</i>, <i>"Maternity plan"</i>, or <i>"Room rent trap"</i>.</div>`;
+      const hiName = p.name ? `Hi ${esc(p.name.split(" ")[0])}` : "Hi there";
+      feed.innerHTML = `<div class="ai-msg bot">${hiName} — I've picked up <b>${esc(p.city)}</b>, <b>age ${p.age}</b>, <b>${p.adults} Adult${p.adults > 1 ? "s" : ""}</b> &amp; <b>${fmtCover(p.coverL)} cover</b> from your profile, so we can skip straight to the interesting part.<br><br>Tap <b>View plans</b> and I'll rank what fits — or speak/type what you're looking for.</div>`;
       return;
     }
     feed.innerHTML = state.aiMessages.map(m => `
@@ -4062,7 +4327,11 @@
     const applyDesktopSidebar = (collapsed) => {
       const sb = document.getElementById("sidebar");
       const edge = document.getElementById("btnRailEdgeToggle");
+      const fab = document.getElementById("btnExploreAI");
+      const dock = document.getElementById("aiDock");
       if (sb) sb.classList.toggle("collapsed", !!collapsed);
+      if (fab) fab.classList.toggle("rail-collapsed", !!collapsed);
+      if (dock) dock.classList.toggle("rail-collapsed", !!collapsed);
       if (edge) {
         edge.classList.toggle("collapsed", !!collapsed);
         edge.title = collapsed ? "Expand Profile Panel" : "Collapse Profile Panel";
@@ -4149,13 +4418,28 @@
       openCompareModal();
     };
 
-    // AI Bar & Voice
-    document.getElementById("btnAiToggle").onclick = () => {
-      state.aiOpen = !state.aiOpen;
-      renderAiFeed();
+    // Floating "Explore with AI" Pill & Assistant Drawer controls
+    const exploreBtn = document.getElementById("btnExploreAI");
+    if (exploreBtn) exploreBtn.onclick = () => { state.aiOpen = true; saveState(); renderAiFeed(); };
+    document.getElementById("btnAiClose").onclick = () => { state.aiOpen = false; saveState(); renderAiFeed(); };
+    const backBtn = document.getElementById("btnAiBack");
+    if (backBtn) backBtn.onclick = () => { state.aiOpen = false; saveState(); renderAiFeed(); };
+    const expandBtn = document.getElementById("btnAiExpand");
+    if (expandBtn) expandBtn.onclick = () => {
+      const pop = document.getElementById("aiPopover");
+      if (pop) {
+        const exp = pop.classList.toggle("expanded");
+        expandBtn.textContent = exp ? "⇥" : "⇤";
+      }
     };
-    document.getElementById("btnAiClose").onclick = () => {
+    const hideCarried = document.getElementById("btnHideCarried");
+    if (hideCarried) hideCarried.onclick = () => {
+      document.getElementById("aiCarriedCard")?.classList.add("hidden");
+    };
+    const resumeBtn = document.getElementById("btnAiResume");
+    if (resumeBtn) resumeBtn.onclick = () => {
       state.aiOpen = false;
+      gotoStep("tax");
       renderAiFeed();
     };
     document.getElementById("btnAiClear").onclick = () => {
@@ -4163,12 +4447,17 @@
       saveState();
       renderAiFeed();
     };
+    const aiInp = document.getElementById("aiInput");
+    const aiSend = document.getElementById("btnAiSend");
+    if (aiInp && aiSend) {
+      aiInp.oninput = () => { aiSend.style.display = aiInp.value.trim() ? "flex" : "none"; };
+    }
     document.getElementById("aiForm").onsubmit = e => {
       e.preventDefault();
-      const inp = document.getElementById("aiInput");
-      if (inp.value.trim()) {
-        askAI(inp.value);
-        inp.value = "";
+      if (aiInp && aiInp.value.trim()) {
+        askAI(aiInp.value);
+        aiInp.value = "";
+        if (aiSend) aiSend.style.display = "none";
       }
     };
     document.querySelectorAll("[data-prompt]").forEach(b => {
