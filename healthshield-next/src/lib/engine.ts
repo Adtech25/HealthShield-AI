@@ -165,8 +165,8 @@ export function rankPlans(p: HealthProfile, riders: RiderId[]): RankedPlan[] {
   items.forEach((item) => {
     const pl = item.plan;
     const c = item.calc;
-    const csrN = clamp(((pl.csr - 96.5) / 3.0) * 100, 40, 100);
-    const solN = clamp(((pl.solvency - 1.5) / 1.2) * 100, 55, 100);
+    const csrN = clamp(((pl.csr - 90.0) / 9.0) * 100, 35, 100);
+    const solN = clamp(((pl.solvency - 1.5) / 1.5) * 100, 45, 100);
     const claimTrust = clamp(csrN * 0.72 + solN * 0.28, 45, 100);
 
     let clauses = pl.clauseScore;
@@ -179,7 +179,7 @@ export function rankPlans(p: HealthProfile, riders: RiderId[]): RankedPlan[] {
     if (p.peds.some((x) => x === "diabetes" || x === "bp" || x === "asthma") && c.effectivePedYrs <= 1) clauses += 6;
     clauses = clamp(clauses, 45, 100);
 
-    const hospN = clamp((pl.hospitals / 16000) * 100, 48, 100);
+    const hospN = clamp((pl.hospitals / 22000) * 100, 45, 100);
     const speedN = clamp(100 - (pl.claimTimeMin - 35) * 1.4, 48, 100);
     const netSpeed = clamp(hospN * 0.58 + speedN * 0.42, 48, 100);
     const cost = maxY === minY ? 88 : clamp(100 - ((c.yearly - minY) / (maxY - minY)) * 34, 60, 100);

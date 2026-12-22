@@ -4,7 +4,9 @@ import React from "react";
 import { AlertCircle, ArrowRight, BarChart3, Calculator, CheckCircle2, FileSearch, Hospital } from "lucide-react";
 import { getCityObj, recommendedCoverL } from "@/lib/engine";
 import { ParentsSplitOptimizer } from "../advisor/ParentsSplitOptimizer";
+import { SuperTopUpComboCard } from "../advisor/SuperTopUpComboCard";
 import { TimelineProjectionCard } from "../advisor/TimelineProjectionCard";
+import { UI_STRINGS } from "@/lib/i18n";
 import { fmtCompact, fmtCover, fmtINR } from "@/lib/format";
 import type { HealthProfile, RankedPlan, RiderId, StepId } from "@/lib/types";
 
@@ -19,6 +21,7 @@ interface Props {
 }
 
 export function AdvisorView({ profile, riders, ranked, pins, onStep, onPin, onSimPlan }: Props) {
+  const t = UI_STRINGS[profile.lang] || UI_STRINGS.en;
   const city = getCityObj(profile.city);
   const recL = recommendedCoverL(profile);
   const top3 = ranked.slice(0, 3);
@@ -73,9 +76,9 @@ export function AdvisorView({ profile, riders, ranked, pins, onStep, onPin, onSi
         <div className="grid grid-cols-1 xl:grid-cols-[1.4fr_1fr] gap-6 items-center">
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-md bg-[#F0FDFA] border border-[#99F6E4] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#0F766E]">
-              Advisory Summary · {profile.city}
+              {t.advisorySummary} · {profile.city}
             </div>
-            <h1 className="mt-2.5 text-[22px] font-bold tracking-tight text-[#0F172A]">{greeting}</h1>
+            <h1 className="mt-2.5 text-[22px] font-bold tracking-tight text-[#0F172A]">{profile.name ? greeting : t.blueprintTitle}</h1>
             <p className="mt-1.5 text-[13px] text-[#475569] leading-relaxed">
               Calibrated for <b className="text-[#0F172A]">{membersTxt}</b> at age{" "}
               <b className="text-[#0F172A]">{profile.age}</b> with{" "}
@@ -87,14 +90,14 @@ export function AdvisorView({ profile, riders, ranked, pins, onStep, onPin, onSi
                 onClick={() => onStep("compare")}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A] px-3.5 py-2 text-[12px] font-semibold text-white hover:bg-[#0F766E] transition cursor-pointer"
               >
-                Compare all 10 plans <ArrowRight className="h-3.5 w-3.5" />
+                {t.compareAllBtn} <ArrowRight className="h-3.5 w-3.5" />
               </button>
               <button
                 type="button"
                 onClick={() => onStep("simulator")}
                 className="rounded-lg border border-[#D1D5DB] bg-white px-3.5 py-2 text-[12px] font-semibold text-[#334155] hover:border-[#0F172A] transition cursor-pointer"
               >
-                Run Bill Simulator
+                {t.runSimBtn}
               </button>
             </div>
           </div>
@@ -206,6 +209,9 @@ export function AdvisorView({ profile, riders, ranked, pins, onStep, onPin, onSi
           </div>
         </div>
       </div>
+
+      {/* Base + Super Top-Up Smart Combo Calculator */}
+      <SuperTopUpComboCard profile={profile} riders={riders} topPlan={ranked[0]} />
 
       {/* Feature #2: Combined vs Split Parents Optimizer */}
       <ParentsSplitOptimizer profile={profile} riders={riders} topPlan={ranked[0]} />

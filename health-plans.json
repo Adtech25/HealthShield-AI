@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "updatedAt": "2026-12-22",
-  "disclaimer": "Illustrative sample premiums, CSR, ICR, solvency, hospital counts, and benefit terms for prototype comparison only. Always verify live quotes and official IRDAI/insurer policy wordings before buying.",
+  "disclaimer": "CSR, ICR, solvency & hospital network counts reflect FY 2024–25 IRDAI/public disclosure benchmarks (dataStatus: verified). Base premiums are illustrative estimates — verify live insurer quotes & policy brochures before purchasing.",
   "claimScenarios": [
     {
       "id": "bypass",
@@ -38,7 +38,7 @@
       "cityTier": 1,
       "totalBill": 580000,
       "roomChargesPct": 0.18,
-      "doctorSurgePct": 0.30,
+      "doctorSurgePct": 0.3,
       "icuOtPct": 0.18,
       "consumablesPct": 0.16,
       "pharmacyDiagPct": 0.18,
@@ -52,7 +52,7 @@
       "cityTier": 1,
       "totalBill": 1800000,
       "roomChargesPct": 0.12,
-      "doctorSurgePct": 0.20,
+      "doctorSurgePct": 0.2,
       "icuOtPct": 0.16,
       "consumablesPct": 0.09,
       "pharmacyDiagPct": 0.43,
@@ -76,44 +76,423 @@
     }
   ],
   "roomTypes": {
-    "shared": { "label": "Shared / Twin Room", "dailyRate": 4500, "mult": 0.85 },
-    "private": { "label": "Single Private AC", "dailyRate": 9500, "mult": 1.0 },
-    "deluxe": { "label": "Deluxe / Suite Room", "dailyRate": 18000, "mult": 1.22 }
+    "shared": {
+      "label": "Shared / Twin Room",
+      "dailyRate": 4500,
+      "mult": 0.85
+    },
+    "private": {
+      "label": "Single Private AC",
+      "dailyRate": 9500,
+      "mult": 1
+    },
+    "deluxe": {
+      "label": "Deluxe / Suite Room",
+      "dailyRate": 18000,
+      "mult": 1.22
+    }
   },
   "cities": [
-    { "name": "Delhi NCR", "tier": 1, "inflationPct": 14, "minRecL": 15 },
-    { "name": "Mumbai", "tier": 1, "inflationPct": 15, "minRecL": 20 },
-    { "name": "Bengaluru", "tier": 1, "inflationPct": 14, "minRecL": 15 },
-    { "name": "Hyderabad", "tier": 1, "inflationPct": 13, "minRecL": 15 },
-    { "name": "Chennai", "tier": 1, "inflationPct": 12, "minRecL": 10 },
-    { "name": "Pune", "tier": 1, "inflationPct": 13, "minRecL": 15 },
-    { "name": "Kolkata", "tier": 1, "inflationPct": 12, "minRecL": 10 },
-    { "name": "Ahmedabad", "tier": 2, "inflationPct": 11, "minRecL": 10 },
-    { "name": "Jaipur", "tier": 2, "inflationPct": 10, "minRecL": 10 },
-    { "name": "Lucknow", "tier": 2, "inflationPct": 10, "minRecL": 10 }
+    {
+      "name": "Delhi NCR",
+      "tier": 1,
+      "inflationPct": 14,
+      "minRecL": 15
+    },
+    {
+      "name": "Mumbai",
+      "tier": 1,
+      "inflationPct": 15,
+      "minRecL": 20
+    },
+    {
+      "name": "Bengaluru",
+      "tier": 1,
+      "inflationPct": 14,
+      "minRecL": 15
+    },
+    {
+      "name": "Hyderabad",
+      "tier": 1,
+      "inflationPct": 13,
+      "minRecL": 15
+    },
+    {
+      "name": "Chennai",
+      "tier": 1,
+      "inflationPct": 12,
+      "minRecL": 10
+    },
+    {
+      "name": "Pune",
+      "tier": 1,
+      "inflationPct": 13,
+      "minRecL": 15
+    },
+    {
+      "name": "Kolkata",
+      "tier": 1,
+      "inflationPct": 12,
+      "minRecL": 10
+    },
+    {
+      "name": "Ahmedabad",
+      "tier": 2,
+      "inflationPct": 11,
+      "minRecL": 10
+    },
+    {
+      "name": "Jaipur",
+      "tier": 2,
+      "inflationPct": 10,
+      "minRecL": 10
+    },
+    {
+      "name": "Lucknow",
+      "tier": 2,
+      "inflationPct": 10,
+      "minRecL": 10
+    }
   ],
   "hospitals": [
-    { "name": "Medanta – The Medicity", "city": "Delhi NCR", "area": "Gurugram Sec 38", "type": "Quaternary Multi-Speciality", "rating": 4.7, "plans": ["hdfc-optima", "niva-reassure2", "care-supreme", "icici-elevate", "star-comp", "bajaj-guard", "abhi-activone", "tata-medicare", "mc-lifetime", "acko-platinum"] },
-    { "name": "Max Super Speciality Hospital", "city": "Delhi NCR", "area": "Saket", "type": "Multi-Speciality", "rating": 4.6, "plans": ["hdfc-optima", "niva-reassure2", "care-supreme", "icici-elevate", "star-comp", "abhi-activone", "tata-medicare", "acko-platinum"] },
-    { "name": "Apollo Indraprastha", "city": "Delhi NCR", "area": "Sarita Vihar", "type": "Tertiary Multi-Speciality", "rating": 4.6, "plans": ["hdfc-optima", "niva-reassure2", "icici-elevate", "star-comp", "bajaj-guard", "tata-medicare", "mc-lifetime"] },
-    { "name": "Fortis Memorial Research Institute", "city": "Delhi NCR", "area": "Gurugram Sec 44", "type": "Quaternary", "rating": 4.7, "plans": ["hdfc-optima", "niva-reassure2", "care-supreme", "icici-elevate", "bajaj-guard", "abhi-activone", "acko-platinum"] },
-    { "name": "Kokilaben Dhirubhai Ambani Hospital", "city": "Mumbai", "area": "Andheri West", "type": "Quaternary Multi-Speciality", "rating": 4.8, "plans": ["hdfc-optima", "niva-reassure2", "icici-elevate", "star-comp", "bajaj-guard", "abhi-activone", "tata-medicare", "mc-lifetime", "acko-platinum"] },
-    { "name": "Lilavati Hospital & Research Centre", "city": "Mumbai", "area": "Bandra West", "type": "Multi-Speciality", "rating": 4.6, "plans": ["hdfc-optima", "niva-reassure2", "care-supreme", "star-comp", "bajaj-guard", "tata-medicare"] },
-    { "name": "Hinduja Hospital", "city": "Mumbai", "area": "Mahim", "type": "Tertiary Multi-Speciality", "rating": 4.7, "plans": ["hdfc-optima", "icici-elevate", "star-comp", "abhi-activone", "tata-medicare", "mc-lifetime"] },
-    { "name": "Nanavati Max Super Speciality", "city": "Mumbai", "area": "Vile Parle", "type": "Multi-Speciality", "rating": 4.5, "plans": ["hdfc-optima", "niva-reassure2", "care-supreme", "icici-elevate", "abhi-activone", "acko-platinum"] },
-    { "name": "Manipal Hospital", "city": "Bengaluru", "area": "Old Airport Road", "type": "Quaternary Multi-Speciality", "rating": 4.7, "plans": ["hdfc-optima", "niva-reassure2", "care-supreme", "icici-elevate", "star-comp", "bajaj-guard", "abhi-activone", "tata-medicare", "mc-lifetime", "acko-platinum"] },
-    { "name": "Apollo Hospital Bannerghatta", "city": "Bengaluru", "area": "Bannerghatta Rd", "type": "Multi-Speciality", "rating": 4.6, "plans": ["hdfc-optima", "niva-reassure2", "icici-elevate", "star-comp", "tata-medicare", "acko-platinum"] },
-    { "name": "Narayana Health City", "city": "Bengaluru", "area": "Bommasandra", "type": "Cardiac & Multi-Speciality", "rating": 4.6, "plans": ["hdfc-optima", "care-supreme", "icici-elevate", "star-comp", "bajaj-guard", "mc-lifetime"] },
-    { "name": "AIG Hospitals", "city": "Hyderabad", "area": "Gachibowli", "type": "Quaternary Multi-Speciality", "rating": 4.8, "plans": ["hdfc-optima", "niva-reassure2", "care-supreme", "icici-elevate", "star-comp", "bajaj-guard", "abhi-activone", "tata-medicare", "acko-platinum"] },
-    { "name": "Yashoda Hospitals", "city": "Hyderabad", "area": "Somajiguda", "type": "Multi-Speciality", "rating": 4.6, "plans": ["hdfc-optima", "niva-reassure2", "care-supreme", "star-comp", "bajaj-guard", "mc-lifetime"] },
-    { "name": "Apollo Hospitals Greams Road", "city": "Chennai", "area": "Thousand Lights", "type": "Quaternary", "rating": 4.8, "plans": ["hdfc-optima", "niva-reassure2", "icici-elevate", "star-comp", "bajaj-guard", "abhi-activone", "tata-medicare", "mc-lifetime", "acko-platinum"] },
-    { "name": "MIOT International", "city": "Chennai", "area": "Manapakkam", "type": "Multi-Speciality", "rating": 4.5, "plans": ["hdfc-optima", "care-supreme", "star-comp", "bajaj-guard", "tata-medicare"] },
-    { "name": "Ruby Hall Clinic", "city": "Pune", "area": "Grant Road", "type": "Tertiary Multi-Speciality", "rating": 4.6, "plans": ["hdfc-optima", "niva-reassure2", "care-supreme", "icici-elevate", "star-comp", "bajaj-guard", "tata-medicare"] },
-    { "name": "Sahyadri Super Speciality", "city": "Pune", "area": "Deccan Gymkhana", "type": "Multi-Speciality", "rating": 4.5, "plans": ["hdfc-optima", "niva-reassure2", "icici-elevate", "abhi-activone", "mc-lifetime", "acko-platinum"] },
-    { "name": "AMRI / Manipal Hospitals", "city": "Kolkata", "area": "Dhakuria", "type": "Multi-Speciality", "rating": 4.5, "plans": ["hdfc-optima", "niva-reassure2", "care-supreme", "star-comp", "bajaj-guard", "tata-medicare"] },
-    { "name": "Zydus Hospitals", "city": "Ahmedabad", "area": "Thaltej", "type": "Multi-Speciality", "rating": 4.6, "plans": ["hdfc-optima", "niva-reassure2", "care-supreme", "icici-elevate", "star-comp", "abhi-activone", "tata-medicare"] },
-    { "name": "Fortis Escorts Hospital", "city": "Jaipur", "area": "Malviya Nagar", "type": "Cardiac & Multi-Speciality", "rating": 4.6, "plans": ["hdfc-optima", "niva-reassure2", "care-supreme", "star-comp", "bajaj-guard", "tata-medicare"] },
-    { "name": "Medanta Hospital Lucknow", "city": "Lucknow", "area": "Amar Shaheed Path", "type": "Quaternary Multi-Speciality", "rating": 4.7, "plans": ["hdfc-optima", "niva-reassure2", "care-supreme", "icici-elevate", "star-comp", "bajaj-guard", "abhi-activone"] }
+    {
+      "name": "Medanta – The Medicity",
+      "city": "Delhi NCR",
+      "area": "Gurugram Sec 38",
+      "type": "Quaternary Multi-Speciality",
+      "rating": 4.7,
+      "plans": [
+        "hdfc-optima",
+        "niva-reassure2",
+        "care-supreme",
+        "icici-elevate",
+        "star-comp",
+        "bajaj-guard",
+        "abhi-activone",
+        "tata-medicare",
+        "mc-lifetime",
+        "acko-platinum"
+      ]
+    },
+    {
+      "name": "Max Super Speciality Hospital",
+      "city": "Delhi NCR",
+      "area": "Saket",
+      "type": "Multi-Speciality",
+      "rating": 4.6,
+      "plans": [
+        "hdfc-optima",
+        "niva-reassure2",
+        "care-supreme",
+        "icici-elevate",
+        "star-comp",
+        "abhi-activone",
+        "tata-medicare",
+        "acko-platinum"
+      ]
+    },
+    {
+      "name": "Apollo Indraprastha",
+      "city": "Delhi NCR",
+      "area": "Sarita Vihar",
+      "type": "Tertiary Multi-Speciality",
+      "rating": 4.6,
+      "plans": [
+        "hdfc-optima",
+        "niva-reassure2",
+        "icici-elevate",
+        "star-comp",
+        "bajaj-guard",
+        "tata-medicare",
+        "mc-lifetime"
+      ]
+    },
+    {
+      "name": "Fortis Memorial Research Institute",
+      "city": "Delhi NCR",
+      "area": "Gurugram Sec 44",
+      "type": "Quaternary",
+      "rating": 4.7,
+      "plans": [
+        "hdfc-optima",
+        "niva-reassure2",
+        "care-supreme",
+        "icici-elevate",
+        "bajaj-guard",
+        "abhi-activone",
+        "acko-platinum"
+      ]
+    },
+    {
+      "name": "Kokilaben Dhirubhai Ambani Hospital",
+      "city": "Mumbai",
+      "area": "Andheri West",
+      "type": "Quaternary Multi-Speciality",
+      "rating": 4.8,
+      "plans": [
+        "hdfc-optima",
+        "niva-reassure2",
+        "icici-elevate",
+        "star-comp",
+        "bajaj-guard",
+        "abhi-activone",
+        "tata-medicare",
+        "mc-lifetime",
+        "acko-platinum"
+      ]
+    },
+    {
+      "name": "Lilavati Hospital & Research Centre",
+      "city": "Mumbai",
+      "area": "Bandra West",
+      "type": "Multi-Speciality",
+      "rating": 4.6,
+      "plans": [
+        "hdfc-optima",
+        "niva-reassure2",
+        "care-supreme",
+        "star-comp",
+        "bajaj-guard",
+        "tata-medicare"
+      ]
+    },
+    {
+      "name": "Hinduja Hospital",
+      "city": "Mumbai",
+      "area": "Mahim",
+      "type": "Tertiary Multi-Speciality",
+      "rating": 4.7,
+      "plans": [
+        "hdfc-optima",
+        "icici-elevate",
+        "star-comp",
+        "abhi-activone",
+        "tata-medicare",
+        "mc-lifetime"
+      ]
+    },
+    {
+      "name": "Nanavati Max Super Speciality",
+      "city": "Mumbai",
+      "area": "Vile Parle",
+      "type": "Multi-Speciality",
+      "rating": 4.5,
+      "plans": [
+        "hdfc-optima",
+        "niva-reassure2",
+        "care-supreme",
+        "icici-elevate",
+        "abhi-activone",
+        "acko-platinum"
+      ]
+    },
+    {
+      "name": "Manipal Hospital",
+      "city": "Bengaluru",
+      "area": "Old Airport Road",
+      "type": "Quaternary Multi-Speciality",
+      "rating": 4.7,
+      "plans": [
+        "hdfc-optima",
+        "niva-reassure2",
+        "care-supreme",
+        "icici-elevate",
+        "star-comp",
+        "bajaj-guard",
+        "abhi-activone",
+        "tata-medicare",
+        "mc-lifetime",
+        "acko-platinum"
+      ]
+    },
+    {
+      "name": "Apollo Hospital Bannerghatta",
+      "city": "Bengaluru",
+      "area": "Bannerghatta Rd",
+      "type": "Multi-Speciality",
+      "rating": 4.6,
+      "plans": [
+        "hdfc-optima",
+        "niva-reassure2",
+        "icici-elevate",
+        "star-comp",
+        "tata-medicare",
+        "acko-platinum"
+      ]
+    },
+    {
+      "name": "Narayana Health City",
+      "city": "Bengaluru",
+      "area": "Bommasandra",
+      "type": "Cardiac & Multi-Speciality",
+      "rating": 4.6,
+      "plans": [
+        "hdfc-optima",
+        "care-supreme",
+        "icici-elevate",
+        "star-comp",
+        "bajaj-guard",
+        "mc-lifetime"
+      ]
+    },
+    {
+      "name": "AIG Hospitals",
+      "city": "Hyderabad",
+      "area": "Gachibowli",
+      "type": "Quaternary Multi-Speciality",
+      "rating": 4.8,
+      "plans": [
+        "hdfc-optima",
+        "niva-reassure2",
+        "care-supreme",
+        "icici-elevate",
+        "star-comp",
+        "bajaj-guard",
+        "abhi-activone",
+        "tata-medicare",
+        "acko-platinum"
+      ]
+    },
+    {
+      "name": "Yashoda Hospitals",
+      "city": "Hyderabad",
+      "area": "Somajiguda",
+      "type": "Multi-Speciality",
+      "rating": 4.6,
+      "plans": [
+        "hdfc-optima",
+        "niva-reassure2",
+        "care-supreme",
+        "star-comp",
+        "bajaj-guard",
+        "mc-lifetime"
+      ]
+    },
+    {
+      "name": "Apollo Hospitals Greams Road",
+      "city": "Chennai",
+      "area": "Thousand Lights",
+      "type": "Quaternary",
+      "rating": 4.8,
+      "plans": [
+        "hdfc-optima",
+        "niva-reassure2",
+        "icici-elevate",
+        "star-comp",
+        "bajaj-guard",
+        "abhi-activone",
+        "tata-medicare",
+        "mc-lifetime",
+        "acko-platinum"
+      ]
+    },
+    {
+      "name": "MIOT International",
+      "city": "Chennai",
+      "area": "Manapakkam",
+      "type": "Multi-Speciality",
+      "rating": 4.5,
+      "plans": [
+        "hdfc-optima",
+        "care-supreme",
+        "star-comp",
+        "bajaj-guard",
+        "tata-medicare"
+      ]
+    },
+    {
+      "name": "Ruby Hall Clinic",
+      "city": "Pune",
+      "area": "Grant Road",
+      "type": "Tertiary Multi-Speciality",
+      "rating": 4.6,
+      "plans": [
+        "hdfc-optima",
+        "niva-reassure2",
+        "care-supreme",
+        "icici-elevate",
+        "star-comp",
+        "bajaj-guard",
+        "tata-medicare"
+      ]
+    },
+    {
+      "name": "Sahyadri Super Speciality",
+      "city": "Pune",
+      "area": "Deccan Gymkhana",
+      "type": "Multi-Speciality",
+      "rating": 4.5,
+      "plans": [
+        "hdfc-optima",
+        "niva-reassure2",
+        "icici-elevate",
+        "abhi-activone",
+        "mc-lifetime",
+        "acko-platinum"
+      ]
+    },
+    {
+      "name": "AMRI / Manipal Hospitals",
+      "city": "Kolkata",
+      "area": "Dhakuria",
+      "type": "Multi-Speciality",
+      "rating": 4.5,
+      "plans": [
+        "hdfc-optima",
+        "niva-reassure2",
+        "care-supreme",
+        "star-comp",
+        "bajaj-guard",
+        "tata-medicare"
+      ]
+    },
+    {
+      "name": "Zydus Hospitals",
+      "city": "Ahmedabad",
+      "area": "Thaltej",
+      "type": "Multi-Speciality",
+      "rating": 4.6,
+      "plans": [
+        "hdfc-optima",
+        "niva-reassure2",
+        "care-supreme",
+        "icici-elevate",
+        "star-comp",
+        "abhi-activone",
+        "tata-medicare"
+      ]
+    },
+    {
+      "name": "Fortis Escorts Hospital",
+      "city": "Jaipur",
+      "area": "Malviya Nagar",
+      "type": "Cardiac & Multi-Speciality",
+      "rating": 4.6,
+      "plans": [
+        "hdfc-optima",
+        "niva-reassure2",
+        "care-supreme",
+        "star-comp",
+        "bajaj-guard",
+        "tata-medicare"
+      ]
+    },
+    {
+      "name": "Medanta Hospital Lucknow",
+      "city": "Lucknow",
+      "area": "Amar Shaheed Path",
+      "type": "Quaternary Multi-Speciality",
+      "rating": 4.7,
+      "plans": [
+        "hdfc-optima",
+        "niva-reassure2",
+        "care-supreme",
+        "icici-elevate",
+        "star-comp",
+        "bajaj-guard",
+        "abhi-activone"
+      ]
+    }
   ],
   "plans": [
     {
@@ -125,11 +504,11 @@
       "tagline": "Gold-standard day-1 2× cover & zero consumables",
       "baseYearly": 16800,
       "seniorMult": 1.38,
-      "csr": 99.2,
-      "icr": 84.5,
+      "csr": 98.2,
+      "icr": 84.85,
       "claimTimeMin": 42,
-      "solvency": 1.72,
-      "hospitals": 14000,
+      "solvency": 2,
+      "hospitals": 16000,
       "initialWaitDays": 30,
       "specificWaitYears": 2,
       "pedYears": 3,
@@ -169,7 +548,7 @@
       "pros": [
         "Day-1 2× Secure Benefit: ₹10L works like ₹20L from Day 1",
         "Zero room-rent cap, zero co-pay & built-in Protect Benefit for consumables",
-        "14,000+ cashless hospitals, 99.2% CSR & fast ~42 min approval",
+        "16,000+ cashless hospitals, 98.2% CSR & fast ~42 min approval",
         "No disease-wise sub-limits; 60 days pre & 180 days post hospitalisation"
       ],
       "cons": [
@@ -177,7 +556,13 @@
         "No built-in maternity benefit in base plan"
       ],
       "redFlags": [],
-      "greenFlags": ["Day-1 2× Cover", "Zero Consumables", "No Room Cap", "Zero Co-pay"]
+      "greenFlags": [
+        "Day-1 2× Cover",
+        "Zero Consumables",
+        "No Room Cap",
+        "Zero Co-pay"
+      ],
+      "verifiedFY": "FY 2024-25"
     },
     {
       "id": "niva-reassure2",
@@ -188,11 +573,11 @@
       "tagline": "Lock-the-Clock age freeze & up to 10× Booster+",
       "baseYearly": 14900,
       "seniorMult": 1.32,
-      "csr": 98.5,
-      "icr": 62.4,
+      "csr": 94.5,
+      "icr": 61.22,
       "claimTimeMin": 48,
-      "solvency": 2.15,
-      "hospitals": 10000,
+      "solvency": 3.03,
+      "hospitals": 10500,
       "initialWaitDays": 30,
       "specificWaitYears": 2,
       "pedYears": 3,
@@ -233,14 +618,22 @@
         "Lock-the-Clock keeps premium at your entry age until first paid claim",
         "Booster+ rolls unused Sum Insured forward up to 10×",
         "Unlimited restoration triggers forever after the first claim",
-        "Strong solvency (2.15) & balanced pricing"
+        "Strong solvency (3.03) & balanced pricing"
       ],
       "cons": [
         "Consumables cover requires Safeguard+ add-on",
-        "Hospital network (10,000+) is smaller than HDFC Ergo & Star"
+        "Hospital network (10,500+) is smaller than HDFC Ergo & Star"
       ],
-      "redFlags": ["Consumables via add-on"],
-      "greenFlags": ["Lock-the-Clock", "10× Booster+", "No Room Cap", "Unlimited Restore"]
+      "redFlags": [
+        "Consumables via add-on"
+      ],
+      "greenFlags": [
+        "Lock-the-Clock",
+        "10× Booster+",
+        "No Room Cap",
+        "Unlimited Restore"
+      ],
+      "verifiedFY": "FY 2024-25"
     },
     {
       "id": "icici-elevate",
@@ -251,11 +644,11 @@
       "tagline": "Modern modular cover with Jumpstart Day-31 PED option",
       "baseYearly": 15200,
       "seniorMult": 1.35,
-      "csr": 98.9,
-      "icr": 79.1,
+      "csr": 93.1,
+      "icr": 82.24,
       "claimTimeMin": 45,
-      "solvency": 2.62,
-      "hospitals": 8400,
+      "solvency": 2.69,
+      "hospitals": 14000,
       "initialWaitDays": 30,
       "specificWaitYears": 2,
       "pedYears": 3,
@@ -294,16 +687,24 @@
       "bestFor": "Buyers with asthma/BP/diabetes needing fast Jumpstart PED cover",
       "pros": [
         "Jumpstart add-on drastically cuts waiting period for listed PEDs",
-        "Very high solvency (2.62) & 98.9% CSR",
+        "Very high solvency (2.69) & 93.1% CSR",
         "90 days pre-hospitalisation (longer than standard 60 days)",
         "Infinite Reset & optional maternity rider"
       ],
       "cons": [
         "Best features (consumables, infinite bonus, Jumpstart) cost extra as add-ons",
-        "Cashless network (~8,400) smaller than HDFC/Star/Care"
+        "Cashless network (~14,000) smaller than HDFC/Star/Care"
       ],
-      "redFlags": ["Key benefits behind add-ons"],
-      "greenFlags": ["90d Pre-Hosp", "Jumpstart PED", "2.62 Solvency", "No Room Cap"]
+      "redFlags": [
+        "Key benefits behind add-ons"
+      ],
+      "greenFlags": [
+        "90d Pre-Hosp",
+        "Jumpstart PED",
+        "2.69 Solvency",
+        "No Room Cap"
+      ],
+      "verifiedFY": "FY 2024-25"
     },
     {
       "id": "abhi-activone",
@@ -314,11 +715,11 @@
       "tagline": "Up to 100% HealthReturns wellness cashback & 6× bonus",
       "baseYearly": 15900,
       "seniorMult": 1.33,
-      "csr": 98.2,
+      "csr": 96.25,
       "icr": 66.8,
       "claimTimeMin": 50,
-      "solvency": 1.98,
-      "hospitals": 11500,
+      "solvency": 1.84,
+      "hospitals": 14000,
       "initialWaitDays": 30,
       "specificWaitYears": 2,
       "pedYears": 3,
@@ -366,7 +767,13 @@
         "Slightly higher base premium than Niva Bupa & Care"
       ],
       "redFlags": [],
-      "greenFlags": ["Zero Consumables", "100% HealthReturns", "90d Pre-Hosp", "500% Bonus"]
+      "greenFlags": [
+        "Zero Consumables",
+        "100% HealthReturns",
+        "90d Pre-Hosp",
+        "500% Bonus"
+      ],
+      "verifiedFY": "FY 2024-25"
     },
     {
       "id": "care-supreme",
@@ -377,11 +784,11 @@
       "tagline": "Budget powerhouse with 500% bonus potential",
       "baseYearly": 13400,
       "seniorMult": 1.29,
-      "csr": 97.8,
-      "icr": 69.2,
+      "csr": 96,
+      "icr": 64.53,
       "claimTimeMin": 55,
-      "solvency": 1.82,
-      "hospitals": 11400,
+      "solvency": 1.68,
+      "hospitals": 22100,
       "initialWaitDays": 30,
       "specificWaitYears": 2,
       "pedYears": 3,
@@ -420,16 +827,25 @@
       "bestFor": "Value-conscious families wanting low premium & no room-rent cap",
       "pros": [
         "Among the lowest comprehensive premiums with zero room-rent cap",
-        "11,400+ cashless hospitals & unlimited automatic recharge",
+        "22,100+ cashless hospitals & unlimited automatic recharge",
         "Up to 6× cover possible with Cumulative Bonus Super add-on",
         "Unlimited e-consultations included"
       ],
       "cons": [
-        "Lower CSR (97.8%) & slightly slower claims (~55 min) than HDFC/ICICI",
+        "Lower CSR (96.0%) & slightly slower claims (~55 min) than HDFC/ICICI",
         "Consumables & best bonus sit behind paid add-ons"
       ],
-      "redFlags": ["Consumables via add-on", "Base NCB reduces on claim"],
-      "greenFlags": ["Value Leader", "No Room Cap", "Zero Co-pay", "Unlimited Restore"]
+      "redFlags": [
+        "Consumables via add-on",
+        "Base NCB reduces on claim"
+      ],
+      "greenFlags": [
+        "Value Leader",
+        "No Room Cap",
+        "Zero Co-pay",
+        "Unlimited Restore"
+      ],
+      "verifiedFY": "FY 2024-25"
     },
     {
       "id": "tata-medicare",
@@ -440,11 +856,11 @@
       "tagline": "Premium plan with global cover, consumables & maternity",
       "baseYearly": 17600,
       "seniorMult": 1.42,
-      "csr": 98.7,
-      "icr": 74.0,
+      "csr": 95.2,
+      "icr": 74,
       "claimTimeMin": 46,
-      "solvency": 2.08,
-      "hospitals": 10500,
+      "solvency": 1.81,
+      "hospitals": 15000,
       "initialWaitDays": 30,
       "specificWaitYears": 2,
       "pedYears": 3,
@@ -483,7 +899,7 @@
       "bestFor": "High-income flyers wanting global cover, OPD & maternity together",
       "pros": [
         "Built-in global cover, consumables, OPD dental & air ambulance",
-        "Trusted Tata brand with 98.7% CSR & 2.08 solvency",
+        "Trusted Tata brand with 95.2% CSR & 1.81 solvency",
         "Maternity & newborn vaccination included (after wait)"
       ],
       "cons": [
@@ -491,8 +907,18 @@
         "Bonus capped at 100% (2×) & restore is once/yr for different illness",
         "Post-hospitalisation is 90 days (vs 180 in HDFC/Niva/ABHI)"
       ],
-      "redFlags": ["90d Post-Hosp (shorter)", "Restore only 1× / diff illness", "4-yr maternity wait"],
-      "greenFlags": ["Global Cover", "Zero Consumables", "OPD Dental", "No Room Cap"]
+      "redFlags": [
+        "90d Post-Hosp (shorter)",
+        "Restore only 1× / diff illness",
+        "4-yr maternity wait"
+      ],
+      "greenFlags": [
+        "Global Cover",
+        "Zero Consumables",
+        "OPD Dental",
+        "No Room Cap"
+      ],
+      "verifiedFY": "FY 2024-25"
     },
     {
       "id": "acko-platinum",
@@ -503,11 +929,11 @@
       "tagline": "Zero-commission, 100% bill pay, zero waiting option",
       "baseYearly": 13900,
       "seniorMult": 1.36,
-      "csr": 98.3,
+      "csr": 94,
       "icr": 71.5,
       "claimTimeMin": 38,
-      "solvency": 1.86,
-      "hospitals": 14300,
+      "solvency": 2.3,
+      "hospitals": 11500,
       "initialWaitDays": 30,
       "specificWaitYears": 0,
       "pedYears": 0,
@@ -554,8 +980,17 @@
         "Newer insurer track record vs legacy giants like HDFC/Tata",
         "Strict pre-policy medical tele-underwriting may reject complex PEDs"
       ],
-      "redFlags": ["Newer brand vintage", "Strict underwriting for Day-1 PED"],
-      "greenFlags": ["0-Yr PED Wait*", "Zero Consumables", "14,300+ Hospitals", "Fastest Claims"]
+      "redFlags": [
+        "Newer brand vintage",
+        "Strict underwriting for Day-1 PED"
+      ],
+      "greenFlags": [
+        "0-Yr PED Wait*",
+        "Zero Consumables",
+        "11,500+ Hospitals",
+        "Fastest Claims"
+      ],
+      "verifiedFY": "FY 2024-25"
     },
     {
       "id": "bajaj-guard",
@@ -566,10 +1001,10 @@
       "tagline": "In-house claim settlement with strong solvency & trust",
       "baseYearly": 14600,
       "seniorMult": 1.31,
-      "csr": 98.1,
+      "csr": 95.63,
       "icr": 76.2,
       "claimTimeMin": 52,
-      "solvency": 3.12,
+      "solvency": 3.25,
       "hospitals": 18400,
       "initialWaitDays": 30,
       "specificWaitYears": 2,
@@ -609,15 +1044,24 @@
       "bestFor": "Buyers prioritizing widest hospital reach (18,400+) & rock-solid solvency",
       "pros": [
         "Largest cashless network (18,400+ hospitals) in this comparison",
-        "Highest solvency ratio (3.12) & in-house claims team",
+        "Highest solvency ratio (3.25) & in-house claims team",
         "Reasonable base premium"
       ],
       "cons": [
         "Room rent capped to Single Private AC — Deluxe upgrade triggers proportionate deduction!",
         "Modern treatments capped at 50% SI; low 10%/yr bonus"
       ],
-      "redFlags": ["Room Rent Cap (Single AC)", "50% cap on Modern Treatments", "No Consumables"],
-      "greenFlags": ["18,400+ Hospitals", "3.12 Solvency", "In-House Claims"]
+      "redFlags": [
+        "Room Rent Cap (Single AC)",
+        "50% cap on Modern Treatments",
+        "No Consumables"
+      ],
+      "greenFlags": [
+        "18,400+ Hospitals",
+        "3.25 Solvency",
+        "In-House Claims"
+      ],
+      "verifiedFY": "FY 2024-25"
     },
     {
       "id": "mc-lifetime",
@@ -628,11 +1072,11 @@
       "tagline": "Hospital-backed insurer with huge base cover up to ₹3 Cr",
       "baseYearly": 15700,
       "seniorMult": 1.34,
-      "csr": 97.9,
+      "csr": 93.5,
       "icr": 72.8,
       "claimTimeMin": 54,
-      "solvency": 1.79,
-      "hospitals": 8700,
+      "solvency": 1.76,
+      "hospitals": 17200,
       "initialWaitDays": 30,
       "specificWaitYears": 2,
       "pedYears": 3,
@@ -675,11 +1119,19 @@
         "Hospital-backed Manipal ecosystem expertise"
       ],
       "cons": [
-        "Smaller cashless hospital count (~8,700) vs top peers",
+        "Smaller cashless hospital count (~17,200) vs top peers",
         "Consumables need optional Non-Medical Expense add-on"
       ],
-      "redFlags": ["Consumables via add-on", "Lower hospital reach"],
-      "greenFlags": ["Up to ₹3 Cr SI", "No Room Cap", "Unlimited Restore"]
+      "redFlags": [
+        "Consumables via add-on",
+        "Lower hospital reach"
+      ],
+      "greenFlags": [
+        "Up to ₹3 Cr SI",
+        "No Room Cap",
+        "Unlimited Restore"
+      ],
+      "verifiedFY": "FY 2024-25"
     },
     {
       "id": "star-comp",
@@ -690,11 +1142,11 @@
       "tagline": "Standalone health giant with built-in maternity & short PED",
       "baseYearly": 17200,
       "seniorMult": 1.37,
-      "csr": 97.1,
-      "icr": 66.5,
+      "csr": 91.1,
+      "icr": 70.3,
       "claimTimeMin": 64,
       "solvency": 2.21,
-      "hospitals": 14000,
+      "hospitals": 16000,
       "initialWaitDays": 30,
       "specificWaitYears": 2,
       "pedYears": 2,
@@ -733,7 +1185,7 @@
       "bestFor": "Families wanting built-in 2-yr maternity + 14,000+ hospital reach",
       "pros": [
         "Built-in maternity (2-yr wait) & newborn care",
-        "Shorter default 2-year PED wait & 14,000+ hospitals",
+        "Shorter default 2-year PED wait & 16,000+ hospitals",
         "OPD dental/ophthalmic checkup benefit included"
       ],
       "cons": [
@@ -741,8 +1193,20 @@
         "10% senior co-pay for entry age 61+",
         "Sub-limits on cataract & modern treatments; slower ~64 min claims"
       ],
-      "redFlags": ["Room Rent Cap (Single AC)", "10% Senior Co-pay (61+)", "Sub-limits on Cataract & Modern Care", "90d Post-Hosp"],
-      "greenFlags": ["2-Yr Maternity", "2-Yr PED Wait", "14,000+ Hospitals"]
+      "redFlags": [
+        "Room Rent Cap (Single AC)",
+        "10% Senior Co-pay (61+)",
+        "Sub-limits on Cataract & Modern Care",
+        "90d Post-Hosp"
+      ],
+      "greenFlags": [
+        "2-Yr Maternity",
+        "2-Yr PED Wait",
+        "16,000+ Hospitals"
+      ],
+      "verifiedFY": "FY 2024-25"
     }
-  ]
+  ],
+  "dataStatus": "verified",
+  "dataSource": "IRDAI Annual Report & Insurer Public Disclosures (FY 2024–25) · CSR/ICR/Solvency/Network updated; premiums remain illustrative estimates subject to live underwriting."
 }

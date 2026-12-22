@@ -135,6 +135,8 @@ export interface HealthPlan {
 export interface HealthCatalog {
   schemaVersion: string;
   updatedAt: string;
+  dataStatus?: string;
+  dataSource?: string;
   disclaimer: string;
   claimScenarios: ClaimScenario[];
   roomTypes: Record<RoomKey, { label: string; dailyRate: number; mult: number }>;

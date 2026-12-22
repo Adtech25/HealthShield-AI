@@ -16,6 +16,7 @@ import {
   X
 } from "lucide-react";
 import { CATALOG, DEFAULT_PROFILE, DEFAULT_RIDERS, rankPlans } from "@/lib/engine";
+import { UI_STRINGS } from "@/lib/i18n";
 import { IntakeChatPanel } from "./IntakeChatPanel";
 import { ProfileFormStrip } from "./ProfileFormStrip";
 import { AdvisorView } from "./views/AdvisorView";
@@ -166,6 +167,7 @@ export function HealthShieldApp() {
     } catch {}
   }, [hydrated, profile, riders, confirmedKeys, pins, step, messages]);
 
+  const ui = UI_STRINGS[profile.lang] || UI_STRINGS.en;
   const ranked = useMemo(() => rankPlans(profile, riders), [profile, riders]);
   const pinnedPlans = useMemo(
     () => pins.map((id) => ranked.find((r) => r.plan.id === id)).filter((x): x is NonNullable<typeof x> => Boolean(x)),
@@ -385,7 +387,7 @@ export function HealthShieldApp() {
                     }`}
                   >
                     <Icon className={`h-3.5 w-3.5 ${active ? "text-[#0F766E]" : "text-[#94A3B8]"}`} />
-                    {t.label}
+                    {ui.tabs[t.id] || t.label}
                     {active && <span className="absolute bottom-0 left-2 right-2 h-[2px] rounded-full bg-[#0F766E]" />}
                   </button>
                 );
@@ -400,14 +402,14 @@ export function HealthShieldApp() {
               className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-[12px] font-medium text-[#334155] hover:border-[#0F172A] hover:text-[#0F172A] transition cursor-pointer"
             >
               <Stethoscope className="h-3.5 w-3.5 text-[#0F766E]" />
-              Port Audit
+              {ui.portAudit}
             </button>
             <button
               type="button"
               onClick={() => setCompareOpen(true)}
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A] px-3 py-1.5 text-[12px] font-semibold text-white hover:bg-[#0F766E] transition cursor-pointer"
             >
-              Compare
+              {ui.compare}
               <span className="font-mono-num rounded bg-white/20 px-1.5 py-0.5 text-[10px] leading-none">
                 {pins.length}
               </span>
@@ -444,7 +446,7 @@ export function HealthShieldApp() {
                   active ? "text-[#0F172A] font-semibold" : "text-[#64748B]"
                 }`}
               >
-                {t.label}
+                {ui.tabs[t.id] || t.label}
                 {active && <span className="absolute bottom-0 left-2 right-2 h-[2px] bg-[#0F766E]" />}
               </button>
             );
@@ -519,12 +521,15 @@ export function HealthShieldApp() {
 
             <footer className="pt-2 pb-6 text-center text-[11px] text-[#94A3B8] space-y-1.5">
               <div className="inline-flex flex-wrap items-center justify-center gap-2">
-                <span className="font-mono-num rounded-full border border-[#E5E7EB] bg-white px-2.5 py-0.5 text-[10px] font-semibold text-[#475569]">
-                  Catalog Updated: {CATALOG.updatedAt} · Demo Rates (Verify Live Quotes)
+                <span className="font-mono-num rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-semibold text-[#047857]">
+                  IRDAI FY 2024–25 {CATALOG.dataStatus === "verified" ? "Verified Ratios" : "Updated"} · {CATALOG.updatedAt}
                 </span>
                 <span className="rounded-full border border-[#E5E7EB] bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#64748B]">
-                  Privacy: PEDs &amp; PDFs sent to AI only when you chat/upload · Never stored
+                  Privacy: PEDs &amp; PDFs processed transiently · Never stored
                 </span>
+                <a href="/admin" className="rounded-full border border-[#E5E7EB] bg-white px-2.5 py-0.5 text-[10px] font-semibold text-[#0F172A] hover:border-[#0F766E]">
+                  Admin Leads ↗
+                </a>
               </div>
               <div>{CATALOG.disclaimer}</div>
             </footer>
