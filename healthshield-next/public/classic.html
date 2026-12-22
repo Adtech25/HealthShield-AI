@@ -1307,6 +1307,7 @@
   .ai-popover {
     width: min(390px, calc(100vw - 24px));
     height: min(630px, calc(100vh - 86px));
+    height: min(630px, calc(100dvh - 86px));
     background: #FAF7F6;
     border: 1px solid #E5DCDF;
     border-radius: 22px;
@@ -1321,10 +1322,12 @@
   .ai-popover.expanded {
     width: min(560px, calc(100vw - 28px));
     height: min(740px, calc(100vh - 54px));
+    height: min(740px, calc(100dvh - 54px));
   }
   .ai-popover.hidden { display: none; }
 
   .ai-pop-head {
+    flex: none;
     padding: 13px 15px;
     background: #FFFFFF;
     border-bottom: 1px solid #EFE8E6;
@@ -1376,6 +1379,7 @@
   .ai-hdr-ico:hover { border-color: #97144D; color: #97144D; background: #FBEFF4; }
 
   .ai-carried-card {
+    flex: none;
     margin: 12px 14px 4px;
     background: #F4F8FD;
     border: 1px solid #DCE7F5;
@@ -1426,7 +1430,9 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    flex: 1;
+    flex: 1 1 auto;
+    min-height: 0;
+    -webkit-overflow-scrolling: touch;
   }
   .ai-msg {
     padding: 11px 14px;
@@ -1457,6 +1463,7 @@
   }
 
   .ai-quick-row {
+    flex: none;
     padding: 6px 14px 8px;
     display: flex;
     flex-wrap: wrap;
@@ -1477,6 +1484,7 @@
   .ai-chip-btn:hover { background: #14477D; border-color: #14477D; color: #fff; }
 
   .ai-bar {
+    flex: none;
     margin: 0 14px 10px;
     background: #FFFFFF;
     border: 1px solid #E2D9D6;
@@ -1528,6 +1536,7 @@
   .icon-btn.send:hover { background: var(--brand-dark); }
 
   .ai-resume-card {
+    flex: none;
     margin: 0 14px 8px;
     background: #F4F8FD;
     border: 1px solid #DCE7F5;
@@ -1576,6 +1585,7 @@
     justify-content: center;
   }
   .ai-back-link {
+    flex: none;
     width: 100%;
     border: 0;
     background: transparent;
@@ -1852,7 +1862,35 @@
     .grid-2, .grid-3, .grid-4, .pc-kpis, .pc-details { grid-template-columns: 1fr; }
     .sim-bar-row { grid-template-columns: 1fr; gap: 5px; }
     .hide-sm { display: none; }
-    .ai-popover { height: calc(100vh - 24px); }
+    .ai-dock {
+      inset: 0 !important;
+      z-index: 80;
+      align-items: stretch;
+      justify-content: flex-end;
+    }
+    .ai-popover {
+      width: 100% !important;
+      height: 100% !important;
+      max-height: 100% !important;
+      border-radius: 0 !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    .ai-pop-head {
+      padding: calc(11px + env(safe-area-inset-top, 0px)) 14px 11px;
+    }
+    #btnAiExpand { display: none; }
+    .ai-quick-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 6px 12px 8px;
+    }
+    .ai-quick-row::-webkit-scrollbar { display: none; }
+    .ai-bar { margin: 0 12px 8px; }
+    .ai-resume-card { margin: 0 12px 6px; padding: 9px 11px; }
+    .ai-back-link { padding: 3px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
   }
 
   /* Integrated Classic Wow Modules: PDF X-Ray, Parents Optimizer, Timeline & PIN Lookup */
@@ -4722,6 +4760,10 @@
     const pillsEl = document.getElementById("aiCarriedPills");
     if (pillsEl) pillsEl.innerHTML = pills.map(x => `<span class="ai-cpill">${esc(x)}</span>`).join("");
 
+    const carriedCard = document.getElementById("aiCarriedCard");
+    if (carriedCard && window.innerWidth <= 640 && state.aiMessages.length >= 2) {
+      carriedCard.classList.add("hidden");
+    }
     const feed = document.getElementById("aiFeed");
     if (!state.aiMessages.length) {
       const hiName = p.name ? `Hi ${esc(p.name.split(" ")[0])}` : "Hi there";
