@@ -1833,6 +1833,93 @@
     .ai-popover { height: calc(100vh - 24px); }
   }
 
+  /* Integrated Classic Wow Modules: PDF X-Ray, Parents Optimizer, Timeline & PIN Lookup */
+  .pdf-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 26px 18px;
+    border: 2px dashed var(--border-strong);
+    border-radius: 14px;
+    background: var(--surface-soft);
+    transition: all 0.16s ease;
+    cursor: pointer;
+  }
+  .pdf-dropzone:hover, .pdf-dropzone.dragging {
+    border-color: var(--health);
+    background: var(--health-soft);
+  }
+  .pdf-verdict-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 15px 17px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+  }
+  .pdf-verdict-banner.port { background: var(--danger-soft); border-color: var(--danger-border); }
+  .pdf-verdict-banner.upgrade { background: var(--amber-soft); border-color: var(--amber-border); }
+  .pdf-verdict-banner.keep { background: var(--health-soft); border-color: var(--health-border); }
+  .pdf-score-box {
+    width: 56px;
+    height: 56px;
+    border-radius: 13px;
+    background: #fff;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    flex: none;
+  }
+  .opt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .opt-card {
+    border-radius: 14px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--border);
+  }
+  .opt-card.bad { background: #FFF5F5; border-color: var(--danger-border); }
+  .opt-card.good { background: #F2FBF7; border-color: var(--health); }
+  .opt-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    margin-top: 5px;
+    color: var(--text-body);
+  }
+  .opt-bar-row {
+    display: grid;
+    grid-template-columns: 128px 1fr 82px;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  .opt-track {
+    height: 14px;
+    border-radius: 7px;
+    background: #EAE4DF;
+    overflow: hidden;
+  }
+  .opt-fill { height: 100%; border-radius: 7px; transition: width 0.25s ease; }
+  .tl-item { margin-bottom: 11px; }
+  .tl-track { height: 8px; border-radius: 999px; background: #EAE4DF; overflow: hidden; margin-top: 4px; }
+  .tl-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+  @media (max-width: 720px) {
+    .opt-grid { grid-template-columns: 1fr; }
+    .opt-bar-row { grid-template-columns: 100px 1fr 68px; font-size: 11px; }
+  }
+
   /* Print styles for clean Summary Report */
   @media print {
     .sidebar, .ai-dock, .header-actions, .step-rail, .toast, .modal-backdrop { display: none !important; }
@@ -1927,6 +2014,10 @@
               <span>🖨️</span>
               <span>Print / Save PDF</span>
             </button>
+            <a class="mm-item" href="/enterprise">
+              <span>⚡</span>
+              <span>AI Studio (Next.js)<span class="mm-item-sub">PDF X-Ray, Optimizer &amp; PIN lookup</span></span>
+            </a>
             <a class="mm-item" href="./index.html">
               <span>←</span>
               <span>Back to Prototype Hub</span>
@@ -2346,7 +2437,13 @@
     simSelectedPlan: "star-comp",
     hospCity: "All",
     hospQuery: "",
+    hospPin: "",
     hospInsurer: "All",
+    optParents: 2,
+    optParentAge: 62,
+    optParentCoverL: 10,
+    optSlab: 30,
+    tlPlanId: "hdfc-optima",
     taxRegime: "old",
     taxSlab: 30,
     taxPreventive: true,
@@ -2363,6 +2460,453 @@
   let lastRanked = [];
   let recognition = null;
   let isRecording = false;
+  let pdfXrayState = { loading: false, error: null, note: null, source: null, result: null };
+
+  const HOSPITAL_COORDS = {
+    "Medanta – The Medicity": [28.4396, 77.0405],
+    "Max Super Speciality Hospital": [28.5276, 77.2116],
+    "Apollo Indraprastha": [28.5403, 77.2830],
+    "Fortis Memorial Research Institute": [28.4589, 77.0725],
+    "Kokilaben Dhirubhai Ambani Hospital": [19.1310, 72.8256],
+    "Lilavati Hospital & Research Centre": [19.0510, 72.8286],
+    "Hinduja Hospital": [19.0342, 72.8384],
+    "Nanavati Max Super Speciality": [19.0956, 72.8404],
+    "Manipal Hospital": [12.9592, 77.6480],
+    "Apollo Hospital Bannerghatta": [12.8959, 77.5985],
+    "Narayana Health City": [12.8099, 77.6948],
+    "AIG Hospitals": [17.4437, 78.3666],
+    "Yashoda Hospitals": [17.4258, 78.4581],
+    "Apollo Hospitals Greams Road": [13.0631, 80.2516],
+    "MIOT International": [13.0211, 80.1864],
+    "Ruby Hall Clinic": [18.5335, 73.8768],
+    "Sahyadri Super Speciality": [18.5150, 73.8415],
+    "AMRI / Manipal Hospitals": [22.5112, 88.3646],
+    "Zydus Hospitals": [23.0588, 72.5162],
+    "Fortis Escorts Hospital": [26.8470, 75.8037],
+    "Medanta Hospital Lucknow": [26.7922, 80.9859]
+  };
+
+  const PIN_PREFIX_COORDS = {
+    "110": { label: "New Delhi", coords: [28.6139, 77.2090] },
+    "122": { label: "Gurugram", coords: [28.4595, 77.0266] },
+    "121": { label: "Faridabad", coords: [28.4089, 77.3178] },
+    "201": { label: "Noida / Ghaziabad", coords: [28.5355, 77.3910] },
+    "400": { label: "Mumbai", coords: [19.0760, 72.8777] },
+    "401": { label: "Mumbai Suburbs", coords: [19.2183, 72.9781] },
+    "560": { label: "Bengaluru", coords: [12.9716, 77.5946] },
+    "500": { label: "Hyderabad", coords: [17.3850, 78.4867] },
+    "600": { label: "Chennai", coords: [13.0827, 80.2707] },
+    "411": { label: "Pune", coords: [18.5204, 73.8567] },
+    "700": { label: "Kolkata", coords: [22.5726, 88.3639] },
+    "380": { label: "Ahmedabad", coords: [23.0225, 72.5714] },
+    "302": { label: "Jaipur", coords: [26.9124, 75.7873] },
+    "226": { label: "Lucknow", coords: [26.8467, 80.9462] }
+  };
+
+  function haversineKm(a, b) {
+    const toRad = d => (d * Math.PI) / 180;
+    const dLat = toRad(b[0] - a[0]);
+    const dLon = toRad(b[1] - a[1]);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLon / 2) ** 2;
+    return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+  }
+
+  function localPdfSample(sampleKey, fileName) {
+    const lower = `${sampleKey || ""} ${fileName || ""}`.toLowerCase();
+    if (/optima|modern|zero|clean|reassure|acko|elevate/.test(lower)) {
+      return {
+        insurerName: "Modern Zero-Trap Insurer",
+        policyName: fileName ? fileName.replace(/\.pdf$/i, "") : "Comprehensive Secure Plan",
+        sumInsured: "₹15 Lakh",
+        overallScore: 91,
+        verdict: "KEEP",
+        verdictTitle: "Strong zero-trap policy — Keep & renew on time",
+        estimatedClaimLossOn12L: 0,
+        clauses: [
+          { name: "Room Rent Limit", value: "No limit (Any room / Suite)", status: "safe", impact: "Zero proportionate deduction on doctor/OT bills." },
+          { name: "Consumables Cover", value: "Built-in (68+ items)", status: "safe", impact: "Gloves, PPE, syringes & kits fully reimbursed." },
+          { name: "Mandatory Co-pay", value: "0% across ages", status: "safe", impact: "No fixed percentage deducted on claims." },
+          { name: "PED Waiting Period", value: "Completed / 2–3 yrs", status: "safe", impact: "Maintain continuous renewal to preserve credit." },
+          { name: "Restoration Benefit", value: "100% Unlimited (same illness)", status: "safe", impact: "Refills cover even for recurring treatments." },
+          { name: "Disease Sub-limits", value: "None detected", status: "safe", impact: "Cataract & modern treatments covered up to SI." }
+        ],
+        keyFindings: [
+          "No room-rent cap or co-pay deductions found in policy schedule.",
+          "Consumables rider protects 10–15% of typical tertiary hospital bills.",
+          "Consider adding a Super Top-Up only if family cover is below ₹20L."
+        ],
+        recommendedAction: "Renew continuously 15 days prior to expiry. Check cashless hospitals near home yearly."
+      };
+    }
+    if (/copay|mid|star|bajaj|care/.test(lower)) {
+      return {
+        insurerName: "Sample Standalone Insurer",
+        policyName: fileName ? fileName.replace(/\.pdf$/i, "") : "Family Health Plus (Demo Audit)",
+        sumInsured: "₹10 Lakh",
+        overallScore: 58,
+        verdict: "UPGRADE",
+        verdictTitle: "Moderate claim leakage — Add riders or consider porting",
+        estimatedClaimLossOn12L: 252000,
+        clauses: [
+          { name: "Room Rent Limit", value: "Single Private AC only", status: "watch", impact: "Upgrading to Deluxe triggers proportionate deduction." },
+          { name: "Consumables Cover", value: "Not included", status: "trap", impact: "~₹1.3L out-of-pocket on a ₹12L cardiac/ICU bill." },
+          { name: "Mandatory Co-pay", value: "10% (age 61+)", status: "trap", impact: "Flat ₹1L+ deduction on every senior claim." },
+          { name: "PED Waiting Period", value: "2–3 years", status: "safe", impact: "Porting retains your completed waiting-period years." },
+          { name: "Restoration Benefit", value: "1× per year (diff illness)", status: "watch", impact: "Won't refill for same-illness readmissions." },
+          { name: "Disease Sub-limits", value: "Cataract ₹40k cap", status: "watch", impact: "Partial shortfall on premium lens procedures." }
+        ],
+        keyFindings: [
+          "Consumables + 10% co-pay create a combined ₹2.5L+ leak on major hospitalizations.",
+          "Restoration is limited to once per year for unrelated illnesses only.",
+          "Initiate IRDAI portability 45–60 days before renewal if switching to a zero-trap plan."
+        ],
+        recommendedAction: "Upgrade to a zero-copay, consumables-included plan (e.g. HDFC Optima Secure or ABHI Activ One MAX)."
+      };
+    }
+    return {
+      insurerName: "Legacy Group / PSU Policy (Demo)",
+      policyName: fileName ? fileName.replace(/\.pdf$/i, "") : "Classic Mediclaim Policy.pdf",
+      sumInsured: "₹5 Lakh",
+      overallScore: 34,
+      verdict: "PORT",
+      verdictTitle: "High claim-risk exclusions — Strong candidate to PORT",
+      estimatedClaimLossOn12L: 492000,
+      clauses: [
+        { name: "Room Rent Limit", value: "1% of SI (₹5,000/day)", status: "trap", impact: "Taking a ₹12k private room cuts ~58% across surgeon & OT fees!" },
+        { name: "Consumables Cover", value: "Excluded (0% paid)", status: "trap", impact: "~₹1.32L non-payable hospital consumables out of pocket." },
+        { name: "Mandatory Co-pay", value: "20% on non-network / senior", status: "trap", impact: "Heavy fixed out-of-pocket share on every bill." },
+        { name: "Sum Insured Adequacy", value: "₹5 Lakh (outdated)", status: "trap", impact: "Severe shortfall against ₹12L–₹18L Metro tertiary bills." },
+        { name: "Disease Sub-limits", value: "Cataract ₹24k · Hernia ₹45k", status: "trap", impact: "Hard caps sharply reduce surgical payouts." },
+        { name: "Post-Hospitalisation", value: "60 days only", status: "watch", impact: "Short vs modern 180-day recovery & rehab coverage." }
+      ],
+      keyFindings: [
+        "1% room-rent cap is the single biggest hidden deduction trigger on ₹10L+ claims.",
+        "₹5L base cover leaves huge exposure against current Metro medical inflation (12–15%/yr).",
+        "Under IRDAI Portability, shift 45–60 days before renewal without losing waiting periods."
+      ],
+      recommendedAction: "Strongly recommended to PORT to a zero-room-cap, consumables-included policy with at least ₹15L Sum Insured."
+    };
+  }
+
+  async function runPdfXray(sampleKey, fileObj) {
+    pdfXrayState = { loading: true, error: null, note: null, source: null, result: null };
+    renderAll();
+    if (!location.protocol.startsWith("http")) {
+      setTimeout(() => {
+        pdfXrayState = {
+          loading: false,
+          error: null,
+          note: fileObj ? "Offline file:// mode — showing realistic sample clause audit. Open via Vercel/localhost for live Gemini PDF scan." : null,
+          source: "sample-demo",
+          result: localPdfSample(sampleKey || "legacy", fileObj ? fileObj.name : "")
+        };
+        renderAll();
+      }, 450);
+      return;
+    }
+    try {
+      const fd = new FormData();
+      if (sampleKey) fd.append("sample", sampleKey);
+      if (fileObj) fd.append("file", fileObj);
+      const res = await fetch("/api/xray-pdf", { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "PDF scan failed");
+      pdfXrayState = { loading: false, error: null, note: data.note || null, source: data.source, result: data.analysis };
+    } catch (err) {
+      pdfXrayState = {
+        loading: false,
+        error: fileObj ? (err.message || "Could not scan PDF") : null,
+        note: sampleKey ? "Showing offline demo audit." : null,
+        source: sampleKey ? "sample-demo" : null,
+        result: sampleKey ? localPdfSample(sampleKey, "") : null
+      };
+    }
+    renderAll();
+  }
+
+  function buildParentsOptimizerHTML(topItem) {
+    const p = state.profile;
+    const plan = topItem.plan;
+    const simParents = Number(state.optParents) || 2;
+    const simParentAge = clamp(Number(state.optParentAge) || 62, 50, 78);
+    const parentCoverL = Number(state.optParentCoverL) || 10;
+    const slabPct = Number(state.optSlab) || 30;
+
+    const youngOnly = calcPlanPremium(plan, { ...p, parents: 0 }, state.riders).yearly;
+    const seniorOnly = calcPlanPremium(plan, { ...p, adults: simParents, kids: 0, parents: 0, age: simParentAge, coverL: parentCoverL }, state.riders).yearly;
+    const splitGross = youngOnly + seniorOnly;
+
+    const combinedBase = calcPlanPremium(plan, { ...p, adults: 2, kids: p.kids, parents: 0, age: simParentAge, coverL: Math.max(p.coverL, parentCoverL) }, state.riders).yearly;
+    const combinedGross = Math.round((combinedBase * (simParents === 2 ? 1.56 : 1.32)) / 100) * 100;
+
+    const selfCap = p.age >= 60 ? 50000 : 25000;
+    const parCap = simParentAge >= 60 ? 50000 : 25000;
+    const effRate = (slabPct / 100) * 1.04;
+    const combined80DSave = Math.round(Math.min(selfCap, combinedGross) * effRate);
+    const split80DSave = Math.round((Math.min(selfCap, youngOnly) + Math.min(parCap, seniorOnly)) * effRate);
+    const combinedNet = Math.max(0, combinedGross - combined80DSave);
+    const splitNet = Math.max(0, splitGross - split80DSave);
+    const annualSaving = Math.max(0, combinedNet - splitNet);
+    const extraTax = Math.max(0, split80DSave - combined80DSave);
+    const combined5Yr = Math.round(combinedNet * (1 + 1.09 + 1.09 ** 2 + 1.09 ** 3 + 1.09 ** 4));
+    const split5Yr = Math.round(splitNet * (1 + 1.07 + 1.07 ** 2 + 1.07 ** 3 + 1.07 ** 4));
+    const fiveYrSaving = Math.max(0, combined5Yr - split5Yr);
+    const maxBar = Math.max(combined5Yr, split5Yr, 1);
+
+    return `
+      <div class="card">
+        <div class="toolbar" style="margin-bottom:12px;">
+          <div>
+            <span class="eyebrow">PARENTS POLICY OPTIMIZER</span>
+            <h2 class="card-title" style="margin-top:6px;">Combined Floater vs Separate Senior Parents Policy</h2>
+            <p class="card-sub">Bundling parents reprices your entire floater at the eldest parent's age. Modeled on <b>${esc(plan.insurer)} ${esc(plan.name)}</b>.</p>
+          </div>
+          <div style="text-align:right;background:var(--health-soft);border:1px solid var(--health-border);padding:8px 13px;border-radius:12px;">
+            <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--health-dark);font-weight:700;">5-Yr Net Saving (Split)</div>
+            <div class="mono" style="font-size:18px;font-weight:800;color:var(--health);">${fmtINR(fiveYrSaving)}</div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:14px;background:var(--surface-soft);border:1px solid var(--border);padding:12px;border-radius:12px;">
+          <div class="field">
+            <label for="optParentsSel">Parents Covered</label>
+            <select class="sel" id="optParentsSel">
+              <option value="1" ${simParents === 1 ? "selected" : ""}>1 Senior Parent</option>
+              <option value="2" ${simParents === 2 ? "selected" : ""}>2 Senior Parents</option>
+            </select>
+          </div>
+          <div class="field">
+            <label style="display:flex;justify-content:space-between;"><span>Parent Age</span><strong class="mono">${simParentAge}y</strong></label>
+            <input type="range" id="optParentAgeRange" min="50" max="78" value="${simParentAge}" style="accent-color:var(--health);margin-top:6px;" />
+          </div>
+          <div class="field">
+            <label for="optParentCoverSel">Parents Cover SI</label>
+            <select class="sel" id="optParentCoverSel">
+              <option value="5" ${parentCoverL === 5 ? "selected" : ""}>₹5 Lakh</option>
+              <option value="10" ${parentCoverL === 10 ? "selected" : ""}>₹10 Lakh</option>
+              <option value="15" ${parentCoverL === 15 ? "selected" : ""}>₹15 Lakh</option>
+              <option value="20" ${parentCoverL === 20 ? "selected" : ""}>₹20 Lakh</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="optSlabSel">Tax Slab (80D Old)</label>
+            <select class="sel" id="optSlabSel">
+              <option value="0" ${slabPct === 0 ? "selected" : ""}>0% / New Regime</option>
+              <option value="20" ${slabPct === 20 ? "selected" : ""}>20% Slab</option>
+              <option value="30" ${slabPct === 30 ? "selected" : ""}>30% Slab</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="opt-grid">
+          <div class="opt-card bad">
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--danger);">
+              <span>Option A · Combined Floater</span><span>Costly</span>
+            </div>
+            <div class="mono" style="font-size:21px;font-weight:800;margin-top:6px;">${fmtINR(combinedNet)} <small style="font-size:11px;color:var(--text-muted);font-weight:600;">/ yr net</small></div>
+            <div class="opt-line"><span>Gross (repriced at ${simParentAge}y)</span><strong class="mono">${fmtINR(combinedGross)}</strong></div>
+            <div class="opt-line"><span>80D Saved (single cap)</span><strong class="mono" style="color:var(--health);">-${fmtINR(combined80DSave)}</strong></div>
+            <div class="opt-line" style="border-top:1px dashed var(--danger-border);padding-top:6px;margin-top:7px;font-weight:700;color:var(--danger);"><span>5-Yr Net Outflow</span><span class="mono">${fmtINR(combined5Yr)}</span></div>
+          </div>
+
+          <div class="opt-card good">
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--health-dark);">
+              <span>✓ Option B · Split Policy</span><span>Recommended</span>
+            </div>
+            <div class="mono" style="font-size:21px;font-weight:800;margin-top:6px;">${fmtINR(splitNet)} <small style="font-size:11px;color:var(--text-muted);font-weight:600;">/ yr net</small></div>
+            <div class="opt-line"><span>Your Family (${fmtCover(p.coverL)}, ${p.age}y)</span><strong class="mono">${fmtINR(youngOnly)}</strong></div>
+            <div class="opt-line"><span>Parents (${fmtCover(parentCoverL)}, ${simParentAge}y)</span><strong class="mono">${fmtINR(seniorOnly)}</strong></div>
+            <div class="opt-line"><span>80D Saved (dual caps!)</span><strong class="mono" style="color:var(--health);">-${fmtINR(split80DSave)}</strong></div>
+            <div class="opt-line" style="border-top:1px dashed var(--health-border);padding-top:6px;margin-top:7px;font-weight:700;color:var(--health-dark);"><span>5-Yr Net Outflow</span><span class="mono">${fmtINR(split5Yr)}</span></div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11.5px;margin-bottom:4px;">
+            <strong>5-Year Cumulative Net Cost</strong>
+            <span style="color:var(--health-dark);font-weight:700;">Save ${fmtINR(annualSaving)}/yr (incl. ${fmtINR(extraTax)} extra 80D tax!)</span>
+          </div>
+          <div class="opt-bar-row">
+            <span style="color:var(--text-muted);">Combined Floater</span>
+            <div class="opt-track"><div class="opt-fill" style="width:${((combined5Yr / maxBar) * 100).toFixed(1)}%;background:#C83328;"></div></div>
+            <strong class="mono" style="text-align:right;">${fmtCompact(combined5Yr)}</strong>
+          </div>
+          <div class="opt-bar-row">
+            <span style="color:var(--health-dark);font-weight:700;">Split Policy</span>
+            <div class="opt-track"><div class="opt-fill" style="width:${((split5Yr / maxBar) * 100).toFixed(1)}%;background:#0D6B57;"></div></div>
+            <strong class="mono" style="text-align:right;color:var(--health-dark);">${fmtCompact(split5Yr)}</strong>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function buildTimelineProjectionHTML() {
+    const p = state.profile;
+    const selected = lastRanked.find(r => r.plan.id === state.tlPlanId) || lastRanked[0];
+    const pl = selected.plan;
+    const effPed = selected.calc.effectivePedYrs;
+
+    const milestones = [
+      { lbl: "Day 1", title: "Accidental Hospitalisation", pct: 100, col: "#0D6B57", sub: "Active immediately from policy start date." },
+      { lbl: `Day ${pl.initialWaitDays}`, title: "Acute Illnesses (Fever, Dengue, ICU)", pct: 94, col: "#0F8F74", sub: "Standard IRDAI initial 30-day waiting period." },
+      { lbl: pl.specificWaitYears === 0 ? "Day 31*" : `${pl.specificWaitYears} Yr`, title: "Specific Diseases (Cataract, Hernia, Stones)", pct: pl.specificWaitYears === 0 ? 92 : 66, col: pl.specificWaitYears === 0 ? "#0D6B57" : "#D97706", sub: "Slow-developing surgical conditions list." },
+      { lbl: effPed === 0 ? "Day 31*" : `${effPed} Yr${effPed > 1 ? "s" : ""}`, title: "Pre-Existing Diseases (BP, Diabetes, Asthma)", pct: effPed <= 1 ? 82 : 50, col: effPed <= 1 ? "#0D6B57" : "#B45309", sub: state.riders.includes("ped1") ? "Fast-tracked via PED Wait → 1 yr rider." : "Turn on PED Wait → 1 yr rider to cut wait." },
+      { lbl: pl.maternityIncluded && pl.maternityWaitYrs ? `${pl.maternityWaitYrs} Yrs` : "N/A", title: "Maternity & Newborn Delivery", pct: pl.maternityIncluded ? 42 : 12, col: pl.maternityIncluded ? "#14477D" : "#CFC6C0", sub: pl.maternityIncluded ? `Sub-limit ~${fmtCompact(pl.maternityLimit)} after wait.` : "Not included in base plan." }
+    ];
+
+    const startAge = Number(p.age) || 30;
+    const offsets = [0, 3, 6, 9, 12, 15];
+    const standard = offsets.map(yr => {
+      const base = calcPlanPremium(pl, { ...p, age: Math.min(80, startAge + yr) }, state.riders).yearly;
+      return { yr, age: startAge + yr, prem: Math.round((base * Math.pow(1.04, yr)) / 100) * 100 };
+    });
+    const lockBase = standard[0].prem;
+    const locked = offsets.map(yr => ({ yr, age: startAge + yr, prem: Math.round((lockBase * Math.pow(1.04, yr)) / 100) * 100 }));
+    const maxP = Math.max(...standard.map(s => s.prem), 1);
+    const lockSave = Math.max(0, standard[standard.length - 1].prem - locked[locked.length - 1].prem);
+
+    const W = 500, H = 192, pL = 56, pR = 18, pT = 22, pB = 34;
+    const sx = i => pL + (i / (offsets.length - 1)) * (W - pL - pR);
+    const sy = v => H - pB - (v / (maxP * 1.12)) * (H - pT - pB);
+    const stdPath = standard.map((pt, i) => `${i === 0 ? "M" : "L"}${sx(i).toFixed(1)},${sy(pt.prem).toFixed(1)}`).join(" ");
+    const lockPath = locked.map((pt, i) => `${i === 0 ? "M" : "L"}${sx(i).toFixed(1)},${sy(pt.prem).toFixed(1)}`).join(" ");
+
+    return `
+      <div class="card">
+        <div class="toolbar" style="margin-bottom:14px;">
+          <div>
+            <span class="eyebrow burgundy">WAITING TIMELINE &amp; 15-YR RENEWAL FORECAST</span>
+            <h2 class="card-title" style="margin-top:6px;">When every claim unlocks &amp; how premiums rise with age</h2>
+          </div>
+          <select class="sel" id="tlPlanSel" style="width:auto;min-width:210px;">
+            ${lastRanked.map(r => `<option value="${esc(r.plan.id)}" ${r.plan.id === pl.id ? "selected" : ""}>${esc(r.plan.insurer)} — ${esc(r.plan.name)}</option>`).join("")}
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div style="background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;padding:14px;">
+            <strong style="font-size:13px;display:block;margin-bottom:10px;">Claim Eligibility Timeline (${esc(pl.insurer)})</strong>
+            ${milestones.map(m => `
+              <div class="tl-item">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;">
+                  <strong>${esc(m.title)}</strong>
+                  <span class="mono badge gray" style="font-size:9.5px;padding:2px 7px;">${esc(m.lbl)}</span>
+                </div>
+                <div class="tl-track"><div class="tl-fill" style="width:${m.pct}%;background:${m.col};"></div></div>
+                <div style="font-size:10.5px;color:var(--text-muted);margin-top:3px;">${esc(m.sub)}</div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div style="background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+              <strong style="font-size:13px;">Age ${startAge} → ${startAge + 15} Renewal Curve</strong>
+              <span class="badge green" style="font-size:9.5px;">Age-Freeze saves ~${fmtINR(lockSave)}/yr</span>
+            </div>
+            <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+              ${[0, 0.5, 1].map(t => {
+                const v = maxP * t;
+                const y = sy(v);
+                return `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#E5DDD7" ${t === 0 ? "" : 'stroke-dasharray="3 3"'}/><text x="${pL - 6}" y="${y + 3.5}" text-anchor="end" font-size="9.5" fill="#7A6D73" font-family="IBM Plex Mono, monospace">${fmtCompact(v)}</text>`;
+              }).join("")}
+              <path d="${stdPath}" fill="none" stroke="#97144D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="${lockPath}" fill="none" stroke="#0D6B57" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+              ${standard.map((pt, i) => `<circle cx="${sx(i)}" cy="${sy(pt.prem)}" r="3.6" fill="#97144D"/><text x="${sx(i)}" y="${sy(pt.prem) - 7}" text-anchor="middle" font-size="9" font-weight="700" fill="#21151B" font-family="IBM Plex Mono, monospace">${fmtCompact(pt.prem)}</text><text x="${sx(i)}" y="${H - 12}" text-anchor="middle" font-size="9.5" fill="#6E5F66">Age ${pt.age}</text>`).join("")}
+              ${locked.map((pt, i) => `<circle cx="${sx(i)}" cy="${sy(pt.prem)}" r="3" fill="#0D6B57"/>`).join("")}
+            </svg>
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:8px;margin-top:auto;">
+              <span><b style="color:#97144D;">━</b> Standard Renewal &nbsp; <b style="color:#0D6B57;">┄</b> Lock-the-Clock (no claim)</span>
+              <span class="mono">Yr 15 est: <b>${fmtINR(standard[standard.length - 1].prem)}/yr</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function buildPdfXrayCardHTML() {
+    const { loading, error, note, source, result } = pdfXrayState;
+    if (loading) {
+      return `
+        <div class="card" style="text-align:center;padding:34px 18px;">
+          <div style="font-size:26px;margin-bottom:8px;">🔬</div>
+          <strong style="font-size:14.5px;color:var(--health-dark);">Scanning policy PDF clauses &amp; exclusions…</strong>
+          <p class="card-sub">Auditing room-rent caps, co-pay, consumables, sub-limits &amp; ₹12L claim leakage.</p>
+        </div>
+      `;
+    }
+    if (!result) {
+      return `
+        <div class="card">
+          <div style="margin-bottom:12px;">
+            <span class="eyebrow">AI FEATURE · MULTIMODAL PDF AUDIT</span>
+            <h2 class="card-title" style="margin-top:6px;">Upload Existing Policy PDF → Instant AI X-Ray &amp; Port Verdict</h2>
+            <p class="card-sub">Drop your insurer's policy PDF to auto-detect room-rent caps, co-pay, consumables, sub-limits &amp; estimated loss on a ₹12L hospital bill.</p>
+          </div>
+          <div class="pdf-dropzone" id="pdfDropzone">
+            <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" style="display:none;" />
+            <div style="font-size:28px;margin-bottom:6px;">📄</div>
+            <strong style="font-size:13.5px;">Drop your health policy PDF here, or <span style="color:var(--health);text-decoration:underline;">browse file</span></strong>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Max 10 MB · Powered by Gemini 2.5 Flash on Vercel (never stored)</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;">
+              <button type="button" class="badge red" style="cursor:pointer;padding:6px 11px;font-size:11px;" data-pdf-sample="legacy">Try: Old 1% Cap Policy</button>
+              <button type="button" class="badge amber" style="cursor:pointer;padding:6px 11px;font-size:11px;" data-pdf-sample="copay">Try: 10% Co-pay Policy</button>
+              <button type="button" class="badge green" style="cursor:pointer;padding:6px 11px;font-size:11px;" data-pdf-sample="modern">Try: Zero-Trap Modern Policy</button>
+            </div>
+          </div>
+          ${error ? `<div class="alert-item warn" style="margin-top:10px;">⚠️ <div>${esc(error)}</div></div>` : ""}
+        </div>
+      `;
+    }
+    const vCls = result.verdict === "PORT" ? "port" : result.verdict === "UPGRADE" ? "upgrade" : "keep";
+    return `
+      <div class="card">
+        <div class="toolbar" style="margin-bottom:12px;">
+          <div>
+            <span class="eyebrow">${source === "gemini" ? "GEMINI 2.5 FLASH PDF SCAN" : "SAMPLE DEMO AUDIT"}</span>
+            <h2 class="card-title" style="margin-top:5px;">Policy PDF X-Ray Result</h2>
+          </div>
+          <button type="button" class="btn-ghost" id="btnPdfReset" style="padding:5px 11px;font-size:11.5px;">✕ Scan another PDF</button>
+        </div>
+        ${note ? `<div class="alert-item info" style="margin-bottom:10px;">ℹ️ <div>${esc(note)}</div></div>` : ""}
+        <div class="pdf-verdict-banner ${vCls}">
+          <div>
+            <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-body);">${esc(result.verdict)} · ${esc(result.insurerName)} · ${esc(result.sumInsured)}</div>
+            <div style="font-size:16.5px;font-weight:800;margin-top:3px;">${esc(result.verdictTitle)}</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${esc(result.policyName)}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div style="text-align:right;">
+              <div style="font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--text-muted);">Est. Loss on ₹12L Bill</div>
+              <div class="mono" style="font-size:20px;font-weight:800;color:${result.estimatedClaimLossOn12L > 0 ? "var(--danger)" : "var(--health)"};">${fmtINR(result.estimatedClaimLossOn12L)}</div>
+            </div>
+            <div class="pdf-score-box">
+              <strong class="mono" style="font-size:18px;">${Math.round(result.overallScore)}</strong>
+              <span style="font-size:9px;color:var(--text-muted);">/100</span>
+            </div>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:12px;">
+          ${result.clauses.map(c => `
+            <div style="padding:11px 12px;border-radius:11px;border:1px solid var(--border);background:var(--surface-soft);font-size:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <strong>${esc(c.name)}</strong>
+                <span class="badge ${c.status === "safe" ? "green" : c.status === "trap" ? "red" : "amber"}" style="font-size:9px;">${esc(c.status.toUpperCase())}</span>
+              </div>
+              <div style="font-weight:700;margin-top:4px;color:${c.status === "safe" ? "var(--health-dark)" : c.status === "trap" ? "var(--danger)" : "var(--amber)"};">${esc(c.value)}</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:3px;line-height:1.4;">${esc(c.impact)}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div style="margin-top:12px;padding:12px 14px;border-radius:12px;background:#F9F6F4;border:1px solid var(--border);font-size:12px;">
+          <strong>Key Findings &amp; Action Plan</strong>
+          <ul style="margin:6px 0 8px;padding-left:18px;line-height:1.5;">${result.keyFindings.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+          <div style="color:var(--health-dark);font-weight:700;border-top:1px solid var(--border);padding-top:7px;">Recommended: ${esc(result.recommendedAction)}</div>
+        </div>
+      </div>
+    `;
+  }
 
   function loadState() {
     try {
@@ -2920,6 +3464,9 @@
         </div>
       </div>
 
+      ${lastRanked[0] ? buildParentsOptimizerHTML(lastRanked[0]) : ""}
+      ${lastRanked[0] ? buildTimelineProjectionHTML() : ""}
+
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
           <div>
@@ -3157,6 +3704,8 @@
 
     const rows = state.xrayTrapsOnly ? lastRanked.filter(i => i.trapsCount >= 2) : lastRanked;
     return `
+      ${buildPdfXrayCardHTML()}
+
       <div class="card">
         <span class="eyebrow burgundy">FINE-PRINT RED-FLAG SCANNER</span>
         <h2 class="card-title" style="margin-top:6px;">The 6 hidden clauses that destroy Indian health claims</h2>
@@ -3362,46 +3911,73 @@
   function renderHospitalsView() {
     const cities = ["All", ...CATALOG.cities.map(c => c.name)];
     const q = state.hospQuery.trim().toLowerCase();
-    const list = CATALOG.hospitals.filter(h => {
-      if (state.hospCity !== "All" && h.city !== state.hospCity) return false;
-      if (state.hospInsurer !== "All" && !h.plans.includes(state.hospInsurer)) return false;
-      if (q && !`${h.name} ${h.city} ${h.area} ${h.type}`.toLowerCase().includes(q)) return false;
-      return true;
-    });
+    const cleanPin = String(state.hospPin || "").replace(/\D/g, "").slice(0, 6);
+    const pinMatch = cleanPin.length >= 3 ? PIN_PREFIX_COORDS[cleanPin.slice(0, 3)] : undefined;
+
+    const list = CATALOG.hospitals
+      .filter(h => {
+        if (!pinMatch && state.hospCity !== "All" && h.city !== state.hospCity) return false;
+        if (state.hospInsurer !== "All" && !h.plans.includes(state.hospInsurer)) return false;
+        if (q && !`${h.name} ${h.city} ${h.area} ${h.type}`.toLowerCase().includes(q)) return false;
+        return true;
+      })
+      .map(h => {
+        const coords = HOSPITAL_COORDS[h.name];
+        const distKm = pinMatch && coords ? Math.round(haversineKm(pinMatch.coords, coords) * 10) / 10 : null;
+        return { ...h, distKm };
+      });
+
+    if (pinMatch) list.sort((a, b) => (a.distKm ?? 9999) - (b.distKm ?? 9999));
 
     return `
       <div class="card">
-        <span class="eyebrow">CASHLESS NETWORK EXPLORER</span>
+        <span class="eyebrow">CASHLESS NETWORK · PIN-CODE DISTANCE SORT</span>
         <h2 class="card-title" style="margin-top:6px;">Flagship Cashless Hospitals across India</h2>
-        <p class="card-sub">Illustrative list of major tertiary/quaternary hospitals mapped to our 10 health insurers. Always verify live TPA network lists before admission.</p>
+        <p class="card-sub">Enter your 6-digit PIN code (e.g. <b>110017</b>, <b>122001</b>, <b>400053</b>, <b>560017</b>) to sort nearest hospitals with Google Maps directions.</p>
 
-        <div class="grid-2" style="margin-top:14px;">
-          <input class="inp" id="hospSearch" type="search" placeholder="Search hospital name, area, or speciality (e.g. Medanta, Apollo, Saket)..." value="${esc(state.hospQuery)}" />
+        <div class="grid-3" style="margin-top:14px;">
+          <input class="inp mono" id="hospPinInput" type="text" inputmode="numeric" placeholder="PIN code (e.g. 122001)" value="${esc(cleanPin)}" />
+          <input class="inp" id="hospSearch" type="search" placeholder="Search hospital, area, speciality..." value="${esc(state.hospQuery)}" />
           <select class="sel" id="hospInsSel">
             <option value="All">All Insurers (${CATALOG.plans.length})</option>
             ${CATALOG.plans.map(pl => `<option value="${esc(pl.id)}" ${state.hospInsurer === pl.id ? "selected" : ""}>${esc(pl.insurer)} — ${esc(pl.name)} (${pl.hospitals.toLocaleString("en-IN")}+)</option>`).join("")}
           </select>
         </div>
 
-        <div class="filter-chips" style="margin-top:12px;">
-          ${cities.map(c => `<button type="button" class="fchip ${state.hospCity === c ? "active" : ""}" data-hcity="${esc(c)}">${esc(c)}</button>`).join("")}
-        </div>
+        ${cleanPin.length >= 3 ? `
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:11.5px;">
+            ${pinMatch
+              ? `<span class="badge green">Sorting nearest to ${esc(pinMatch.label)} (${esc(cleanPin)}) — approx straight-line km</span>`
+              : `<span class="badge amber">Try PIN prefix: 110, 122, 201, 400, 560, 500, 600, 411, 700, 380, 302, 226</span>`}
+            <button type="button" class="fchip" id="btnClearPin" style="padding:3px 9px;">Clear PIN</button>
+          </div>
+        ` : `
+          <div class="filter-chips" style="margin-top:12px;">
+            ${cities.map(c => `<button type="button" class="fchip ${state.hospCity === c ? "active" : ""}" data-hcity="${esc(c)}">${esc(c)}</button>`).join("")}
+          </div>
+        `}
       </div>
 
-      <div style="font-size:12px;color:var(--text-muted);font-weight:600;">Showing <b>${list.length}</b> flagship hospitals ${state.hospCity !== "All" ? `in <b>${esc(state.hospCity)}</b>` : ""}</div>
+      <div style="font-size:12px;color:var(--text-muted);font-weight:600;">Showing <b>${list.length}</b> flagship hospitals ${pinMatch ? "(sorted nearest first)" : (state.hospCity !== "All" ? `in <b>${esc(state.hospCity)}</b>` : "")}</div>
       <div class="grid-2">
         ${list.length === 0 ? `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);">No matching hospitals found. Try clearing filters.</div>`
-          : list.map(h => `
+          : list.map(h => {
+            const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${h.name}, ${h.area}, ${h.city}`)}`;
+            return `
           <div class="hosp-card">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
               <div>
                 <div style="font-size:14.5px;font-weight:800;color:var(--text);">${esc(h.name)}</div>
                 <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">📍 ${esc(h.area)}, ${esc(h.city)} · ${esc(h.type)}</div>
               </div>
-              <span class="badge green">★ ${h.rating}</span>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                <span class="badge green">★ ${h.rating}</span>
+                ${h.distKm !== null ? `<span class="badge navy mono">~${h.distKm} km</span>` : ""}
+              </div>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-muted);">
               <span>Cashless in <b>${h.plans.length} / 10</b> compared plans</span>
+              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--health-dark);">Directions ↗</a>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:5px;">
               ${h.plans.map(pid => {
@@ -3409,8 +3985,8 @@
                 return pl ? `<span class="hosp-ins-dot" style="background:${esc(pl.color)};" title="${esc(pl.insurer + " " + pl.name)}">${esc(pl.short)}</span>` : "";
               }).join("")}
             </div>
-          </div>
-        `).join("")}
+          </div>`;
+        }).join("")}
       </div>
     `;
   }
@@ -3998,31 +4574,69 @@
     saveState();
     renderAiFeed();
 
-    // Optional live proxy upgrade (never breaks local deterministic output)
-    if (state.proxyUrl) {
+    // Live Vercel /api/chat Gemini 2.5 Flash streaming upgrade (falls back cleanly if offline)
+    const activeProxy = state.proxyUrl || (location.protocol.startsWith("http") ? "/api/chat" : "");
+    if (activeProxy) {
       try {
-        const res = await fetch(state.proxyUrl, {
+        const res = await fetch(activeProxy, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            query: q,
-            lang: state.profile.lang,
-            category: "health",
+            message: q,
             profile: state.profile,
-            rankedSummary: lastRanked.slice(0, 5).map(r => ({
-              id: r.plan.id, insurer: r.plan.insurer, name: r.plan.name, score: r.score
-            }))
+            riders: state.riders,
+            currentStep: state.step
           })
         });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.answer) {
-            state.aiMessages.push({
-              role: "bot",
-              html: `<span class="badge green" style="margin-bottom:4px;">Live LLM Note</span><br>${esc(data.answer)}`
-            });
-            saveState();
-            renderAiFeed();
+        if (res.ok && res.body) {
+          const contentType = res.headers.get("content-type") || "";
+          if (contentType.includes("ndjson")) {
+            const reader = res.body.getReader();
+            const decoder = new TextDecoder();
+            let buf = "";
+            let liveText = "";
+            let src = "gemini";
+            while (true) {
+              const { value, done } = await reader.read();
+              if (done) break;
+              buf += decoder.decode(value, { stream: true });
+              const lines = buf.split("\n");
+              buf = lines.pop() || "";
+              for (const line of lines) {
+                if (!line.trim()) continue;
+                try {
+                  const ev = JSON.parse(line);
+                  if (ev.type === "meta") src = ev.source;
+                  else if (ev.type === "delta" && ev.text) liveText += ev.text;
+                  else if (ev.type === "patch" && ev.patch && src === "gemini") {
+                    const { riders: pRiders, ...profPatch } = ev.patch;
+                    Object.assign(state.profile, profPatch);
+                    if (Array.isArray(pRiders)) state.riders = pRiders;
+                    saveState();
+                    renderAll();
+                  }
+                } catch (_) {}
+              }
+            }
+            if (src === "gemini" && liveText.trim()) {
+              const formatted = esc(liveText.trim()).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
+              state.aiMessages.push({
+                role: "bot",
+                html: `<span class="badge green" style="margin-bottom:4px;">Gemini 2.5 Flash · Live</span><br>${formatted}`
+              });
+              saveState();
+              renderAiFeed();
+            }
+          } else {
+            const data = await res.json();
+            if (data && data.answer) {
+              state.aiMessages.push({
+                role: "bot",
+                html: `<span class="badge green" style="margin-bottom:4px;">Live LLM Note</span><br>${esc(data.answer)}`
+              });
+              saveState();
+              renderAiFeed();
+            }
           }
         }
       } catch (_) {}
@@ -4124,6 +4738,58 @@
 
     const btnInlinePort = document.getElementById("btnInlinePort");
     if (btnInlinePort) btnInlinePort.onclick = openPortModal;
+
+    // PDF X-Ray events
+    const pdfZone = document.getElementById("pdfDropzone");
+    const pdfInp = document.getElementById("pdfFileInput");
+    if (pdfZone && pdfInp) {
+      pdfZone.onclick = e => {
+        if (e.target.closest("[data-pdf-sample]")) return;
+        pdfInp.click();
+      };
+      pdfInp.onchange = () => { if (pdfInp.files && pdfInp.files[0]) runPdfXray("", pdfInp.files[0]); };
+      pdfZone.ondragover = e => { e.preventDefault(); pdfZone.classList.add("dragging"); };
+      pdfZone.ondragleave = () => pdfZone.classList.remove("dragging");
+      pdfZone.ondrop = e => {
+        e.preventDefault();
+        pdfZone.classList.remove("dragging");
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) runPdfXray("", f);
+      };
+    }
+    document.querySelectorAll("[data-pdf-sample]").forEach(btn => {
+      btn.onclick = e => { e.stopPropagation(); runPdfXray(btn.dataset.pdfSample, null); };
+    });
+    const btnPdfReset = document.getElementById("btnPdfReset");
+    if (btnPdfReset) btnPdfReset.onclick = () => { pdfXrayState = { loading: false, error: null, note: null, source: null, result: null }; renderAll(); };
+
+    // Parents Policy Optimizer events
+    const optP = document.getElementById("optParentsSel");
+    if (optP) optP.onchange = () => { state.optParents = Number(optP.value); saveState(); renderAll(); };
+    const optA = document.getElementById("optParentAgeRange");
+    if (optA) optA.oninput = () => { state.optParentAge = Number(optA.value); renderAll(); };
+    const optC = document.getElementById("optParentCoverSel");
+    if (optC) optC.onchange = () => { state.optParentCoverL = Number(optC.value); saveState(); renderAll(); };
+    const optS = document.getElementById("optSlabSel");
+    if (optS) optS.onchange = () => { state.optSlab = Number(optS.value); saveState(); renderAll(); };
+
+    // Waiting Timeline & Renewal Projection plan selector
+    const tlSel = document.getElementById("tlPlanSel");
+    if (tlSel) tlSel.onchange = () => { state.tlPlanId = tlSel.value; saveState(); renderAll(); };
+
+    // Hospitals PIN-Code Lookup events
+    const hPin = document.getElementById("hospPinInput");
+    if (hPin) {
+      hPin.oninput = () => {
+        state.hospPin = hPin.value.replace(/\D/g, "").slice(0, 6);
+        const caret = hPin.selectionStart;
+        renderAll();
+        const fresh = document.getElementById("hospPinInput");
+        if (fresh) { fresh.focus(); try { fresh.setSelectionRange(caret, caret); } catch(_){} }
+      };
+    }
+    const btnClearPin = document.getElementById("btnClearPin");
+    if (btnClearPin) btnClearPin.onclick = () => { state.hospPin = ""; renderAll(); };
 
     // Simulator events
     document.querySelectorAll("[data-scen]").forEach(el => {
