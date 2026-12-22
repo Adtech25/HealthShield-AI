@@ -1,6 +1,7 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { NextRequest } from "next/server";
 import { z } from "zod";
+import { checkRateLimit, rateLimitResponse } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -110,6 +111,9 @@ function buildSampleAnalysis(sampleKey: string, fileName?: string): PolicyXrayRe
 }
 
 export async function POST(req: NextRequest) {
+  const rl = checkRateLimit(req, "xray-pdf", 6, 60_000);
+  if (!rl.allowed) return rateLimitResponse(rl, "PDF X-Ray");
+
   try {
     const formData = await req.formData();
     const sampleKey = String(formData.get("sample") || "").trim();

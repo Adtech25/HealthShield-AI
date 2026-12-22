@@ -2049,6 +2049,8 @@
     <main class="content" id="mainScroll">
       <div class="container" id="viewRoot"></div>
       <div class="disclaimer" id="disclaimerText">
+        <span class="badge gray mono" id="catalogUpdatedBadge" style="margin-bottom:6px;font-size:10px;">Catalog Updated: 2026-12-22 · Demo Data (Verify Live Quotes)</span>
+        <span class="badge gray" style="margin-bottom:6px;font-size:10px;">Privacy: Health data (PEDs) &amp; PDFs processed transiently · Not stored</span><br />
         Illustrative sample premiums, CSR, ICR, solvency, hospital counts &amp; benefit terms for prototype comparison only. Always verify live quotes and official IRDAI / insurer brochures before buying.
       </div>
     </main>
@@ -4108,10 +4110,44 @@
               </div>
             ` : ""}
             <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
-              <button type="button" class="btn-primary" id="btnDownloadJson">⬇ Download Summary JSON</button>
-              <button type="button" class="btn-ghost" onclick="window.print()"> Print / Save PDF</button>
+              <button type="button" class="btn-health" id="btnWhatsAppShare">WhatsApp Share</button>
+              <button type="button" class="btn-primary" id="btnDownloadJson">⬇ Download JSON</button>
+              <button type="button" class="btn-ghost" onclick="window.print()"> Print / PDF</button>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar" style="margin-bottom:10px;">
+          <div>
+            <span class="eyebrow">LEAD CAPTURE · SHEETS WEBHOOK &amp; SUPABASE READY</span>
+            <h3 class="card-title" style="margin-top:5px;">Save Proposal &amp; Request Callback</h3>
+          </div>
+          <span class="badge gray" id="leadStatusBadge" style="font-size:10px;">Zero-config ready</span>
+        </div>
+        <div id="leadSavedBox" class="alert-item good" style="display:none;margin-bottom:8px;"></div>
+        <form id="leadCaptureForm" class="grid-4" style="align-items:end;">
+          <div class="field">
+            <label for="leadName">Full Name</label>
+            <input class="inp" id="leadName" type="text" placeholder="e.g. Sikandar Kumar" value="${esc(p.name || "")}" />
+          </div>
+          <div class="field">
+            <label for="leadPhone">Mobile / WhatsApp</label>
+            <input class="inp mono" id="leadPhone" type="tel" placeholder="+91 98XXXXXX10" />
+          </div>
+          <div class="field">
+            <label for="leadSlot">Callback Slot</label>
+            <select class="sel" id="leadSlot">
+              <option>Morning (10 AM – 1 PM)</option>
+              <option>Afternoon (1 PM – 5 PM)</option>
+              <option>Evening (5 PM – 8 PM)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary" id="btnLeadSubmit" style="height:36px;">Save Proposal →</button>
+        </form>
+        <div style="font-size:10.5px;color:var(--text-muted);margin-top:7px;">
+          By submitting, you consent to saving your shortlist &amp; callback preference (never shared without consent).
         </div>
       </div>
 
@@ -4866,6 +4902,65 @@
         renderAll();
       };
     });
+    const btnWa = document.getElementById("btnWhatsAppShare");
+    if (btnWa) btnWa.onclick = () => {
+      const top = lastRanked[0];
+      const p = state.profile;
+      const lines = [
+        "HealthShield AI — Health Insurance Summary",
+        `Profile: ${p.name || "Family"} · ${p.city} · ${p.age}y (${p.adults}A${p.kids ? ` ${p.kids}K` : ""}${p.parents ? ` + ${p.parents}P` : ""})`,
+        `Cover SI: ${fmtCover(p.coverL)}`,
+        top ? `Top Match: ${top.plan.insurer} ${top.plan.name} (${top.score}/100)` : "",
+        top ? `Est. Premium: ${fmtINR(top.calc.yearly)}/yr (${fmtINR(top.calc.monthly)}/mo)` : "",
+        `Live App: ${location.origin && location.origin !== "null" ? location.origin : "https://health-shield-ai-eight.vercel.app"}`
+      ].filter(Boolean).join("\n");
+      window.open("https://wa.me/?text=" + encodeURIComponent(lines), "_blank", "noopener,noreferrer");
+    };
+    const leadForm = document.getElementById("leadCaptureForm");
+    if (leadForm) leadForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const name = (document.getElementById("leadName")?.value || "").trim();
+      const phone = (document.getElementById("leadPhone")?.value || "").trim();
+      const slot = document.getElementById("leadSlot")?.value || "";
+      const box = document.getElementById("leadSavedBox");
+      const badge = document.getElementById("leadStatusBadge");
+      const submitBtn = document.getElementById("btnLeadSubmit");
+      if (name.length < 2 || phone.replace(/\D/g, "").length < 8) {
+        showToast("Enter valid name and mobile number");
+        return;
+      }
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Saving…"; }
+      const top = lastRanked[0];
+      let savedRef = "HS-" + Date.now().toString(36).toUpperCase();
+      let dest = "local-demo";
+      if (location.protocol.startsWith("http")) {
+        try {
+          const res = await fetch("/api/leads", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, phone, slot, profile: state.profile, topPlan: top ? `${top.plan.insurer} ${top.plan.name}` : "", estYearlyINR: top?.calc.yearly })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "Save failed");
+          savedRef = data.refId || savedRef;
+          dest = data.destination || dest;
+        } catch (err) {
+          showToast(err.message || "Could not save lead");
+        }
+      }
+      try {
+        const prev = JSON.parse(localStorage.getItem("hs_saved_leads") || "[]");
+        prev.unshift({ refId: savedRef, name, phone, slot, dest, at: new Date().toISOString() });
+        localStorage.setItem("hs_saved_leads", JSON.stringify(prev.slice(0, 10)));
+      } catch (_) {}
+      if (box) {
+        box.style.display = "flex";
+        box.innerHTML = `✅ <div><strong>Proposal Saved!</strong> Ref <b>${esc(savedRef)}</b> recorded for <b>${esc(name)}</b> (${esc(phone)}) · Slot: ${esc(slot)}</div>`;
+      }
+      if (badge) badge.textContent = `Saved (${dest})`;
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Save Proposal →"; }
+      showToast(`Saved! Ref ${savedRef}`);
+    };
     const btnDl = document.getElementById("btnDownloadJson");
     if (btnDl) btnDl.onclick = () => {
       const payload = {
@@ -5248,7 +5343,8 @@
           const data = await res.json();
           if (data && Array.isArray(data.plans) && data.plans.length >= 4) {
             CATALOG = data;
-            document.getElementById("disclaimerText").textContent = data.disclaimer || document.getElementById("disclaimerText").textContent;
+            const upd = document.getElementById("catalogUpdatedBadge");
+            if (upd && data.updatedAt) upd.textContent = `Catalog Updated: ${data.updatedAt} · ${data.dataStatus === "verified" ? "Verified Rates" : "Demo Data (Verify Live Quotes)"}`;
             renderAll();
           }
         }

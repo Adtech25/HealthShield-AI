@@ -2,6 +2,7 @@ import { GoogleGenAI, Type, type FunctionDeclaration } from "@google/genai";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { buildRankedSummary, CATALOG, extractProfileLocally, recommendedCoverL } from "@/lib/engine";
+import { checkRateLimit, rateLimitResponse } from "@/lib/rateLimit";
 import { ProfilePatchSchema, type HealthProfile, type RiderId, type StepId, type StreamEvent } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -205,6 +206,9 @@ async function streamLocalFallback(
 }
 
 export async function POST(req: NextRequest) {
+  const rl = checkRateLimit(req, "chat", 20, 60_000);
+  if (!rl.allowed) return rateLimitResponse(rl, "chat");
+
   let body: z.infer<typeof RequestSchema>;
   try {
     const json = await req.json();

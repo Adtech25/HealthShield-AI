@@ -517,7 +517,17 @@ export function HealthShieldApp() {
 
             {step === "tax" && <TaxApplyView profile={profile} riders={riders} ranked={ranked} />}
 
-            <footer className="pt-2 pb-6 text-center text-[11px] text-[#94A3B8]">{CATALOG.disclaimer}</footer>
+            <footer className="pt-2 pb-6 text-center text-[11px] text-[#94A3B8] space-y-1.5">
+              <div className="inline-flex flex-wrap items-center justify-center gap-2">
+                <span className="font-mono-num rounded-full border border-[#E5E7EB] bg-white px-2.5 py-0.5 text-[10px] font-semibold text-[#475569]">
+                  Catalog Updated: {CATALOG.updatedAt} · Demo Rates (Verify Live Quotes)
+                </span>
+                <span className="rounded-full border border-[#E5E7EB] bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#64748B]">
+                  Privacy: PEDs &amp; PDFs sent to AI only when you chat/upload · Never stored
+                </span>
+              </div>
+              <div>{CATALOG.disclaimer}</div>
+            </footer>
           </div>
         </main>
       </div>

@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
+import { checkRateLimit, rateLimitResponse } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,6 +16,9 @@ const LeadSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  const rl = checkRateLimit(req, "leads", 10, 60_000);
+  if (!rl.allowed) return rateLimitResponse(rl, "lead submission");
+
   let lead: z.infer<typeof LeadSchema>;
   try {
     lead = LeadSchema.parse(await req.json());

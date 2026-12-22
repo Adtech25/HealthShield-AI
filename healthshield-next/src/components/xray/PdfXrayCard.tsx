@@ -13,6 +13,7 @@ export function PdfXrayCard() {
   const [note, setNote] = useState<string | null>(null);
   const [source, setSource] = useState<string | null>(null);
   const [result, setResult] = useState<PolicyXrayResult | null>(null);
+  const [consent, setConsent] = useState(true);
 
   const runAnalysis = async (formData: FormData) => {
     setLoading(true);
@@ -34,6 +35,10 @@ export function PdfXrayCard() {
 
   const handleFile = (file: File | undefined) => {
     if (!file) return;
+    if (!consent) {
+      setError("Please check the privacy consent box before uploading a personal policy PDF.");
+      return;
+    }
     if (!file.name.toLowerCase().endsWith(".pdf")) {
       setError("Please upload a valid .pdf policy document.");
       return;
@@ -129,6 +134,16 @@ export function PdfXrayCard() {
               <div className="mt-1 text-[11px] text-[#64748B]">
                 Max 10 MB · Processed server-side via Gemini 2.5 Flash (never stored)
               </div>
+
+              <label className="mt-3 inline-flex items-center gap-2 text-[11px] text-[#475569] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
+                  className="accent-[#0F766E]"
+                />
+                <span>I consent to sending this PDF to Gemini AI for one-time clause extraction (not stored).</span>
+              </label>
 
               <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                 <span className="text-[10.5px] font-medium text-[#94A3B8]">Or try instant sample audit:</span>
