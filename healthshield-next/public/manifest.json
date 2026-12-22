@@ -1,0 +1,47 @@
+{
+  "name": "HealthShield AI — Health Insurance Advisor",
+  "short_name": "HealthShield AI",
+  "description": "Compare 10 top Indian health insurance plans, scan policy PDFs with AI, simulate hospital bills, optimize senior parents cover & save Sec 80D tax.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0D6B57",
+  "background_color": "#F6F2F0",
+  "lang": "en-IN",
+  "categories": ["finance", "health", "utilities"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "AI Studio (Enterprise)",
+      "short_name": "AI Studio",
+      "url": "/enterprise",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Check Gemini Status",
+      "short_name": "API Status",
+      "url": "/api/status",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
