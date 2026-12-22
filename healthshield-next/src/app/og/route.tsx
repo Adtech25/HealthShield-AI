@@ -106,7 +106,7 @@ export async function GET() {
           </div>
 
           <div style={{ fontSize: "18px", color: "rgba(255,255,255,0.82)", fontWeight: 600 }}>
-            health-shield-ai-eight.vercel.app
+            health-shield-ai-theta.vercel.app
           </div>
         </div>
       </div>

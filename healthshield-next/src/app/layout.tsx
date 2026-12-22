@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const SITE_URL = "https://health-shield-ai-eight.vercel.app";
+const SITE_URL = "https://health-shield-ai-theta.vercel.app";
 
 export const viewport: Viewport = {
   themeColor: "#0D6B57",
