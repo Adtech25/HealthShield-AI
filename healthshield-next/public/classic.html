@@ -1268,7 +1268,7 @@
     position: fixed;
     right: 360px;
     bottom: 22px;
-    z-index: 35;
+    z-index: 130;
     display: inline-flex;
     align-items: center;
     gap: 9px;
@@ -1290,13 +1290,14 @@
     box-shadow: 0 14px 32px rgba(13, 58, 109, 0.42);
   }
   .explore-ai-btn.rail-collapsed { right: 24px; }
+  body.overlay-open .explore-ai-btn { right: 24px !important; }
   .explore-ai-btn.hidden { opacity: 0; pointer-events: none; transform: translateY(10px) scale(0.95); }
 
   .ai-dock {
     position: fixed;
     right: 356px;
     bottom: 18px;
-    z-index: 45;
+    z-index: 135;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -1304,6 +1305,7 @@
     transition: right 0.24s ease;
   }
   .ai-dock.rail-collapsed { right: 20px; }
+  body.overlay-open .ai-dock { right: 20px !important; }
   .ai-popover {
     width: min(390px, calc(100vw - 24px));
     height: min(630px, calc(100vh - 86px));
@@ -1864,7 +1866,7 @@
     .hide-sm { display: none; }
     .ai-dock {
       inset: 0 !important;
-      z-index: 80;
+      z-index: 135;
       align-items: stretch;
       justify-content: flex-end;
     }
@@ -6509,6 +6511,9 @@
     const resumeBtn = document.getElementById("btnAiResume");
     if (resumeBtn) resumeBtn.onclick = () => {
       state.aiOpen = false;
+      document.getElementById("onboardingOverlay")?.classList.add("hidden");
+      document.getElementById("customizeOverlay")?.classList.add("hidden");
+      document.body.classList.remove("overlay-open");
       gotoStep("tax");
       renderAiFeed();
     };
@@ -6537,12 +6542,17 @@
       const btn = e.target.closest("[data-ai-act]");
       if (!btn) return;
       const act = btn.dataset.aiAct;
+      const hideOverlays = () => {
+        document.getElementById("onboardingOverlay")?.classList.add("hidden");
+        document.getElementById("customizeOverlay")?.classList.add("hidden");
+        document.body.classList.remove("overlay-open");
+      };
       if (act === "openCompare") openCompareModal();
-      else if (act === "simDeluxe") { state.simRoom = "deluxe"; state.simScenario = "bypass"; gotoStep("simulator"); }
-      else if (act === "goTax") gotoStep("tax");
-      else if (act === "goCompare") gotoStep("compare");
-      else if (act === "prioSenior") { state.profile.priority = "senior"; saveState(); gotoStep("compare"); }
-      else if (act === "filterMat") { state.filterChip = "mat"; gotoStep("compare"); }
+      else if (act === "simDeluxe") { hideOverlays(); state.simRoom = "deluxe"; state.simScenario = "bypass"; gotoStep("simulator"); }
+      else if (act === "goTax") { hideOverlays(); gotoStep("tax"); }
+      else if (act === "goCompare") { hideOverlays(); gotoStep("compare"); }
+      else if (act === "prioSenior") { hideOverlays(); state.profile.priority = "senior"; saveState(); gotoStep("compare"); }
+      else if (act === "filterMat") { hideOverlays(); state.filterChip = "mat"; gotoStep("compare"); }
     };
 
     // Shared Web Speech Voice Recognizer (Bottom AI Mic + Sidebar Fill Form by Voice!)
@@ -6700,6 +6710,13 @@
       }
     };
 
+    const syncOverlayClass = () => {
+      const obOpen = obOverlay && !obOverlay.classList.contains("hidden");
+      const czEl = document.getElementById("customizeOverlay");
+      const czOpen = czEl && !czEl.classList.contains("hidden");
+      document.body.classList.toggle("overlay-open", !!(obOpen || czOpen));
+    };
+
     const openOnboarding = () => {
       if (!obOverlay) return;
       if (obStep1 && obStep2) { obStep1.style.display = "block"; obStep2.style.display = "none"; }
@@ -6721,12 +6738,14 @@
       }
       obSel.peds = Array.isArray(state.profile.peds) && state.profile.peds.length ? [...state.profile.peds] : ["none"];
       obOverlay.classList.remove("hidden");
+      syncOverlayClass();
       syncObUI();
     };
 
     const closeOnboarding = (markDone) => {
       if (markDone) { state.onboarded = true; saveState(); }
       if (obOverlay) obOverlay.classList.add("hidden");
+      syncOverlayClass();
     };
 
     document.querySelectorAll("[data-ob-toggle]").forEach(btn => {
@@ -7407,6 +7426,7 @@
       if (state.profile.riders?.consumables) czState.addons.add("consumables_shield");
       czOverlay.classList.remove("hidden");
       czOverlay.scrollTop = 0;
+      syncOverlayClass();
       renderCustomizer();
     };
     window.__openCustomizer = openCustomizer;
@@ -7414,6 +7434,7 @@
     const closeCustomizer = () => {
       if (czOverlay) czOverlay.classList.add("hidden");
       czState.breakupOpen = false;
+      syncOverlayClass();
     };
 
     if (czPlanSwitch) czPlanSwitch.onchange = () => { czState.planId = czPlanSwitch.value; renderCustomizer(); };
