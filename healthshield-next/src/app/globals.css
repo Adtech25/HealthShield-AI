@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #F6F7F9;
+  --surface: #FFFFFF;
+  --surface-subtle: #F9FAFB;
+  --border: #E5E7EB;
+  --border-strong: #D1D5DB;
+
+  --ink: #0F172A;
+  --ink-body: #334155;
+  --ink-muted: #64748B;
+  --ink-faint: #94A3B8;
+
+  /* Disciplined Enterprise Health Palette: Obsidian + Clinical Teal */
+  --primary: #0F766E;
+  --primary-hover: #115E59;
+  --primary-soft: #F0FDFA;
+  --primary-border: #99F6E4;
+
+  --accent: #0F172A;
+  --positive: #047857;
+  --positive-soft: #ECFDF5;
+  --positive-border: #A7F3D0;
+
+  --warning: #B45309;
+  --warning-soft: #FFFBEB;
+  --warning-border: #FDE68A;
+
+  --danger: #BE123C;
+  --danger-soft: #FFF1F2;
+  --danger-border: #FECDD3;
+
+  --font-jakarta: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
+
+@keyframes flashFill {
+  0% {
+    box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.45);
+    background-color: #CCFBF1;
+    border-color: #0F766E;
+    color: #115E59;
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
+    background-color: #F0FDFA;
+    border-color: #0F766E;
+    color: #115E59;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(15, 118, 110, 0);
+  }
+}
+
+.field-flash {
+  animation: flashFill 1.4s ease-out forwards;
+}
+
+@keyframes pulseMic {
+  0% {
+    box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(15, 118, 110, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(15, 118, 110, 0);
+  }
+}
+
+.mic-live {
+  animation: pulseMic 1.4s infinite;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.18s ease-out both;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+}
+
+/* Crisp Enterprise Dark Mode (toggle via html.dark) */
+html.dark {
+  color-scheme: dark;
+  filter: invert(0.92) hue-rotate(180deg);
+  background: #0B1120;
+}
+html.dark img,
+html.dark video,
+html.dark .no-invert {
+  filter: invert(1) hue-rotate(180deg);
+}

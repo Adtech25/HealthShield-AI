@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin:0; padding:0; background:#FFFFFF; }
+  * { box-sizing: border-box; }
+  a { color:#97144D; text-decoration:none; }
+  a:hover { color:#5E0B2F; text-decoration:underline; }
+  ::placeholder { color:#6E5F66; }
+  @keyframes blip { 0%,60%,100% { transform: translateY(0); opacity:.45 } 30% { transform: translateY(-4px); opacity:1 } }
+  @keyframes drawerin { from { transform: translateY(24px) scale(.92); opacity:0 } to { transform:none; opacity:1 } }
+  @keyframes drawerout { from { transform:none; opacity:1 } to { transform: translateY(24px) scale(.92); opacity:0 } }
+  @keyframes scrimin { from { opacity:0 } to { opacity:1 } }
+  @keyframes scrimout { from { opacity:1 } to { opacity:0 } }
+  @keyframes pulsering { 0% { box-shadow:0 0 0 0 rgba(20,71,125,0.30) } 70% { box-shadow:0 0 0 14px rgba(20,71,125,0) } 100% { box-shadow:0 0 0 0 rgba(20,71,125,0) } }
+  @keyframes fadeup { from { opacity:0; transform: translateY(8px) } to { opacity:1; transform:none } }
+</style>
+</helmet>
+<div style="min-height:100vh; display:flex; font-family:'Plus Jakarta Sans', system-ui, sans-serif; color:#21151B; background:#FFFFFF">
+
+  <div style="{{ pageStyle }}">
+
+    <header style="border-bottom:1px solid #EFE6E9; padding:16px 32px; display:flex; align-items:center; gap:16px; position:sticky; top:0; background:#FFFFFF; z-index:6">
+      <div style="display:flex; align-items:center; gap:10px">
+        <svg width="34" height="30" viewBox="0 0 109 94" style="flex:none; display:block">
+          <polygon points="53,2 70,29 34,93 1,93" fill="#9B1050"></polygon>
+          <polygon points="54,57 87,57 108,93 73,93" fill="#9B1050"></polygon>
+        </svg>
+        <div style="display:flex; flex-direction:column; line-height:1.05">
+          <span style="font-size:17px; font-weight:800; letter-spacing:0.04em; color:#14477D">AXIS <span style="color:#97144D">MAX</span></span>
+          <span style="font-size:8.5px; letter-spacing:0.18em; color:#6E5F66; font-weight:600">LIFE INSURANCE</span>
+        </div>
+      </div>
+      <div style="flex:1"></div>
+      <a href="./InsuranceAssistant.html" style="background:#EEF3FA; border:1px solid #DCE6F3; border-radius:999px; padding:8px 16px; font-family:inherit; font-size:13px; font-weight:700; color:#14477D; text-decoration:none; white-space:nowrap">Compare insurers</a>
+      <sc-if value="{{ onJourney }}">
+        <button onClick="{{ openAI }}" style="background:#FFFFFF; border:1px solid #D9DDE5; border-radius:999px; padding:10px 20px; font-family:inherit; font-size:14px; font-weight:700; color:#21151B; cursor:pointer" style-hover="border-color:#14477D; color:#14477D">Need Help ?</button>
+      </sc-if>
+    </header>
+    <sc-if value="{{ hasCompareHandoff }}">
+      <div style="background:#FDF5F8; border-bottom:1px solid #F0DBE3; padding:10px 32px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; color:#5E0B2F">
+        <span><strong>Picked up from Comparator:</strong> {{ compareHandoffText }}</span>
+        <button onClick="{{ dismissCompareHandoff }}" style="background:transparent; border:1px solid #DFC0CC; border-radius:999px; padding:3px 10px; font-family:inherit; font-size:11.5px; font-weight:600; color:#97144D; cursor:pointer">Dismiss</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ onLead }}" hint-placeholder-val="{{ true }}">
+    <div style="max-width:940px; margin:0 auto; padding:38px 32px 64px">
+
+      <h1 style="margin:0; text-align:center; font-size:34px; line-height:1.25; font-weight:800; letter-spacing:-0.02em; text-wrap:balance">
+        <span style="color:#97144D">₹15k/Month</span> invested since 2006 is now worth <span style="color:#97144D">₹4.86 Cr.</span><span style="font-size:16px; vertical-align:super; color:#6E5F66">*7</span>
+      </h1>
+
+      <div style="display:flex; justify-content:center; gap:14px; margin-top:26px; flex-wrap:wrap">
+        <div style="border:1.5px solid #9CC6EA; background:#F5FAFE; border-radius:12px; padding:16px 34px; font-size:17px; font-weight:700; color:#14477D">In-Built Life Cover</div>
+        <div style="border:1.5px solid #E7C3D3; background:#FDF5F8; border-radius:12px; padding:16px 34px; font-size:17px; font-weight:700; color:#97144D">Returns @ 23.9%<span style="font-size:11px; vertical-align:super">*7</span></div>
+      </div>
+
+      <div style="display:flex; justify-content:center; margin-top:22px">
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:center; background:#F2FAF4; border:1px solid #CBE7D4; border-radius:8px; padding:11px 16px">
+          <span style="font-size:15px; font-weight:700; color:#1F7A4C">★ Avail Units at ₹10 NAV</span>
+          <span style="width:1px; height:18px; background:#CBE7D4"></span>
+          <span style="font-family:'IBM Plex Mono',monospace; font-size:13.5px; font-weight:500; color:#21151B">NFO Closes in: {{ nfo }}</span>
+        </div>
+      </div>
+
+      <h2 style="text-align:center; font-size:24px; font-weight:700; margin:40px 0 4px">Investment Calculator</h2>
+      <p style="text-align:center; font-size:13.5px; color:#6E5F66; margin:0 0 26px">Four details, and we'll show the plans that fit you.</p>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px">
+        <label style="display:flex; flex-direction:column; gap:7px">
+          <span style="font-size:12.5px; font-weight:600; color:#4A3B41">Full Name<span style="color:#97144D">*</span></span>
+          <input value="{{ name }}" onChange="{{ onName }}" placeholder="e.g. Rhea Nair" style="border:1px solid #D9CFD3; border-radius:10px; padding:15px 16px; font-family:inherit; font-size:15px; color:#21151B; outline:none" style-focus="border-color:#14477D" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:7px">
+          <span style="font-size:12.5px; font-weight:600; color:#4A3B41">Date of birth<span style="color:#97144D">*</span></span>
+          <input type="date" value="{{ dob }}" onChange="{{ onDob }}" style="border:1px solid #D9CFD3; border-radius:10px; padding:15px 16px; font-family:inherit; font-size:15px; color:#4A3B41; outline:none" style-focus="border-color:#14477D" />
+        </label>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-top:20px">
+        <div style="display:flex; flex-direction:column; gap:7px">
+          <span style="font-size:12.5px; font-weight:600; color:#4A3B41">Are you an NRI?<span style="color:#97144D">*</span></span>
+          <div style="display:flex">
+            <button onClick="{{ setResident }}" style="{{ nriNoStyle }}">No</button>
+            <button onClick="{{ setNri }}" style="{{ nriYesStyle }}">Yes</button>
+          </div>
+        </div>
+        <label style="display:flex; flex-direction:column; gap:7px">
+          <span style="font-size:12.5px; font-weight:600; color:#4A3B41">Mobile<span style="color:#97144D">*</span></span>
+          <div style="display:flex; align-items:center; border:1px solid #D9CFD3; border-radius:10px; padding:0 16px; gap:8px" style-focus="border-color:#14477D">
+            <span style="font-size:15px; color:#6E5F66">+91</span>
+            <input value="{{ mobile }}" onChange="{{ onMobile }}" placeholder="10-digit number" style="flex:1; min-width:0; border:none; outline:none; background:transparent; font-family:inherit; font-size:15px; padding:15px 0" />
+          </div>
+          <span style="align-self:flex-end; font-size:11.5px; color:#1F7A4C; font-weight:600">⊘ We don't spam</span>
+        </label>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:9px; margin-top:16px">
+        <span style="font-size:12.5px; font-weight:600; color:#4A3B41">Annual Income (in INR lakhs)<span style="color:#97144D">*</span></span>
+        <div style="display:flex; flex-wrap:wrap">
+          <sc-for list="{{ incomes }}" as="b" hint-placeholder-count="5">
+            <button onClick="{{ b.pick }}" style="{{ b.style }}">{{ b.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; align-items:center; gap:14px; margin-top:38px">
+        <button onClick="{{ viewPlans }}" style="width:min(520px,100%); background:#97144D; border:none; border-radius:999px; padding:19px; font-family:inherit; font-size:18px; font-weight:700; color:#FFFFFF; cursor:pointer" style-hover="filter:brightness(1.08)">View Plans</button>
+
+        <div style="display:flex; align-items:center; gap:12px; width:min(520px,100%)">
+          <span style="flex:1; height:1px; background:#EFE6E9"></span>
+          <span style="font-size:11px; letter-spacing:0.12em; color:#6E5F66; font-weight:600">OR</span>
+          <span style="flex:1; height:1px; background:#EFE6E9"></span>
+        </div>
+
+        <button onClick="{{ openAI }}" style="{{ mainAiStyle }}" style-hover="border-color:#14477D; background:#EEF3FA">
+          <span style="{{ aiBadgeStyle }}">✦</span>
+          <span style="display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:0">
+            <span style="font-size:15.5px; font-weight:700; color:#14477D">Explore with AI</span>
+            <span style="font-size:12px; color:#4A3B41; text-align:left">Compare plans, ask anything, and buy in one conversation — your details carry over.</span>
+          </span>
+          <span style="font-size:17px; color:#14477D; flex:none">›</span>
+        </button>
+
+        <div style="display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; color:#14477D; margin-top:10px">
+          <span style="font-size:15px">⊜</span>Only certified Axis Max Life Insurance experts will assist you
+        </div>
+        <p style="max-width:760px; font-size:11.5px; line-height:1.7; color:#6E5F66; text-align:center; margin:4px 0 0">By providing my details I request assistance regarding my proposed purchase of an insurance product from Axis Max Life, and agree to override my National Do Not Call Registry registration so Axis Max Life and its representatives may contact me. To undergo suitability analysis, <a href="#suitability">click here</a>.</p>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ onEligPage }}">
+      <div data-screen-label="Eligibility" style="display:flex; flex-direction:column; background:#FFFFFF">
+        <div style="display:flex; align-items:center; gap:24px; width:min(980px,100%); margin:0 auto; padding:26px 24px 20px">
+          <button onClick="{{ backToQuote }}" title="Back to quote" style="background:transparent; border:none; padding:0; font-family:inherit; font-size:22px; line-height:1; color:#21151B; cursor:pointer" style-hover="color:#14477D">←</button>
+          <span style="font-size:19px; font-weight:700">Step 2/3: You are seconds away from securing your family!</span>
+        </div>
+        <div style="background:linear-gradient(90deg,#D6F5E3,#E9F8D2 50%,#F3F7C4); padding:8px 16px; text-align:center; font-size:15px; font-weight:700; color:#14477D">NFO Closes in: {{ nfo }}</div>
+
+        <div style="width:min(980px,100%); margin:0 auto; padding:26px 24px 36px; display:flex; flex-direction:column; gap:30px">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center">
+            <span style="font-size:18px; color:#4A4F57">Your Estimated Premium is</span>
+            <span style="font-size:27px; font-weight:800">{{ premiumHead }}</span>
+            <button onClick="{{ toggleSummary }}" style="background:transparent; border:none; padding:0; font-family:inherit; font-size:15.5px; font-weight:700; color:#97144D; cursor:pointer" style-hover="text-decoration:underline">{{ summaryLabel }}</button>
+            <span style="font-size:15.5px; font-weight:600; color:#3A3F47">Equote Number: {{ equote }}</span>
+          </div>
+
+          <sc-if value="{{ summaryOpen }}">
+            <div style="align-self:center; width:min(520px,100%); display:flex; flex-direction:column; gap:1px; background:#EEF0F4; border:1px solid #EEF0F4; border-radius:12px; overflow:hidden; animation:fadeup .25s ease both">
+              <sc-for list="{{ paySummary }}" as="r" hint-placeholder-count="5">
+                <div style="display:flex; justify-content:space-between; gap:12px; background:#FFFFFF; padding:10px 14px; font-size:13.5px">
+                  <span style="color:#4A4F57">{{ r.k }}</span><span style="font-weight:600; text-align:right">{{ r.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:36px 36px">
+                <label style="position:relative; display:flex; flex-direction:column">
+                  <span style="position:absolute; left:18px; top:-10px; background:#FFFFFF; padding:0 6px; font-size:13.5px; font-weight:700; color:#3A3F47">First Name*</span>
+                  <input value="{{ firstName }}" onChange="{{ onFirst }}" placeholder="First Name*" style="border:1px solid #C9CED6; border-radius:10px; padding:17px 24px; font-family:inherit; font-size:16px; color:#21151B; outline:none; background:#FFFFFF" style-focus="border-color:#14477D" />
+                </label>
+            <label style="position:relative; display:flex; flex-direction:column">
+              <input value="{{ middleName }}" onChange="{{ onMiddle }}" placeholder="Middle Name (Optional)" style="border:1px solid #C9CED6; border-radius:10px; padding:17px 24px; font-family:inherit; font-size:16px; color:#21151B; outline:none; background:#FFFFFF" style-focus="border-color:#14477D" />
+            </label>
+                <label style="position:relative; display:flex; flex-direction:column">
+                  <span style="position:absolute; left:18px; top:-10px; background:#FFFFFF; padding:0 6px; font-size:13.5px; font-weight:700; color:#3A3F47">Last Name*</span>
+                  <input value="{{ lastName }}" onChange="{{ onLast }}" placeholder="Last Name*" style="border:1px solid #C9CED6; border-radius:10px; padding:17px 24px; font-family:inherit; font-size:16px; color:#21151B; outline:none; background:#FFFFFF" style-focus="border-color:#14477D" />
+                </label>
+                <label style="position:relative; display:flex; flex-direction:column">
+                  <span style="position:absolute; left:18px; top:-10px; background:#FFFFFF; padding:0 6px; font-size:13.5px; font-weight:700; color:#3A3F47">Email Address*</span>
+                  <input value="{{ email }}" onChange="{{ onEmail }}" placeholder="Email Address*" style="border:1px solid #C9CED6; border-radius:10px; padding:17px 24px; font-family:inherit; font-size:16px; color:#21151B; outline:none; background:#FFFFFF" style-focus="border-color:#14477D" />
+                </label>
+            <label style="position:relative; display:flex; flex-direction:column">
+              <span style="position:absolute; left:18px; top:-10px; background:#FFFFFF; border-radius:4px; padding:0 6px; font-size:13.5px; font-weight:700; color:#3A3F47">Education Type*</span>
+              <input value="Graduate &amp; Above" disabled="" style="border:1px solid #C9CED6; border-radius:10px; padding:17px 24px; font-family:inherit; font-size:16px; color:#21151B; background:#EEEEEF" />
+            </label>
+            <label style="position:relative; display:flex; flex-direction:column">
+              <span style="position:absolute; left:18px; top:-10px; background:#FFFFFF; padding:0 6px; font-size:13.5px; font-weight:700; color:#3A3F47">Occupation Type*</span>
+              <select value="{{ occupation }}" onChange="{{ onOccupation }}" style="border:1px solid #C9CED6; border-radius:10px; padding:17px 20px; font-family:inherit; font-size:16px; color:#3A3F47; outline:none; background:#FFFFFF; cursor:pointer">
+                <option value="">Please select occupation</option>
+                <sc-for list="{{ occupations }}" as="o" hint-placeholder-count="4">
+                  <option value="{{ o }}">{{ o }}</option>
+                </sc-for>
+              </select>
+            </label>
+            <div style="display:flex; flex-direction:column; gap:10px">
+              <input value="{{ pincode }}" onChange="{{ onPincode }}" inputmode="numeric" placeholder="Pincode of Current Residential Address*" style="border:1px solid #C9CED6; border-radius:10px; padding:17px 24px; font-family:inherit; font-size:16px; color:#21151B; outline:none; background:#FFFFFF" style-focus="border-color:#14477D" />
+              <span style="font-size:12.5px; line-height:1.45; color:#3A3F47">*Please enter the pin-code/city of the current residence as per address proof</span>
+            </div>
+          </div>
+
+          <div style="height:1px; background:#EEF0F4"></div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; align-items:center">
+            <span style="font-size:16px">Are you paying for policy*</span>
+            <div style="display:flex; gap:80px">
+              <button onClick="{{ payYes }}" style="display:flex; align-items:center; gap:12px; background:transparent; border:none; padding:0; font-family:inherit; font-size:18px; color:#21151B; cursor:pointer">
+                <span style="{{ yesBox }}">{{ yesTick }}</span>Yes
+              </button>
+              <button onClick="{{ payNo }}" style="display:flex; align-items:center; gap:12px; background:transparent; border:none; padding:0; font-family:inherit; font-size:18px; color:#21151B; cursor:pointer">
+                <span style="{{ noBox }}">{{ noTick }}</span>No
+              </button>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-top:12px">
+            <span style="font-size:16px; line-height:1.6; max-width:640px">By proceeding ahead I agree &amp; confirm to have read &amp; understood benefit illustration</span>
+            <a href="#benefit-illustration" style="font-size:16px; font-weight:700; color:#21151B; text-decoration:underline">Download Benefit Illustration</a>
+          </div>
+
+          <div style="display:flex; flex-direction:column; align-items:center; gap:8px">
+            <button onClick="{{ toPay }}" style="{{ proceedStyle }}" style-hover="filter:brightness(1.1)">Proceed</button>
+            <sc-if value="{{ eligMissing }}">
+              <span style="font-size:13px; color:#B5441F">Fill in {{ eligMissingText }} to proceed.</span>
+            </sc-if>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid #EEF0F4">
+          <sc-for list="{{ accordions }}" as="a" hint-placeholder-count="2">
+            <div style="border-bottom:1px solid #EEF0F4">
+              <button onClick="{{ a.toggle }}" style="display:flex; align-items:center; width:min(1760px,100%); margin:0 auto; padding:30px 12%; background:transparent; border:none; font-family:inherit; font-size:21px; font-weight:700; color:#21151B; text-align:left; cursor:pointer">
+                <span style="flex:1">{{ a.title }}</span><span style="{{ a.caret }}">⌄</span>
+              </button>
+              <sc-if value="{{ a.open }}">
+                <div style="padding:0 12% 26px; font-size:14px; line-height:1.7; color:#3A3F47; max-width:1760px; margin:0 auto">{{ a.body }}</div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ onJourneyShell }}">
+      <div data-screen-label="Journey" style="display:flex; align-items:stretch; flex-wrap:wrap; background:#F4F6FA; min-height:calc(100vh - 64px)">
+
+        <sc-if value="{{ onQuote }}" hint-placeholder-val="{{ true }}">
+        <aside style="width:300px; flex:1 1 260px; max-width:340px; background:#FFFFFF; display:flex; flex-direction:column; gap:20px; padding:22px 0 28px">
+          <div style="display:flex; flex-direction:column; gap:14px; padding:0 22px">
+            <button onClick="{{ goLead }}" title="Back to calculator" style="align-self:flex-start; background:transparent; border:none; padding:0; font-family:inherit; font-size:22px; line-height:1; color:#21151B; cursor:pointer" style-hover="color:#14477D">←</button>
+            <div style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap">
+              <span style="font-size:15px; font-weight:600; flex:1; min-width:150px">You have opted for {{ optedFor }}</span>
+              <button onClick="{{ changePlan }}" style="background:transparent; border:none; padding:0; font-family:inherit; font-size:13px; font-weight:600; color:#21151B; text-decoration:underline; cursor:pointer" style-hover="color:#97144D">Change Plan</button>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:center; gap:10px; background:linear-gradient(90deg,#F1EEFB,#FBEAF3); padding:9px 22px; font-size:12.5px; font-weight:600; color:#4A3B41">
+            <span style="width:20px; height:20px; flex:none; border-radius:50%; background:#C8264F; color:#FFFFFF; font-size:10px; display:flex; align-items:center; justify-content:center">◉</span>
+            Axis Max Life launches Flexi Cap Fund
+          </div>
+
+          <sc-if value="{{ onQuote }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex; flex-direction:column; gap:16px; padding:0 16px">
+              <sc-for list="{{ railCards }}" as="c" hint-placeholder-count="3">
+                <div style="display:flex; flex-direction:column; gap:22px; border:1px solid #EEF0F4; border-radius:18px; padding:22px 20px 18px; background:linear-gradient(180deg,#FFFFFF 30%,#F6F6F8)">
+                  <div style="display:flex; align-items:flex-start; gap:12px">
+                    <span style="font-size:19px; font-weight:800; line-height:1.35; color:#14477D; flex:1">{{ c.title }}</span>
+                    <span style="width:54px; height:54px; flex:none; border-radius:50%; border:2px solid #8A8F98; color:#5D626B; font-size:24px; display:flex; align-items:center; justify-content:center">{{ c.glyph }}</span>
+                  </div>
+                  <button onClick="{{ c.go }}" style="align-self:flex-start; min-width:160px; background:#FBEAF0; border:none; border-radius:999px; padding:8px 20px; font-family:inherit; font-size:13.5px; font-weight:700; color:#97144D; cursor:pointer" style-hover="background:#F6D6E2">{{ c.cta }}</button>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ notQuote }}">
+            <div style="display:flex; flex-direction:column; gap:1px; margin:0 16px; background:#EEF0F4; border:1px solid #EEF0F4; border-radius:14px; overflow:hidden">
+              <sc-for list="{{ railSummary }}" as="r" hint-placeholder-count="4">
+                <div style="display:flex; justify-content:space-between; gap:10px; background:#FFFFFF; padding:10px 14px; font-size:12.5px">
+                  <span style="color:#6E5F66">{{ r.k }}</span><span style="font-weight:600; text-align:right">{{ r.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <div style="margin-top:auto; padding:0 22px; display:flex; flex-direction:column; gap:3px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#4A3B41">
+            <span>Lead {{ leadId }}</span><span>Code {{ leadCode }}</span>
+          </div>
+        </aside>
+        </sc-if>
+
+        <main style="flex:999 1 560px; min-width:0; padding:24px 28px 48px; display:flex; flex-direction:column; gap:18px">
+
+          <sc-if value="{{ onQuote }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex; flex-direction:column; gap:18px">
+              <div style="background:#FFFFFF; border-radius:18px; padding:20px 26px 24px; display:flex; flex-direction:column; gap:20px">
+                <div style="display:flex; flex-direction:column; gap:10px">
+                  <span style="font-size:15px; font-weight:700; color:#3A3F47">Select Plan Type</span>
+                  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0; max-width:900px">
+                    <sc-for list="{{ planTypes }}" as="t" hint-placeholder-count="2">
+                      <button onClick="{{ t.pick }}" style="{{ t.style }}">
+                        <span style="{{ t.iconStyle }}">{{ t.glyph }}</span>{{ t.label }}
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px 26px">
+                  <label style="display:flex; flex-direction:column; gap:9px; grid-column:span 1">
+                    <span style="font-size:15px; font-weight:700; color:#3A3F47">Investment Amount</span>
+                    <div style="display:flex; align-items:center; gap:8px; border:1px solid #C9CED6; border-radius:10px; padding:5px 5px 5px 16px">
+                      <span style="font-size:18px; color:#21151B">₹</span>
+                      <input value="{{ amount }}" onChange="{{ onAmount }}" inputmode="numeric" style="flex:1; min-width:0; border:none; outline:none; background:transparent; font-family:inherit; font-size:18px; color:#21151B; padding:8px 0" />
+                      <select value="{{ freq }}" onChange="{{ onFreq }}" style="border:none; outline:none; background:#EDF3FB; border-radius:8px; padding:9px 10px; font-family:inherit; font-size:15px; font-weight:700; color:#3A3F47; cursor:pointer">
+                        <option value="Monthly">Monthly</option>
+                        <option value="Yearly">Yearly</option>
+                      </select>
+                    </div>
+                  </label>
+                  <label style="display:flex; flex-direction:column; gap:9px">
+                    <span style="font-size:15px; font-weight:700; color:#3A3F47">Pay For</span>
+                    <select value="{{ payForVal }}" onChange="{{ onPayFor }}" style="border:1px solid #C9CED6; border-radius:10px; padding:15px 14px; background:#FFFFFF; font-family:inherit; font-size:16px; color:#3A3F47; outline:none; cursor:pointer">
+                      <sc-for list="{{ payForOpts }}" as="o" hint-placeholder-count="5">
+                        <option value="{{ o.v }}">{{ o.label }}</option>
+                      </sc-for>
+                    </select>
+                  </label>
+                  <label style="display:flex; flex-direction:column; gap:9px">
+                    <span style="font-size:15px; font-weight:700; color:#3A3F47">Withdrawal After</span>
+                    <select value="{{ withdrawVal }}" onChange="{{ onWithdraw }}" style="border:1px solid #C9CED6; border-radius:10px; padding:15px 14px; background:#FFFFFF; font-family:inherit; font-size:16px; color:#3A3F47; outline:none; cursor:pointer">
+                      <sc-for list="{{ withdrawOpts }}" as="o" hint-placeholder-count="4">
+                        <option value="{{ o.v }}">{{ o.label }}</option>
+                      </sc-for>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <div style="background:#FFFFFF; border-radius:18px; padding:20px 22px; margin:0 16px; box-shadow:0 2px 10px rgba(20,40,80,0.05); display:flex; flex-direction:column; gap:10px">
+                <div style="display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap">
+                  <div style="display:flex; flex-direction:column; gap:6px; flex:1; min-width:240px">
+                    <span style="font-size:21px; font-weight:800; color:#97144D">NFO Live - Rising India Manufacturing Fund</span>
+                    <span style="font-size:14px; color:#21151B"><strong style="color:#1F7A4C">12.37 Cr. premium committed</strong> - in just 15 Days</span>
+                  </div>
+                  <span style="align-self:flex-end; font-size:14px; font-weight:700; color:#97144D">Final {{ nfoDays }} Days Left for NFO <span style="color:#D98B12">Closure</span></span>
+                </div>
+                <div style="position:relative; height:12px; border-radius:99px; background:#EEF0F4; margin-top:8px">
+                  <div style="position:absolute; left:0; top:0; bottom:0; width:37%; border-radius:99px; background:#2E9E4F"></div>
+                  <span style="position:absolute; left:37%; top:50%; transform:translate(-10%,-50%); background:#FFFFFF; border:1px solid #2E9E4F; border-radius:999px; padding:1px 7px; font-size:11px; font-weight:600; color:#1F7A4C; white-space:nowrap">12.37 Cr.</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:12.5px; color:#4A4F57">
+                  <span>Day 1</span><span>Day 41</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px">
+                  <div style="display:flex; flex-direction:column; align-items:center; gap:2px; border:1px solid #EEF0F4; border-radius:6px; padding:8px">
+                    <span style="font-size:24px; font-weight:800; color:#D98B12">{{ nfoDays }} <span style="color:#97144D">Days Left</span></span>
+                    <span style="font-size:11px; font-weight:600; letter-spacing:0.02em; color:#3A3F47">FOR NFO CLOSURE</span>
+                  </div>
+                  <div style="display:flex; flex-direction:column; align-items:center; gap:2px; border:1px solid #EEF0F4; border-radius:6px; padding:8px">
+                    <span style="font-size:24px; font-weight:800; color:#97144D">12k</span>
+                    <span style="font-size:11px; font-weight:600; letter-spacing:0.02em; color:#3A3F47">INVESTORS INTERESTED</span>
+                  </div>
+                  <div style="display:flex; flex-direction:column; align-items:center; gap:2px; border:1px solid #EEF0F4; border-radius:6px; padding:8px">
+                    <span style="font-size:24px; font-weight:800; color:#1F7A4C">₹10 NAV</span>
+                    <span style="font-size:11px; font-weight:600; letter-spacing:0.02em; color:#3A3F47">LAUNCHING FOR A LIMITED PERIOD</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="background:#FFFFFF; border-radius:18px; padding:22px; display:flex; flex-wrap:wrap; gap:36px">
+                <div style="flex:1 1 280px; max-width:420px; background:#F4F6FA; border-radius:20px; padding:26px; display:flex; flex-direction:column; gap:22px">
+                  <span style="width:120px; height:130px; border-radius:14px; background:#E6F0FA; color:#14477D; font-size:40px; display:flex; align-items:center; justify-content:center">{{ planGlyph }}</span>
+                  <span style="font-size:22px; font-weight:800; line-height:1.4; color:#14477D; padding-bottom:18px; border-bottom:1px solid #DDE1E8">{{ planName }}</span>
+                  <div style="display:flex; flex-direction:column; gap:14px">
+                    <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="4">
+                      <div style="display:flex; gap:14px; font-size:16px; line-height:1.5; color:#3A3F47">
+                        <span style="color:#2E9E4F; font-weight:700; flex:none">✓</span><span>{{ b }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+
+                <div style="flex:1 1 380px; min-width:0; max-width:700px; display:flex; flex-direction:column; gap:14px; padding-top:6px">
+                  <div style="display:flex; align-items:baseline; gap:10px; padding-bottom:10px; border-bottom:1.5px dashed #D3D8E0">
+                    <span style="font-size:22px; color:#21151B">You pay</span>
+                    <span style="font-size:22px; font-weight:800">{{ youPay }}</span>
+                    <span style="font-size:16px; font-weight:700">till {{ tillYear }}</span>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:2px">
+                    <span style="align-self:flex-start; display:flex; border:1px dashed #2E9E4F; border-radius:4px; overflow:hidden; font-size:12.5px; font-weight:700">
+                      <span style="background:#2E9E4F; color:#FFFFFF; padding:2px 6px">NEW</span>
+                      <span style="color:#1F7A4C; padding:2px 7px">Invest till 18th Oct</span>
+                    </span>
+                    <span style="font-size:28px; font-weight:800; color:#14477D">You get</span>
+                  </div>
+                  <div style="position:relative; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); border-radius:10px; overflow:hidden">
+                    <div style="display:flex; flex-direction:column; gap:4px; background:linear-gradient(135deg,#E9ECFA,#EFEAF8); padding:22px 22px 18px">
+                      <span style="font-size:16px; font-weight:600">Maturity Payout to You</span>
+                      <span style="font-size:34px; font-weight:800; color:#14477D; letter-spacing:-0.01em">{{ maturity }}</span>
+                      <span style="font-size:13px; font-weight:600; color:#2B6BC4; line-height:1.45; min-height:38px">{{ maturityNote }}</span>
+                      <button onClick="{{ askSurvival }}" style="margin-top:12px; background:#F8E9EF; border:none; border-radius:999px; padding:11px; font-family:inherit; font-size:17px; font-weight:700; color:#97144D; cursor:pointer" style-hover="background:#F3D8E3">Survival Benefit</button>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:4px; background:linear-gradient(135deg,#F1EAF8,#FBEAF3); padding:22px 22px 18px; border-left:1px solid #E1DDEE">
+                      <span style="font-size:16px; font-weight:600">Payout to Nominee</span>
+                      <span style="font-size:34px; font-weight:800; color:#14477D; letter-spacing:-0.01em">{{ nominee }}</span>
+                      <span style="font-size:13px; color:#4A4F57; min-height:38px">In case of death</span>
+                      <button onClick="{{ askDeath }}" style="margin-top:12px; background:#F8E9EF; border:none; border-radius:999px; padding:11px; font-family:inherit; font-size:17px; font-weight:700; color:#97144D; cursor:pointer" style-hover="background:#F3D8E3">Death Benefit</button>
+                    </div>
+                  </div>
+                  <span style="align-self:center; font-size:13px; font-weight:600; color:#3A3F47">If you had invested {{ withdrawVal }} years ago</span>
+                  <div style="display:flex; flex-wrap:wrap; gap:18px; border:1px solid #DDE1E8; border-radius:20px; padding:20px 22px">
+                    <div style="display:flex; align-items:center; gap:14px; flex:1; min-width:200px">
+                      <span style="width:42px; height:60px; flex:none; border-radius:8px; background:#E6F0FA; color:#14477D; font-size:20px; font-weight:800; display:flex; align-items:center; justify-content:center">%</span>
+                      <div style="display:flex; flex-direction:column; gap:1px">
+                        <span style="font-size:12.5px; color:#3A3F47">Past Returns (6 Yrs)</span>
+                        <span style="font-size:22px; font-weight:800">{{ pastReturn }}</span>
+                        <span style="font-size:13px; font-weight:700; color:#97144D">Flexi Cap Fund</span>
+                      </div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:14px; flex:1; min-width:200px; border-left:1px solid #DDE1E8; padding-left:18px">
+                      <span style="width:42px; height:60px; flex:none; border-radius:8px; background:#E6F0FA; color:#14477D; font-size:18px; display:flex; align-items:center; justify-content:center">₹</span>
+                      <div style="display:flex; flex-direction:column; gap:1px">
+                        <span style="font-size:21px; font-weight:800">{{ taxSave }}</span>
+                        <span style="font-size:16px; color:#3A3F47">Tax Savings</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button onClick="{{ toElig }}" style="align-self:flex-start; width:min(380px,100%); margin-top:14px; background:#97144D; border:none; border-radius:999px; padding:18px; font-family:inherit; font-size:21px; font-weight:700; color:#FFFFFF; cursor:pointer" style-hover="filter:brightness(1.1)">Check Eligibility</button>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ onPay }}">
+            <div style="background:#FFFFFF; border-radius:18px; padding:26px 28px; display:flex; flex-wrap:wrap; gap:22px; max-width:900px">
+              <div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px">
+                <span style="font-size:13px; font-weight:700; letter-spacing:0.04em; color:#97144D">STEP 3/3 · PAYMENT</span>
+                <h2 style="margin:0; font-size:26px; font-weight:800; color:#14477D">{{ payTitle }}</h2>
+                <div style="display:flex; flex-direction:column; gap:1px; background:#EEF0F4; border:1px solid #EEF0F4; border-radius:12px; overflow:hidden">
+                  <sc-for list="{{ paySummary }}" as="r" hint-placeholder-count="5">
+                    <div style="display:flex; justify-content:space-between; gap:12px; background:#FFFFFF; padding:11px 14px; font-size:13.5px">
+                      <span style="color:#4A4F57">{{ r.k }}</span><span style="font-weight:600; text-align:right">{{ r.v }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <sc-if value="{{ notPaid }}" hint-placeholder-val="{{ true }}">
+                <div style="flex:1 1 260px; display:flex; flex-direction:column; gap:12px; border:1px solid #DDE1E8; border-radius:14px; padding:18px; align-self:flex-start">
+                  <span style="font-size:13px; font-weight:600; color:#3A3F47">Pay with</span>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap">
+                    <sc-for list="{{ payMethods }}" as="o" hint-placeholder-count="3">
+                      <button onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button>
+                    </sc-for>
+                  </div>
+                  <button onClick="{{ pay }}" style="background:#97144D; border:none; border-radius:999px; padding:15px; font-family:inherit; font-size:16px; font-weight:700; color:#FFFFFF; cursor:pointer" style-hover="filter:brightness(1.1)">Pay {{ firstPremium }}</button>
+                  <button onClick="{{ backToElig }}" style="align-self:center; background:transparent; border:none; padding:0; font-family:inherit; font-size:12.5px; font-weight:600; color:#4A4F57; cursor:pointer" style-hover="color:#14477D">‹ Back to your details</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{ paid }}">
+                <div style="flex:1 1 260px; display:flex; flex-direction:column; gap:8px; background:#F2FAF4; border:1px solid #CBE7D4; border-radius:14px; padding:18px; align-self:flex-start; animation:fadeup .3s ease both">
+                  <span style="width:30px; height:30px; border-radius:50%; background:#1F7A4C; color:#FFFFFF; font-size:15px; display:flex; align-items:center; justify-content:center">✓</span>
+                  <span style="font-size:16px; font-weight:700; color:#14603C">Payment received · policy issued</span>
+                  <span style="font-family:'IBM Plex Mono',monospace; font-size:13px">Policy {{ policyNo }}</span>
+                  <span style="font-size:12.5px; color:#2C6647; line-height:1.5">Documents reach your inbox within two working hours.</span>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+        </main>
+      </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ bubbleVisible }}" hint-placeholder-val="{{ true }}">
+    <button onClick="{{ openAI }}" style="{{ bubbleStyle }}" style-hover="filter:brightness(1.08)">
+      <span style="font-size:17px">✦</span>
+      <span style="font-size:14px; font-weight:700">{{ bubbleLabel }}</span>
+      <sc-if value="{{ hasSavedProgress }}">
+        <span style="width:7px; height:7px; border-radius:50%; background:#F3C86B; flex:none"></span>
+      </sc-if>
+    </button>
+  </sc-if>
+
+  <sc-if value="{{ drawerOpen }}">
+    <div style="{{ scrimStyle }}" onClick="{{ minimise }}"></div>
+  </sc-if>
+
+  <sc-if value="{{ drawerOpen }}">
+    <aside style="{{ drawerStyle }}">
+      <div style="flex:1; min-width:0; min-height:0; height:100%; display:flex; flex-direction:column">
+
+      <div style="display:flex; align-items:center; gap:11px; padding:14px 16px; border-bottom:1px solid #EADFE2; background:#FFFFFF; flex:none">
+        <span style="width:30px; height:30px; flex:none; border-radius:9px; background:linear-gradient(150deg,#97144D,#5E0B2F); color:#F3C86B; display:flex; align-items:center; justify-content:center; font-size:14px">✦</span>
+        <div style="display:flex; flex-direction:column; gap:1px; min-width:0; flex:1">
+          <span style="font-size:14.5px; font-weight:700; letter-spacing:-0.01em">Insurance Assistant</span>
+          <span style="font-size:11px; color:#6E5F66; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ drawerSub }}</span>
+        </div>
+        <button onClick="{{ toggleWide }}" title="{{ wideTitle }}" style="{{ iconBtn }}" style-hover="border-color:#14477D; color:#14477D">{{ wideGlyph }}</button>
+        <button onClick="{{ minimise }}" title="Back to calculator" style="{{ iconBtn }}" style-hover="border-color:#14477D; color:#14477D">—</button>
+        <button onClick="{{ closeAI }}" title="End and close" style="{{ iconBtn }}" style-hover="border-color:#B5441F; color:#B5441F">✕</button>
+      </div>
+
+      <sc-if value="{{ journeyActive }}">
+        <div style="padding:10px 16px; border-bottom:1px solid #F4ECEE; display:flex; flex-direction:column; gap:7px; flex:none">
+          <div style="display:flex; align-items:center; gap:8px; overflow-x:auto">
+            <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+              <div style="display:flex; align-items:center; gap:8px; flex:none">
+                <div style="{{ s.style }}"><span style="{{ s.dotStyle }}">{{ s.mark }}</span>{{ s.label }}</div>
+                <div style="{{ s.connectorStyle }}"></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ handoffVisible }}">
+        <div style="margin:12px 16px 0; border:1px solid #DCE6F3; background:#F7FAFD; border-radius:12px; padding:11px 13px; display:flex; flex-direction:column; gap:7px; flex:none; animation:fadeup .3s ease both">
+          <div style="display:flex; align-items:center; gap:8px">
+            <span style="font-size:11px; letter-spacing:0.1em; font-family:'IBM Plex Mono',monospace; color:#14477D; font-weight:500; flex:1">CARRIED OVER FROM CALCULATOR</span>
+            <button onClick="{{ dismissHandoff }}" style="background:transparent; border:none; padding:0; color:#6E5F66; font-size:13px; cursor:pointer; line-height:1" style-hover="color:#14477D">✕</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px">
+            <sc-for list="{{ handoff }}" as="h" hint-placeholder-count="3">
+              <span style="background:#FFFFFF; border:1px solid #DCE6F3; border-radius:999px; padding:4px 10px; font-size:11.5px; font-weight:600; color:#14477D">{{ h }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <div ref="{{ scrollRef }}" style="flex:1; min-height:0; overflow-y:auto; padding:16px 16px 6px; display:flex; flex-direction:column; gap:14px">
+
+        <sc-for list="{{ messages }}" as="m" hint-placeholder-count="2">
+          <sc-if value="{{ m.isText }}" hint-placeholder-val="{{ true }}">
+            <div style="{{ m.rowStyle }}">
+              <div style="{{ m.bubbleStyle }}">{{ m.text }}</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ m.isPayLink }}">
+            <div style="align-self:flex-start; max-width:86%; display:flex; flex-direction:column; gap:8px; background:#FFFFFF; border:1px solid #EADFE2; border-radius:14px; border-bottom-left-radius:4px; padding:12px 15px; font-size:13.5px; line-height:1.6; animation:fadeup .3s ease both">
+              <span style="display:flex; align-items:center; gap:8px; font-weight:700; color:#14603C"><span style="width:18px; height:18px; flex:none; border-radius:50%; background:#1F7A4C; color:#FFFFFF; font-size:10px; display:flex; align-items:center; justify-content:center">✓</span>Eligibility confirmed</span>
+              <span>Thank you. Your payment is ready.</span>
+              <span>Please <a href="#payment" onClick="{{ openPayment }}" style="font-weight:700; color:#97144D; text-decoration:underline">click here</a> to continue your payment.</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ m.isLead }}">
+            <div style="align-self:flex-start; width:min(300px,92%); background:#FFFFFF; border:1px solid #CBE7D4; border-radius:14px; border-bottom-left-radius:4px; overflow:hidden; animation:fadeup .3s ease both">
+              <div style="display:flex; align-items:center; gap:10px; background:#F2FAF4; padding:11px 14px; border-bottom:1px solid #CBE7D4">
+                <span style="width:22px; height:22px; flex:none; border-radius:50%; background:#1F7A4C; color:#FFFFFF; font-size:12px; display:flex; align-items:center; justify-content:center">✓</span>
+                <span style="font-size:13px; font-weight:700; color:#14603C">Lead has been successfully created</span>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:1px; background:#EFE6E9">
+                <div style="display:flex; justify-content:space-between; gap:10px; background:#FFFFFF; padding:9px 14px; font-size:12px">
+                  <span style="color:#6E5F66">Lead ID</span>
+                  <span style="font-family:'IBM Plex Mono',monospace; font-weight:500">{{ m.leadId }}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; gap:10px; background:#FFFFFF; padding:9px 14px; font-size:12px">
+                  <span style="color:#6E5F66">Code number</span>
+                  <span style="font-family:'IBM Plex Mono',monospace; font-weight:500">{{ m.code }}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; gap:10px; background:#FFFFFF; padding:9px 14px; font-size:12px">
+                  <span style="color:#6E5F66">Lead for</span>
+                  <span style="font-weight:600; text-align:right">{{ m.who }}</span>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+        </sc-for>
+
+        <sc-if value="{{ catOpen }}">
+          <div style="display:flex; flex-direction:column; gap:10px">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+              <div style="font-size:12.5px; font-weight:700; flex:1; min-width:120px">{{ catCount }}</div>
+              <button onClick="{{ scrollPrev }}" style="{{ arrowStyle }}" style-hover="border-color:#14477D; color:#14477D">‹</button>
+              <button onClick="{{ scrollNext }}" style="{{ arrowStyle }}" style-hover="border-color:#14477D; color:#14477D">›</button>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap">
+              <sc-for list="{{ catTabs }}" as="t" hint-placeholder-count="3">
+                <button onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+              </sc-for>
+            </div>
+            <div ref="{{ catRef }}" style="display:flex; gap:10px; overflow-x:auto; padding-bottom:6px; scroll-snap-type:x mandatory">
+              <sc-for list="{{ catPlans }}" as="p" hint-placeholder-count="2">
+                <div style="{{ p.cardStyle }}">
+                  <div style="display:flex; align-items:flex-start; gap:8px">
+                    <div style="font-size:13.5px; font-weight:700; line-height:1.3; flex:1">{{ p.name }}</div>
+                    <sc-if value="{{ p.hasTag }}">
+                      <div style="{{ p.tagStyle }}">{{ p.tag }}</div>
+                    </sc-if>
+                  </div>
+                  <div style="font-size:12px; color:#6E5F66; line-height:1.5">{{ p.pitch }}</div>
+                  <div style="display:flex; flex-direction:column; gap:1px; background:#F1E7EA; border-radius:9px; overflow:hidden">
+                    <sc-for list="{{ p.attrs }}" as="a" hint-placeholder-count="4">
+                      <div style="display:flex; justify-content:space-between; gap:10px; background:#FFFFFF; padding:6px 10px; font-size:11px">
+                        <span style="color:#6E5F66">{{ a.k }}</span>
+                        <span style="font-weight:600; text-align:right">{{ a.v }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <button onClick="{{ p.interested }}" style="margin-top:auto; background:#97144D; border:none; border-radius:999px; padding:8px 14px; font-family:inherit; font-size:11.5px; font-weight:700; color:#FFFFFF; cursor:pointer" style-hover="filter:brightness(1.1)">{{ p.cta }}</button>
+                </div>
+              </sc-for>
+            </div>
+            <button onClick="{{ openFullComparator }}" style="align-self:flex-start; background:#EEF3FA; border:1px solid #DCE6F3; border-radius:999px; padding:6px 13px; font-family:inherit; font-size:11.5px; font-weight:700; color:#14477D; cursor:pointer" style-hover="background:#14477D; border-color:#14477D; color:#FFFFFF">Compare across 12 insurers →</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ typing }}">
+          <div style="display:flex; gap:5px; align-self:flex-start; padding:14px 16px; background:#FFFFFF; border:1px solid #EADFE2; border-radius:14px; border-bottom-left-radius:4px">
+            <span style="width:5px; height:5px; border-radius:50%; background:#97144D; animation:blip 1.1s infinite"></span>
+            <span style="width:5px; height:5px; border-radius:50%; background:#97144D; animation:blip 1.1s .15s infinite"></span>
+            <span style="width:5px; height:5px; border-radius:50%; background:#97144D; animation:blip 1.1s .3s infinite"></span>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="padding:10px 16px 14px; border-top:1px solid #F4ECEE; display:flex; flex-direction:column; gap:9px; flex:none">
+        <sc-if value="{{ hasSuggestions }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex; flex-wrap:wrap; gap:5px">
+            <sc-for list="{{ suggestions }}" as="q" hint-placeholder-count="3">
+              <button onClick="{{ q.send }}" style="{{ q.style }}" style-hover="background:#14477D; border-color:#14477D; color:#FFFFFF">{{ q.text }}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <div style="display:flex; align-items:center; gap:8px; background:#FFFFFF; border:1px solid #EADFE2; border-radius:999px; padding:5px 5px 5px 16px">
+          <input value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" placeholder="{{ placeholder }}" style="flex:1; min-width:0; border:none; outline:none; background:transparent; font-family:inherit; font-size:14px; padding:8px 0" />
+          <sc-if value="{{ emptyDraft }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ toggleVoice }}" title="Voice" style="{{ micStyle }}" style-hover="filter:brightness(1.06)">
+              <span style="display:flex; align-items:center; gap:2px; height:13px">
+                <span style="{{ bar1 }}"></span><span style="{{ bar2 }}"></span><span style="{{ bar3 }}"></span><span style="{{ bar2 }}"></span>
+              </span>
+            </button>
+          </sc-if>
+          <sc-if value="{{ hasDraft }}">
+            <button onClick="{{ send }}" title="Send" style="width:36px; height:36px; flex:none; border-radius:50%; border:none; background:linear-gradient(150deg,#97144D,#5E0B2F); color:#FFFFFF; font-size:15px; cursor:pointer" style-hover="filter:brightness(1.1)">↑</button>
+          </sc-if>
+        </div>
+
+        <sc-if value="{{ sheetOpen }}">
+          <div style="background:#FFFFFF; border:1px solid #DCE6F3; border-radius:14px; padding:13px 14px; display:flex; flex-direction:column; gap:10px; max-height:46vh; overflow-y:auto; flex:none; animation:fadeup .25s ease both">
+            <div style="display:flex; align-items:center; gap:10px">
+              <span style="{{ sheetIconStyle }}">{{ sheetGlyph }}</span>
+              <span style="font-size:13.5px; font-weight:700; flex:1">{{ sheetTitle }}</span>
+              <button onClick="{{ closeSheet }}" style="background:transparent; border:none; padding:0; color:#6E5F66; font-size:13px; line-height:1; cursor:pointer" style-hover="color:#14477D">✕</button>
+            </div>
+            <div style="font-size:12px; line-height:1.55; color:#4A3B41; text-wrap:pretty">{{ sheetNote }}</div>
+            <div style="display:flex; align-items:center; border:1px solid #D9CFD3; border-radius:10px; padding:0 12px; gap:8px">
+              <span style="font-size:13px; color:#6E5F66">+91</span>
+              <input value="{{ mobile }}" onChange="{{ onMobile }}" placeholder="10-digit mobile" style="flex:1; min-width:0; border:none; outline:none; background:transparent; font-family:inherit; font-size:13.5px; padding:10px 0" />
+              <sc-if value="{{ mobileOk }}">
+                <span style="font-size:11px; font-weight:700; color:#1F7A4C">✓</span>
+              </sc-if>
+            </div>
+            <sc-if value="{{ isCallSheet }}">
+              <div style="display:flex; flex-direction:column; gap:6px">
+                <span style="font-size:11px; font-weight:600; color:#4A3B41">When should we call?</span>
+                <div style="display:flex; flex-wrap:wrap; gap:5px">
+                  <sc-for list="{{ slots }}" as="sl" hint-placeholder-count="4">
+                    <button onClick="{{ sl.pick }}" style="{{ sl.style }}">{{ sl.label }}</button>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+            <div style="display:flex; align-items:center; gap:8px">
+              <button onClick="{{ confirmSheet }}" style="{{ confirmStyle }}" style-hover="filter:brightness(1.08)">{{ confirmLabel }}</button>
+              <span style="font-size:10.5px; color:#6E5F66; flex:1; line-height:1.4">{{ sheetFoot }}</span>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ continueOpen }}">
+          <div style="display:flex; flex-direction:column; background:#FFFFFF; border:1px solid #DCE6F3; border-radius:12px; overflow:hidden; animation:fadeup .22s ease both">
+            <button onClick="{{ openWhatsApp }}" style="{{ optStyle }}" style-hover="background:#F2FAF4">
+              <span style="width:26px; height:26px; flex:none; border-radius:50%; background:#1F7A4C; color:#FFFFFF; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center">W</span>
+              <span style="display:flex; flex-direction:column; gap:1px; flex:1; min-width:0">
+                <span style="font-size:12.5px; font-weight:700; color:#14603C">On WhatsApp</span>
+                <span style="font-size:10.5px; color:#6E5F66">{{ waNote }}</span>
+              </span>
+              <span style="font-size:14px; color:#14603C">›</span>
+            </button>
+            <button onClick="{{ openCall }}" style="{{ optStyleMid }}" style-hover="background:#FDF5F8">
+              <span style="width:26px; height:26px; flex:none; border-radius:50%; background:#97144D; color:#FFFFFF; font-size:12px; display:flex; align-items:center; justify-content:center">✆</span>
+              <span style="display:flex; flex-direction:column; gap:1px; flex:1; min-width:0">
+                <span style="font-size:12.5px; font-weight:700; color:#97144D">On a phone call</span>
+                <span style="font-size:10.5px; color:#6E5F66">{{ callNote }}</span>
+              </span>
+              <span style="font-size:14px; color:#97144D">›</span>
+            </button>
+          </div>
+        </sc-if>
+
+        <div style="display:flex; align-items:stretch; background:#EEF3FA; border:1px solid #DCE6F3; border-radius:12px; overflow:hidden">
+          <button onClick="{{ handOff }}" title="{{ switchNote }}" style="display:flex; align-items:center; gap:10px; flex:1; min-width:0; text-align:left; font-family:inherit; background:transparent; border:none; padding:10px 13px; color:#14477D; cursor:pointer; transition:background .18s" style-hover="background:#DCE6F3">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:none; display:block">
+              <path d="M20 12a8 8 0 1 1-2.34-5.66"></path>
+              <polyline points="20 3.5 20 7 16.5 7"></polyline>
+              <polygon points="10 8.5 15.5 12 10 15.5" fill="currentColor" stroke="none"></polygon>
+            </svg>
+            <span style="display:flex; flex-direction:column; align-items:flex-start; gap:1px; min-width:0; flex:1">
+              <span style="font-size:12.5px; font-weight:700">Resume journey on the website</span>
+              <span style="font-size:10.5px; opacity:0.8">{{ continueNote }}</span>
+            </span>
+          </button>
+          <button onClick="{{ toggleContinue }}" title="Continue on WhatsApp or a phone call" style="{{ arrowBtnStyle }}" style-hover="background:#14477D; color:#FFFFFF">
+            <span style="display:flex; align-items:center">
+              <span style="width:20px; height:20px; border-radius:50%; background:#1F7A4C; color:#FFFFFF; font-size:10px; font-weight:800; display:flex; align-items:center; justify-content:center; border:2px solid #FFFFFF; box-sizing:border-box">W</span>
+              <span style="width:20px; height:20px; margin-left:-6px; border-radius:50%; background:#97144D; color:#FFFFFF; display:flex; align-items:center; justify-content:center; border:2px solid #FFFFFF; box-sizing:border-box"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="display:block"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"></path></svg></span>
+            </span>
+            <span style="{{ caretStyle }}">›</span>
+          </button>
+        </div>
+
+        <button onClick="{{ minimise }}" style="align-self:center; background:transparent; border:none; padding:0; font-family:inherit; font-size:11.5px; font-weight:600; color:#6E5F66; cursor:pointer" style-hover="color:#14477D">‹ Back to the calculator — your chat stays open</button>
+      </div>
+      </div>
+
+      <sc-if value="{{ wide }}">
+        <div style="width:312px; flex:none; align-self:stretch; height:100%; min-height:0; background:#FFFFFF; border-left:1px solid #EADFE2; overflow-y:auto; padding:20px 20px 28px; display:flex; flex-direction:column; gap:24px">
+
+          <sc-if value="{{ journeyActive }}">
+            <section style="display:flex; flex-direction:column; gap:7px">
+              <div style="display:flex; justify-content:space-between; gap:8px; font-size:11.5px; font-weight:600; color:#4A3B41">
+                <span>{{ appStatus }}</span><span style="color:#6E5F66">{{ progress }}</span>
+              </div>
+              <div style="height:5px; border-radius:99px; background:#F1E7EA; overflow:hidden">
+                <div style="{{ progressStyle }}"></div>
+              </div>
+            </section>
+          </sc-if>
+
+          <section style="display:flex; flex-direction:column; gap:11px">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.14em; color:#14477D; font-weight:500">YOUR DETAILS</div>
+            <div style="display:flex; flex-direction:column; gap:1px; background:#EFE6E9; border:1px solid #EFE6E9; border-radius:12px; overflow:hidden">
+              <sc-for list="{{ details }}" as="d" hint-placeholder-count="4">
+                <div style="display:flex; justify-content:space-between; gap:12px; background:#FFFFFF; padding:10px 13px; font-size:12.5px">
+                  <span style="color:#6E5F66">{{ d.k }}</span>
+                  <span style="{{ d.valStyle }}">{{ d.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="font-size:11px; color:#6E5F66; line-height:1.5">Pulled from the calculator. Edit any field on the page and it updates here.</div>
+          </section>
+
+          <section style="display:flex; flex-direction:column; gap:11px">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.14em; color:#97144D; font-weight:500">SHORTLIST</div>
+            <sc-if value="{{ noShortlist }}">
+              <div style="font-size:12.5px; color:#6E5F66; line-height:1.6">Nothing shortlisted yet. Tap "I'm interested" on a plan card and it lands here.</div>
+            </sc-if>
+            <sc-for list="{{ shortlist }}" as="s" hint-placeholder-count="0">
+              <div style="border:1px solid #EADFE2; border-radius:12px; padding:11px 13px; display:flex; flex-direction:column; gap:7px">
+                <div style="font-size:13px; font-weight:700; line-height:1.3">{{ s.name }}</div>
+                <div style="display:flex; flex-direction:column; gap:1px">
+                  <sc-for list="{{ s.attrs }}" as="a" hint-placeholder-count="2">
+                    <div style="display:flex; justify-content:space-between; gap:10px; font-size:11.5px">
+                      <span style="color:#6E5F66">{{ a.k }}</span>
+                      <span style="font-weight:600">{{ a.v }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </section>
+
+          <section style="display:flex; flex-direction:column; gap:9px">
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.14em; color:#14477D; font-weight:500">SESSION</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#4A3B41">
+              <span>workflow-v1 · rank-v1</span>
+              <span style="display:flex; align-items:center; gap:6px; font-size:10.5px; color:#1F7A4C; font-weight:500">
+                <span style="width:6px; height:6px; border-radius:50%; background:currentColor"></span>HEALTHY
+              </span>
+            </div>
+            <div style="font-size:11.5px; color:#6E5F66; line-height:1.55">{{ sessionNote }}</div>
+          </section>
+        </div>
+      </sc-if>
+    </aside>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+const CATALOGUE = [
+  { cat: "Child", name: "Market Linked Child with Capital Guarantee Combo", pitch: "Secures your child's future with 100% capital protection and market upside.", tag: "CHILD", guaranteed: true, rate: 0.165,
+    attrs: [["Min premium", "₹5,000/mo"], ["Capital", "100% protected"], ["Benefits", "4-in-1"], ["6-yr return", "20% p.a."]],
+    benefits: ["Additional 4 in 1 Benefits to secure Child's future - Funding of Premium, Monthly Income, Fund Value on Maturity & Inbuilt life covers.", "Get benefits of Market upside with 100% of your money safe^", "Save tax on your premiums u/s 80C* and Maturity amount under 10(10D)", "Avail 0% GST Benefit"] },
+  { cat: "Child", name: "100% Market Linked Child", pitch: "Full equity exposure for a longer runway to your child's milestones.", rate: 0.175,
+    attrs: [["Min premium", "₹3,000/mo"], ["Lock-in", "5 years"], ["Fund options", "11 funds"], ["6-yr return", "22% p.a."]],
+    benefits: ["Premiums funded by us if something happens to you — the plan continues for your child.", "100% of your money in market-linked funds for maximum upside", "Save tax on your premiums u/s 80C* and Maturity amount under 10(10D)", "Free, unlimited fund switches"] },
+  { cat: "ULIP", name: "Online Savings Plan", pitch: "Flexible investment with insurance protection.", tag: "MOST PICKED",
+    attrs: [["Min premium", "₹1,000/mo"], ["Lock-in", "5 years"], ["Fund options", "11 funds"], ["5-yr return", "13.4% p.a."]] },
+  { cat: "ULIP", name: "Flexi Wealth Advantage", pitch: "Wealth creation with growth potential and a modest cover.",
+    attrs: [["Min premium", "₹5,000/mo"], ["Lock-in", "5 years"], ["Fund switches", "Free, unlimited"], ["5-yr return", "14.2% p.a."]] },
+  { cat: "ULIP", name: "Smart International Plan", pitch: "Diversified exposure to international equity.",
+    attrs: [["Min premium", "₹8,000/mo"], ["Lock-in", "5 years"], ["Markets", "US, EU, APAC"], ["5-yr return", "15.6% p.a."]] },
+  { cat: "Traditional", name: "Max Life Smart Wealth", pitch: "Steady accumulation with guaranteed returns.", tag: "GUARANTEED",
+    attrs: [["Min premium", "₹3,000/mo"], ["Policy term", "10–30 yrs"], ["Returns", "Guaranteed"], ["Maturity yield", "6.2% p.a."]] },
+  { cat: "Traditional", name: "Capital Guarantee Solution", pitch: "Growth on top of protected capital.",
+    attrs: [["Min premium", "₹10,000/mo"], ["Capital", "100% protected"], ["Split", "Debt + equity"], ["Maturity yield", "7.1% p.a."]] },
+  { cat: "Pension", name: "Forever Young Pension Plan", pitch: "Secure retirement income with limited-pay options.", tag: "RETIREMENT",
+    attrs: [["Min premium", "₹6,000/mo"], ["Vesting age", "45–75"], ["Pay term", "5 / 10 / 12 yrs"], ["Annuity", "Lifelong"]] }
+];
+
+const CHIP = "background:#FFFFFF; border:1px solid #DCE6F3; color:#14477D; font-family:inherit; font-size:11px; font-weight:600; padding:4px 10px; border-radius:999px; cursor:pointer; transition:all .18s; line-height:1.3;";
+
+const GENERAL = [
+  { match: ["tell me about", "benefit"],
+    reply: "In short: you pay for the chosen term, the fund keeps growing until the withdrawal year, and you get the maturity value.\n\n•  Survival benefit — the fund value is paid to you at withdrawal.\n•  Death benefit — the nominee gets the sum assured right away, future premiums are funded, and the fund continues to maturity.\n\nWant me to compare this with another plan?" },
+  { match: ["recommend", "which plan", "show me", "all products", "product", "compare", "plan option"], catalogue: true,
+    reply: "Six plans fit what you've told me, across three families. Swipe the cards — the four numbers people decide on are on each one.\n\nTap \"I'm interested\" and I'll price it properly." },
+  { match: ["how much", "invest", "monthly", "corpus", "goal"],
+    reply: "On ₹15,000 a month over 20 years, a ULIP at ~12% compounding lands near ₹1.5 Cr, while a guaranteed plan at ~6.3% lands near ₹72 L with none of the market risk.\n\nWhich matters more to you — the higher number, or the certain one?" },
+  { match: ["tax", "80c", "10d"],
+    reply: "Premiums qualify under Section 80C up to ₹1.5 L a year, and maturity is generally exempt under 10(10D) subject to the premium-to-cover rules.\n\nOrientation, not filing advice." },
+  { match: ["nfo", "nav", "₹10"],
+    reply: "The ₹10 NAV window is a new-fund launch — you buy units at the base price rather than the current one. It closes in 3 days.\n\nIt only matters if you're going the ULIP route." },
+  { match: ["risk", "safe", "guarantee", "market"],
+    reply: "Two shapes, plainly: ULIPs follow the market, so returns swing and the upside is real; guaranteed plans fix the payout up front and you trade that upside for certainty.\n\nMost people your age split across both." }
+];
+
+const FALLBACK = "I can compare plans, model what a monthly amount grows into, explain tax and risk, and run the whole application when you're ready.\n\nWhat would you like to start with?";
+
+const BASE_SUGGESTIONS = ["View plans", "Recommend a plan", "How much should I invest?", "Guaranteed or market-linked?", "Buy an investment plan"];
+
+const DEFAULT_PLAN = CATALOGUE[0].name;
+const CAT_LABEL = { Child: "a Child Plan", ULIP: "a ULIP", Traditional: "a Guaranteed Plan", Pension: "a Pension Plan" };
+const BUY_WORDS = ["buy", "apply", "application", "purchase", "i'm interested", "proceed", "start my"];
+
+const STEPS = [
+  { label: "Profile", short: "Who you are" },
+  { label: "Quote", short: "Select & price" },
+  { label: "Eligibility", short: "Health checks" },
+  { label: "Payment", short: "Issue policy" }
+];
+
+/* The first beat captures the profile, so "resume on the website" can hand real values back to the
+   form instead of a claim that it did. Only blank fields are filled — anything the customer typed in
+   the calculator wins over what the prototype would have captured. */
+const CAPTURE = { name: "Rhea Nair", dob: "1992-04-18", mobile: "9800012210", income: "10 – 20" };
+
+const OCCUPATIONS = ["Salaried", "Self-employed / Business", "Professional", "Retired", "Homemaker", "Student"];
+const ELIG_CAPTURE = { email: "rhea.nair@example.com", occupation: "Salaried", pincode: "560034" };
+
+const SCRIPT = [
+  { capture: true,
+    reply: "Locked in — your quote is saved.\n\nFor eligibility I need your email, occupation and residential pincode. Share them, or use the details on file.",
+    step: 1, suggestions: ["Use my details on file", "I'm self-employed"] },
+  { clearElig: true, payLink: true, reply: "",
+    step: 3, suggestions: ["Resume journey", "Email me this"] },
+  { reply: "Payment is open in a secure window. Once it clears, your policy document reaches your inbox within two working hours.\n\nYou can head back to the calculator any time — I'll keep this thread.",
+    step: 3, suggestions: ["Back to calculator", "Add a nominee"] }
+];
+
+const CALL_SLOTS = ["Call me now", "In 30 minutes", "This evening", "Tomorrow morning"];
+const CH = "display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center; font-family:inherit; background:#FFFFFF; border:1px solid #DCE6F3; border-radius:12px; padding:9px 6px; cursor:pointer; transition:all .18s; min-width:0;";
+
+const INCOMES = ["<5", "5 – 7", "7 – 10", "10 – 20", ">20"];
+const PAY_FOR = [5, 7, 10, 12, 15];
+const WITHDRAW = [10, 15, 20, 25];
+const RATE = { Child: 0.165, ULIP: 0.12, Traditional: 0.063, Pension: 0.08 };
+const bigAmt = n => n >= 1e7 ? "₹ " + (n / 1e7).toFixed(2) + " Cr." : "₹ " + (n / 1e5).toFixed(2) + " L";
+const shortL = n => n >= 1e7 ? "₹ " + (n / 1e7).toFixed(2) + " Cr" : "₹ " + (+(n / 1e5).toFixed(1)) + " L";
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const crL = n => n >= 1e7 ? "₹" + (n / 1e7).toFixed(2) + " Cr" : "₹" + (n / 1e5).toFixed(1) + " L";
+const TOP = () => { if (typeof window !== "undefined") window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 40); };
+
+/* Mock lead the form opens with, so the lead flow can be demoed without typing. */
+const SAMPLE_LEAD = { name: "Rhea Nair", dob: "1992-04-18", mobile: "9800012210", nri: false, income: "10 – 20" };
+
+function makeLead() {
+  const d = new Date();
+  const ymd = String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+  const n = Math.floor(100000 + Math.random() * 900000);
+  const code = Array.from({ length: 6 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random() * 32)]).join("");
+  return { id: "LD-" + ymd + "-" + n, code: "AXM-" + code.slice(0, 3) + "-" + code.slice(3) };
+}
+
+class Component extends DCLogic {
+  state = {
+    ...SAMPLE_LEAD, lead: null,
+    route: "lead", selectedPlan: null, amount: "20000", freq: "Monthly", payFor: 10, withdrawAfter: 20,
+    tobacco: null, hosp: null, payMethod: "UPI",
+    firstName: null, middleName: "", lastName: null, email: "", occupation: "", pincode: "", payingSelf: true, summaryOpen: false, acc: null, paid: false, policyNo: null,
+    drawerOpen: false, wide: false, closing: false, started: false, handoffOn: true,
+    messages: [], journeyActive: false, turn: 0, step: 0,
+    suggestions: BASE_SUGGESTIONS, draft: "", typing: false, listening: false,
+    catOpen: false, catTab: "Child", shortlist: [], resumed: false, continueOpen: false, sheet: null, callSlot: "Call me now", channel: null, nfoSecs: 3 * 86400 + 9 * 3600 + 32 * 60
+  };
+
+  scroll = React.createRef();
+  cat = React.createRef();
+
+  componentDidMount() {
+    this.clock = setInterval(() => this.setState(s => ({ nfoSecs: Math.max(0, s.nfoSecs - 1) })), 1000);
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      const raw = localStorage.getItem("axismax_handoff");
+      const h = qs.get("from") === "compare"
+        ? {
+            name: qs.get("name") || "",
+            plan: qs.get("plan") || "",
+            insurer: qs.get("insurer") || "",
+            age: Number(qs.get("age")) || 0,
+            incomeL: Number(qs.get("income")) || 0,
+            monthly: Number(qs.get("monthly")) || 0,
+            cat: qs.get("cat") || ""
+          }
+        : (raw ? JSON.parse(raw) : null);
+      if (h && (h.plan || h.age || h.incomeL || h.name)) {
+        const patch = { compareHandoff: h };
+        if (h.name) patch.name = h.name;
+        if (h.age >= 18 && h.age <= 70) {
+          const yr = new Date().getFullYear() - h.age;
+          patch.dob = yr + "-04-18";
+        }
+        if (h.incomeL > 0) {
+          patch.income = h.incomeL < 5 ? "<5" : h.incomeL < 7 ? "5 – 7" : h.incomeL < 10 ? "7 – 10" : h.incomeL <= 20 ? "10 – 20" : ">20";
+        }
+        if (h.monthly >= 1000) patch.amount = String(Math.round(h.monthly));
+        if (h.plan) {
+          const hit = CATALOGUE.find(c => c.name.toLowerCase().includes(h.plan.toLowerCase()) || h.plan.toLowerCase().includes(c.name.toLowerCase()));
+          if (hit) {
+            patch.selectedPlan = hit.name;
+            patch.shortlist = [hit.name];
+            patch.catTab = hit.cat;
+          }
+        }
+        this.setState(patch);
+        if (raw) localStorage.removeItem("axismax_handoff");
+      }
+    } catch (_) {}
+  }
+  componentWillUnmount() { clearInterval(this.clock); }
+
+  componentDidUpdate() {
+    const key = this.state.messages.length + "/" + (this.state.typing ? 1 : 0) + "/" + (this.state.catOpen ? 1 : 0);
+    if (key === this.lastKey) return;
+    this.lastKey = key;
+    const el = this.scroll.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }
+
+  push(text, role, extra) {
+    this.setState(s => ({ messages: s.messages.concat({ id: s.messages.length + 1, role, text, ...(extra || {}) }) }));
+  }
+
+  missing() {
+    const st = this.state, m = [];
+    if (!st.name.trim()) m.push("full name");
+    if (!st.dob) m.push("date of birth");
+    if (!st.mobile.trim()) m.push("mobile");
+    if (!st.income) m.push("annual income");
+    return m;
+  }
+
+  /* One lead per customer: the form's View Plans and the chat's View plans share it. */
+  ensureLead() {
+    const lead = this.state.lead || makeLead();
+    if (!this.state.lead) this.setState({ lead });
+    return lead;
+  }
+
+  chatViewPlans = () => {
+    const miss = this.missing();
+    if (miss.length) {
+      this.botSays("To create your lead and show plans I still need your " + miss.join(", ") + ". Fill them in on the form, or use the sample details.", { suggestions: ["Use sample details", "Recommend a plan"] }, 700);
+      return;
+    }
+    const lead = this.ensureLead();
+    this.setState({ typing: true, suggestions: [], catOpen: false });
+    setTimeout(() => {
+      this.setState({ typing: false, leadPosted: true });
+      if (!this.state.leadPosted) this.push("", "lead", { leadId: lead.id, code: lead.code, who: this.state.name.trim() + " · +91 " + this.state.mobile.trim() });
+      this.push("Here are the plans that match your profile. Tap \"Select plan\" and I'll open its quote page on the website.", "bot");
+      this.setState({ catOpen: true, suggestions: ["Resume journey", "Guaranteed or market-linked?"] });
+    }, 900);
+  };
+
+  /* Selecting a plan is the handoff into the website journey: the quote page opens with that plan
+     preselected, and the same step value drives both the page stepper and the chat's stage rail. */
+  selectPlan(name, fromChat) {
+    const p = CATALOGUE.find(c => c.name === name);
+    this.ensureLead();
+    const patch = s => ({
+      selectedPlan: name, route: "journey", journeyActive: true, turn: s.paid ? 2 : 0, catOpen: false,
+      step: s.paid ? 3 : 1, shortlist: s.shortlist.includes(name) ? s.shortlist : s.shortlist.concat(name)
+    });
+    if (!fromChat) { this.setState(patch); TOP(); return; }
+    this.push("Select " + name, "user");
+    if (this.state.route === "journey" && this.state.step <= 1) {
+      this.botSays("Switched — the quote page now shows " + name + ".", { suggestions: ["Resume journey"] }, 600);
+      setTimeout(() => { this.setState(s => ({ ...patch(s), drawerOpen: false, wide: false })); TOP(); }, 1400);
+      return;
+    }
+    /* Plan picked in chat → the chat carries on to eligibility itself; the next reply is read as
+       the eligibility answer (SCRIPT turn 1). */
+    this.setState(s => ({ selectedPlan: name, journeyActive: true, catOpen: false, step: s.paid ? 3 : 2, turn: 1,
+      shortlist: s.shortlist.includes(name) ? s.shortlist : s.shortlist.concat(name) }));
+    this.botSays("Good pick — " + name + ".\n\nTo check your eligibility I need:\n\n•  Email address\n•  Occupation\n•  Pincode of your current residential address\n\nType them in one message, or use the details on file.",
+      { suggestions: ["Use my details on file", "I'm self-employed"] }, 700);
+  }
+
+  /* Resume always lands on the page for the stage the conversation reached — quote at the earliest,
+     with the default child plan if nothing was picked yet. */
+  resumeJourney = () => {
+    this.ensureLead();
+    this.setState(s => {
+      const step = s.paid ? 3 : s.eligDone ? Math.max(s.step, 2) : 1;
+      return { route: "journey", drawerOpen: false, wide: false, sheet: null, journeyActive: true, catOpen: false,
+        selectedPlan: s.selectedPlan || DEFAULT_PLAN, step, turn: step - 1 };
+    });
+    TOP();
+  };
+
+  /* From the chat: in plan selection or later → the matching journey page; still collecting the
+     profile → back to the lead form with whatever the chat captured. */
+  resumeFromChat = () => {
+    const st = this.state;
+    if (st.lead && !this.missing().length) { this.resumeJourney(); return; }
+    this.setState({ drawerOpen: false, wide: false, sheet: null, route: "lead" });
+    TOP();
+  };
+
+  openPayment = () => {
+    this.ensureLead();
+    this.setState(s => ({ route: "journey", step: 3, turn: 2, eligDone: true, journeyActive: true, selectedPlan: s.selectedPlan || DEFAULT_PLAN, drawerOpen: false, wide: false, sheet: null }));
+    TOP();
+  };
+
+  askAI = (q) => {
+    this.setState({ drawerOpen: true, started: true });
+    setTimeout(() => this.submit(q), 60);
+  };
+
+  plan(st) { return CATALOGUE.find(c => c.name === st.selectedPlan) || CATALOGUE[0]; }
+
+  botSays(text, patch, delay) {
+    this.setState({ typing: true, suggestions: [] });
+    setTimeout(() => {
+      this.setState(patch || {});
+      this.setState({ typing: false });
+      this.push(text, "bot");
+    }, delay || 800);
+  }
+
+  /* The greeting is written from whatever the calculator already knows, so the handoff is visible in
+     the first sentence rather than only in the chip row — a customer who filled three fields should
+     never be asked for them twice. */
+  greeting() {
+    const st = this.state;
+    const who = st.name.trim().split(" ")[0];
+    const known = [];
+    if (st.income) known.push("₹" + st.income + " L income");
+    if (st.dob) known.push("your date of birth");
+    if (st.mobile.trim()) known.push("your mobile");
+    const lead = who ? "Hi " + who + " — " : "Hi — ";
+    if (!known.length) {
+      return lead + "I'm the Axis Max Life assistant.\n\nAsk me anything about investment plans, or tell me what you're saving for and I'll narrow it down. Nothing is recorded until you start an application.";
+    }
+    return lead + "I've picked up " + known.join(", ") + " from the calculator, so we can skip straight to the interesting part.\n\nTap View plans and I'll create your lead and show what fits — or tell me what you're investing for.";
+  }
+
+  openAI = () => {
+    const first = !this.state.started;
+    this.setState({ drawerOpen: true, started: true });
+    if (first) this.botSays(this.greeting(), { suggestions: BASE_SUGGESTIONS }, 500);
+  };
+
+  goFullComparator = () => {
+    const st = this.state;
+    const catMap = { Child: "child", ULIP: "ulip", Traditional: "guaranteed", Pension: "pension" };
+    const cat = catMap[st.catTab] || "ulip";
+    const incNum = st.income === "<5" ? 4 : st.income === "5 – 7" ? 6 : st.income === "7 – 10" ? 8 : st.income === "10 – 20" ? 15 : 25;
+    const age = st.dob ? Math.max(18, Math.min(70, new Date().getFullYear() - Number(st.dob.slice(0, 4)))) : 30;
+    const qs = new URLSearchParams({
+      from: "calc",
+      cat,
+      age: String(age),
+      income: String(incNum),
+      monthly: String(Math.max(1000, Number(st.amount) || 10000)),
+      ...(st.name && st.name.trim() ? { name: st.name.trim() } : {})
+    });
+    if (typeof window !== "undefined") window.location.href = "./InsuranceAssistant.html?" + qs.toString();
+  };
+
+  animateClose = apply => {
+    if (this.state.closing) return;
+    this.setState({ closing: true });
+    setTimeout(() => this.setState({ closing: false, ...apply }), 220);
+  };
+
+  minimise = () => this.animateClose({ drawerOpen: false, wide: false });
+
+  closeAI = () => this.animateClose({
+    drawerOpen: false, wide: false, started: false, messages: [], journeyActive: false,
+    turn: 0, step: 0, catOpen: false, shortlist: [], suggestions: BASE_SUGGESTIONS, draft: "", handoffOn: true,
+    route: "lead", selectedPlan: null, tobacco: null, hosp: null, paid: false, policyNo: null, leadPosted: false
+  });
+
+  startJourney = () => {
+    this.setState({ journeyActive: true, step: 0, catOpen: false });
+    const missing = [];
+    if (!this.state.name.trim()) missing.push("your full name");
+    if (!this.state.dob) missing.push("date of birth");
+    if (!this.state.mobile.trim()) missing.push("mobile number");
+    if (!this.state.income) missing.push("annual income");
+    if (missing.length) {
+      this.botSays("Let's open your application. I still need " + missing.join(", ") + " — share them in one message and I'll price your plan.", { step: 0 }, 700);
+    } else {
+      this.botSays("Application open — I already have everything the calculator asked for, so no re-typing.\n\nHow much would you like to invest each month, and for how long?", { step: 1 }, 700);
+    }
+  };
+
+  submit = (raw) => {
+    const text = (raw || this.state.draft || "").trim();
+    if (!text || this.state.typing) return;
+    this.push(text, "user");
+    this.setState({ draft: "", listening: false });
+    const lower = text.toLowerCase();
+
+    if (lower.includes("back to calculator")) { this.minimise(); return; }
+    if (lower.includes("open full comparator") || lower.includes("compare across 12")) { this.goFullComparator(); return; }
+    if (lower.includes("use sample details")) {
+      this.setState(s => ({ name: s.name.trim() || SAMPLE_LEAD.name, dob: s.dob || SAMPLE_LEAD.dob, mobile: s.mobile.trim() || SAMPLE_LEAD.mobile, income: s.income || SAMPLE_LEAD.income }));
+      setTimeout(this.chatViewPlans, 0);
+      return;
+    }
+    if (lower === "view plans" || lower.includes("view plan")) { this.chatViewPlans(); return; }
+    if (lower.includes("resume journey")) { setTimeout(this.resumeFromChat, 500); return; }
+    const qa = GENERAL.find(g => g.match.some(w => lower.includes(w)));
+    if (this.state.journeyActive && qa) {
+      if (qa.catalogue) this.setState({ catOpen: false, catTab: this.plan(this.state).cat });
+      this.botSays(qa.reply, { catOpen: !!qa.catalogue, suggestions: ["Resume journey", "Compare plans"] }, 780);
+      return;
+    }
+
+    if (!this.state.journeyActive) {
+      if (BUY_WORDS.some(w => lower.includes(w))) { this.startJourney(); return; }
+      const hit = GENERAL.find(g => g.match.some(w => lower.includes(w)));
+      if (hit && hit.catalogue) this.setState({ catOpen: false });
+      this.botSays(hit ? hit.reply : FALLBACK, hit && hit.catalogue ? { catOpen: true } : null, 780);
+      setTimeout(() => this.setState({ suggestions: BASE_SUGGESTIONS }), 820);
+      return;
+    }
+
+    const beat = SCRIPT[Math.min(this.state.turn, SCRIPT.length - 1)];
+    this.setState({ typing: true, suggestions: [] });
+    if (beat.capture && !this.state.lead) setTimeout(() => this.ensureLead(), 900);
+    setTimeout(() => {
+      this.setState(s => ({
+        typing: false, turn: s.turn + 1, step: Math.max(beat.step, s.step), catOpen: false,
+        suggestions: beat.suggestions || [],
+        name: beat.capture ? (s.name.trim() || CAPTURE.name) : s.name,
+        dob: beat.capture ? (s.dob || CAPTURE.dob) : s.dob,
+        mobile: beat.capture ? (s.mobile.trim() || CAPTURE.mobile) : s.mobile,
+        income: beat.capture ? (s.income || CAPTURE.income) : s.income,
+        email: beat.clearElig ? ((text.match(/\S+@\S+\.\S+/) || [])[0] || s.email || ELIG_CAPTURE.email) : s.email,
+        occupation: beat.clearElig ? ((OCCUPATIONS.find(o => lower.includes(o.split(" ")[0].toLowerCase())) || (/self/.test(lower) ? OCCUPATIONS[1] : "")) || s.occupation || ELIG_CAPTURE.occupation) : s.occupation,
+        pincode: beat.clearElig ? ((text.match(/\b\d{6}\b/) || [])[0] || s.pincode || ELIG_CAPTURE.pincode) : s.pincode,
+        eligDone: beat.clearElig ? true : s.eligDone
+      }));
+      if (beat.payLink) this.push("", "paylink");
+      else this.push(beat.reply, "bot");
+    }, 880);
+  };
+
+  journeyVals(st) {
+    const plan = this.plan(st);
+    const OPT = on => "border-radius:10px; padding:10px 15px; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; transition:all .18s;" +
+      (on ? "background:#EDF5FD; border:1px solid #6FA8DC; color:#14477D" : "background:#FFFFFF; border:1px solid #C9CED6; color:#3A3F47");
+    const YN = (on, danger) => "border-radius:999px; padding:9px 20px; font-family:inherit; font-size:13.5px; font-weight:700; cursor:pointer;" +
+      (on ? (danger ? "background:#B5441F; border:1px solid #B5441F; color:#FFFFFF" : "background:#14477D; border:1px solid #14477D; color:#FFFFFF") : "background:#FFFFFF; border:1px solid #C9CED6; color:#3A3F47");
+    const periods = st.freq === "Monthly" ? 12 : 1;
+    const amt = Math.max(0, Number(st.amount) || 0);
+    const annual = amt * periods, total = annual * st.payFor;
+    const rate = plan.rate || RATE[plan.cat];
+    let fv;
+    if (periods === 12) { const m = rate / 12, n = st.payFor * 12; fv = amt * ((Math.pow(1 + m, n) - 1) / m) * (1 + m); }
+    else fv = annual * ((Math.pow(1 + rate, st.payFor) - 1) / rate) * (1 + rate);
+    const maturity = fv * Math.pow(1 + rate, Math.max(0, st.withdrawAfter - st.payFor));
+    const parts = st.name.trim().split(/\s+/);
+    const firstName = st.firstName ?? (parts[0] || "");
+    const lastName = st.lastName ?? (parts.length > 1 ? parts[parts.length - 1] : "");
+    const miss = [];
+    if (!firstName.trim()) miss.push("first name");
+    if (!lastName.trim()) miss.push("last name");
+    if (!/^\S+@\S+\.\S+$/.test(st.email)) miss.push("email");
+    if (!st.occupation) miss.push("occupation");
+    if (!/^\d{6}$/.test(st.pincode)) miss.push("6-digit pincode");
+    const eligDone = miss.length === 0;
+    const BOX = on => "width:30px; height:30px; flex:none; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:800; color:#FFFFFF;" +
+      (on ? "background:#2B7BD6; border:2px solid #2B7BD6" : "background:#FFFFFF; border:2px solid #5D626B");
+    /* Every page move also moves the chat's stage rail (same step), and realigns the script turn so
+       the next chat reply continues from the page's stage. */
+    const go = i => { this.setState({ step: i, turn: Math.max(i, 1) - 1 }); TOP(); };
+    const amtLabel = "₹" + amt.toLocaleString("en-IN") + " " + st.freq.toLowerCase();
+    return {
+      onLead: st.route === "lead",
+      onJourney: st.route === "journey",
+      goLead: () => { this.setState({ route: "lead" }); TOP(); },
+      optedFor: CAT_LABEL[plan.cat],
+      changePlan: () => {
+        this.setState({ drawerOpen: true, started: true, catTab: plan.cat, catOpen: false });
+        this.botSays("Here are the other plans — tap Select plan and the quote page switches to it.", { catOpen: true, suggestions: ["Resume journey", "Guaranteed or market-linked?"] }, 500);
+      },
+      railCards: [
+        { title: "Know Your Plan", cta: "See Details", glyph: "₹", go: () => this.askAI("Tell me about " + plan.name) },
+        { title: "Check Indices Returns", cta: "Compare Now", glyph: "⚖", go: () => this.askAI("Compare plans") },
+        { title: "Check Benefits of Tax Savings", cta: "Check Taxes", glyph: "%", go: () => this.askAI("How does tax saving work?") }
+      ],
+      notQuote: st.step >= 2 || st.paid,
+      railSummary: [["Plan", plan.name], ["Investment", amtLabel], ["Pay for", st.payFor + " years"], ["Withdrawal after", st.withdrawAfter + " years"]].map(([k, v]) => ({ k, v })),
+      planTypes: CATALOGUE.filter(c => c.cat === plan.cat).map((p, i, arr) => {
+        const on = p.name === plan.name;
+        return {
+          label: p.name, glyph: p.guaranteed ? "◈" : "▲",
+          pick: () => this.setState(s => ({ selectedPlan: p.name, shortlist: s.shortlist.includes(p.name) ? s.shortlist : s.shortlist.concat(p.name) })),
+          style: "display:flex; align-items:center; gap:14px; text-align:left; font-family:inherit; font-size:17px; padding:16px 22px; cursor:pointer; transition:all .18s;" +
+            (i === 0 ? "border-radius:6px 0 0 6px;" : i === arr.length - 1 ? "border-radius:0 6px 6px 0;" : "") +
+            (on ? "background:#E8F4FC; border:1px solid #6FA8DC; color:#14477D; font-weight:700" : "background:#FFFFFF; border:1px solid #C9CED6; color:#21151B; font-weight:500"),
+          iconStyle: "font-size:18px; flex:none; color:" + (on ? "#2B6BC4" : "#14477D")
+        };
+      }),
+      amount: st.amount,
+      onAmount: e => this.setState({ amount: e.target.value.replace(/[^0-9]/g, "").slice(0, 8) }),
+      freq: st.freq,
+      onFreq: e => this.setState({ freq: e.target.value }),
+      payForVal: String(st.payFor),
+      withdrawVal: String(st.withdrawAfter),
+      payForOpts: PAY_FOR.map(v => ({ v: String(v), label: v + " Years" })),
+      withdrawOpts: WITHDRAW.filter(v => v >= st.payFor).map(v => ({ v: String(v), label: v + " Years" })),
+      onPayFor: e => { const v = Number(e.target.value); this.setState(s => ({ payFor: v, withdrawAfter: Math.max(s.withdrawAfter, WITHDRAW.find(w => w >= v)) })); },
+      onWithdraw: e => this.setState({ withdrawAfter: Number(e.target.value) }),
+      nfoDays: String(Math.max(1, Math.ceil(st.nfoSecs / 86400))),
+      planName: plan.name,
+      planGlyph: plan.cat === "Child" ? "☺" : plan.cat === "Pension" ? "☂" : "₹",
+      benefits: plan.benefits || [plan.pitch, "Inbuilt life cover for the full policy term", "Save tax on your premiums u/s 80C* and Maturity amount under 10(10D)", plan.attrs[1][0] + ": " + plan.attrs[1][1]],
+      youPay: shortL(total), youPayShort: amtLabel + " for " + st.payFor + " years",
+      tillYear: String(2026 + st.payFor),
+      maturity: bigAmt(maturity),
+      maturityNote: plan.guaranteed ? "Including Guaranteed Return of " + shortL(total).replace("₹ ", "").replace(" L", " Lakhs") : "Market-linked · not guaranteed",
+      nominee: bigAmt(maturity + annual * 10),
+      askSurvival: () => this.askAI("Explain the survival benefit of " + plan.name),
+      askDeath: () => this.askAI("Explain the death benefit of " + plan.name),
+      pastReturn: plan.attrs[3][1].replace(" p.a.", ""),
+      taxSave: shortL(Math.min(annual, 150000) * 0.312 * st.payFor).replace(" L", " Lakh"),
+      onQuote: st.step <= 1 && !st.paid, onElig: st.step === 2 && !st.paid, onPay: st.step === 3 || st.paid,
+      onEligPage: st.route === "journey" && st.step === 2 && !st.paid,
+      onJourneyShell: st.route === "journey" && !(st.step === 2 && !st.paid),
+      premiumHead: "₹" + amt.toLocaleString("en-IN") + " " + st.freq,
+      equote: st.lead ? st.lead.code.replace(/[^A-Z0-9]/g, "").slice(3) + String(st.lead.id).slice(-4) : "—",
+      summaryOpen: st.summaryOpen,
+      summaryLabel: st.summaryOpen ? "Hide Premium Summary" : "View Premium Summary",
+      toggleSummary: () => this.setState(s => ({ summaryOpen: !s.summaryOpen })),
+      firstName, lastName, middleName: st.middleName, email: st.email, occupation: st.occupation, pincode: st.pincode,
+      onFirst: e => this.setState({ firstName: e.target.value }),
+      onMiddle: e => this.setState({ middleName: e.target.value }),
+      onLast: e => this.setState({ lastName: e.target.value }),
+      onEmail: e => this.setState({ email: e.target.value.trim() }),
+      onOccupation: e => this.setState({ occupation: e.target.value }),
+      onPincode: e => this.setState({ pincode: e.target.value.replace(/[^0-9]/g, "").slice(0, 6) }),
+      occupations: OCCUPATIONS,
+      payYes: () => this.setState({ payingSelf: true }), payNo: () => this.setState({ payingSelf: false }),
+      yesBox: BOX(st.payingSelf), noBox: BOX(!st.payingSelf), yesTick: st.payingSelf ? "✓" : "", noTick: st.payingSelf ? "" : "✓",
+      eligMissing: !!st.eligTried && !eligDone, eligMissingText: miss.join(", "),
+      proceedStyle: "width:min(340px,100%); background:#97144D; border:none; border-radius:999px; padding:18px; font-family:inherit; font-size:21px; font-weight:700; color:#FFFFFF; cursor:pointer",
+      accordions: [
+        ["calc", "Know More About Savings and Investment Calculator", "The calculator projects your maturity value from the premium, pay-for term and withdrawal year you choose. Figures are illustrative and depend on fund performance for market-linked plans."],
+        ["disc", "Disclaimers", "Past performance is not indicative of future returns. Tax benefits are subject to changes in tax laws. Please read the sales brochure carefully before concluding a sale."]
+      ].map(([id, title, body]) => ({ title, body, open: st.acc === id, toggle: () => this.setState(s => ({ acc: s.acc === id ? null : id })),
+        caret: "font-size:22px; line-height:1; transition:transform .2s; transform:rotate(" + (st.acc === id ? "180deg" : "0deg") + ")" })),
+      toElig: () => go(2),
+      backToQuote: () => go(1),
+      toPay: () => { if (eligDone) { this.setState({ eligDone: true, firstName, lastName }); go(3); } else this.setState({ eligTried: true }); },
+      payTitle: st.paid ? "You're covered" : "Review and pay",
+      paySummary: [["Plan", plan.name], ["Investment", amtLabel], ["Pay for", st.payFor + " years (till " + (2026 + st.payFor) + ")"], ["Maturity payout", bigAmt(maturity)], ["Lead", st.lead ? st.lead.id + " · " + st.lead.code : "—"]].map(([k, v]) => ({ k, v })),
+      firstPremium: "₹" + amt.toLocaleString("en-IN"),
+      payMethods: ["UPI", "Card", "Net banking"].map(m => ({ label: m, style: OPT(st.payMethod === m), pick: () => this.setState({ payMethod: m }) })),
+      eligNote: "",
+      pay: () => this.setState({ paid: true, step: 3, policyNo: "POL-" + Math.floor(10000000 + Math.random() * 90000000) }),
+      backToElig: () => go(2),
+      notPaid: !st.paid, paid: st.paid, policyNo: st.policyNo || ""
+    };
+  }
+
+  nudge = (dir) => {
+    const el = this.cat.current;
+    if (el) el.scrollBy({ left: dir * 220, behavior: "smooth" });
+  };
+
+  renderVals() {
+    const st = this.state;
+    const d = st.nfoSecs;
+    const nfo = Math.floor(d / 86400) + " D : " + String(Math.floor((d % 86400) / 3600)).padStart(2, "0") +
+      " H : " + String(Math.floor((d % 3600) / 60)).padStart(2, "0") + " M : " + String(d % 60).padStart(2, "0") + " S";
+
+    const filled = [st.name.trim(), st.dob, st.mobile.trim(), st.income].filter(Boolean).length;
+    const handoff = [];
+    if (st.name.trim()) handoff.push(st.name.trim());
+    if (st.dob) handoff.push("DOB " + st.dob.split("-").reverse().join("/"));
+    if (st.mobile.trim()) handoff.push("+91 " + st.mobile.trim());
+    if (st.income) handoff.push("₹" + st.income + " L income");
+    handoff.push(st.nri ? "NRI" : "Resident");
+
+    const SEG = "flex:1; min-width:84px; border:1px solid #D9CFD3; padding:14px 10px; font-family:inherit; font-size:14.5px; font-weight:600; cursor:pointer; transition:all .18s;";
+    const pillBase = "border:1px solid; padding:14px 26px; font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; transition:all .18s;";
+
+    const CHIPBASE = "display:flex; align-items:center; gap:6px; padding:4px 10px 4px 5px; border-radius:999px; border:1px solid; font-size:10.5px; font-weight:700; white-space:nowrap;";
+    const DOT = "width:15px; height:15px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:9px; font-family:'IBM Plex Mono',monospace; flex:none;";
+
+    const steps = STEPS.map((s, i) => {
+      const done = i < st.step, active = i === st.step;
+      return {
+        label: s.label,
+        mark: done ? "✓" : String(i + 1),
+        style: CHIPBASE + (active ? "background:#97144D; border-color:#97144D; color:#FFFFFF"
+          : done ? "background:#FBEFF3; border-color:#F0DBE3; color:#97144D"
+                 : "background:#FFFFFF; border-color:#EADFE2; color:#6E5F66"),
+        dotStyle: DOT + (active ? "background:rgba(255,255,255,0.22); color:#FFFFFF"
+          : done ? "background:#97144D; color:#FFFFFF" : "background:#F3ECEE; color:#6E5F66"),
+        connectorStyle: "width:10px; height:1px; flex:none;" + (i === STEPS.length - 1 ? "display:none" : (done ? "background:#DFC0CC" : "background:#E2D4D8"))
+      };
+    });
+
+    const dash = "color:#6E5F66; font-weight:500";
+    const set = "font-weight:600; text-align:right";
+    const details = [
+      { k: "Name", v: st.name.trim() || "Not given", valStyle: st.name.trim() ? set : dash },
+      { k: "Date of birth", v: st.dob ? st.dob.split("-").reverse().join("/") : "Not given", valStyle: st.dob ? set : dash },
+      { k: "Mobile", v: st.mobile.trim() ? "+91 " + st.mobile.trim() : "Not given", valStyle: st.mobile.trim() ? set : dash },
+      { k: "Annual income", v: st.income ? "₹" + st.income + " L" : "Not given", valStyle: st.income ? set : dash },
+      { k: "Residency", v: st.nri ? "NRI" : "Resident", valStyle: set }
+    ].concat(st.lead ? [{ k: "Lead ID", v: st.lead.id, valStyle: set }, { k: "Code number", v: st.lead.code, valStyle: set }] : []);
+    const pct = st.journeyActive ? [18, 55, 80, 100][Math.min(st.step, 3)] : 0;
+
+    const CATS = ["Child", "ULIP", "Traditional", "Pension"];
+    const shown = CATALOGUE.filter(p => p.cat === st.catTab);
+    const bar = (h) => "width:2px; height:" + h + "px; border-radius:2px; background:currentColor;";
+    const drawerW = st.wide ? "min(860px, calc(100vw - 32px))" : "min(400px, calc(100vw - 32px))";
+
+    return {
+      nfo,
+      hasCompareHandoff: !!st.compareHandoff,
+      compareHandoffText: st.compareHandoff
+        ? [
+            (st.compareHandoff.insurer ? st.compareHandoff.insurer + " " : "") + (st.compareHandoff.plan || ""),
+            st.compareHandoff.age ? "Age " + st.compareHandoff.age : "",
+            st.compareHandoff.incomeL ? "₹" + st.compareHandoff.incomeL + "L income" : "",
+            st.compareHandoff.monthly ? "₹" + Number(st.compareHandoff.monthly).toLocaleString("en-IN") + "/mo" : ""
+          ].filter(Boolean).join(" · ")
+        : "",
+      dismissCompareHandoff: () => this.setState({ compareHandoff: null }),
+      name: st.name, dob: st.dob, mobile: st.mobile,
+      onName: e => this.setState({ name: e.target.value }),
+      onDob: e => this.setState({ dob: e.target.value }),
+      onMobile: e => this.setState({ mobile: e.target.value.replace(/[^0-9]/g, "").slice(0, 10) }),
+      setResident: () => this.setState({ nri: false }),
+      setNri: () => this.setState({ nri: true }),
+      nriNoStyle: pillBase + "border-radius:10px 0 0 10px; " + (st.nri ? "background:#FFFFFF; border-color:#D9CFD3; color:#4A3B41" : "background:#F5FAFE; border-color:#9CC6EA; color:#14477D"),
+      nriYesStyle: pillBase + "border-radius:0 10px 10px 0; border-left:none; " + (st.nri ? "background:#F5FAFE; border-color:#9CC6EA; color:#14477D" : "background:#FFFFFF; border-color:#D9CFD3; color:#4A3B41"),
+      incomes: INCOMES.map((label, i) => ({
+        label,
+        style: SEG + (st.income === label
+          ? "background:#F5FAFE; border-color:#9CC6EA; color:#14477D;"
+          : "background:#FFFFFF; border-color:#D9CFD3; color:#4A3B41;") +
+          (i === 0 ? "border-radius:10px 0 0 10px;" : i === INCOMES.length - 1 ? "border-radius:0 10px 10px 0; border-left:none;" : "border-left:none;"),
+        pick: () => this.setState({ income: label })
+      })),
+      /* View Plans creates the lead and goes straight to the quote page; the lead card is mirrored
+         into the chat so both surfaces show the same ID and code. */
+      viewPlans: () => {
+        if (this.missing().length) return;
+        const lead = this.ensureLead();
+        if (st.started && !st.leadPosted) {
+          this.push("", "lead", { leadId: lead.id, code: lead.code, who: st.name.trim() + " · +91 " + st.mobile.trim() });
+          this.setState({ leadPosted: true });
+        }
+        this.resumeJourney();
+      },
+      leadId: st.lead ? st.lead.id : "",
+      leadCode: st.lead ? st.lead.code : "",
+      ...this.journeyVals(st),
+
+      /* Two doors to the same assistant. The header pill is for people who arrive with a question;
+         the card under View Plans is for people who have just filled the form and would rather talk
+         than submit. Both land in the same thread, so switching entry point costs nothing. */
+      openAI: this.openAI,
+      openFullComparator: this.goFullComparator,
+      headerAiStyle: "display:flex; align-items:center; gap:7px; background:#EEF3FA; border:1px solid #DCE6F3; border-radius:999px; padding:8px 15px; font-family:inherit; font-size:13px; font-weight:700; color:#14477D; cursor:pointer; transition:all .18s;",
+      sparkStyle: "font-size:13px;",
+      mainAiStyle: "display:flex; align-items:center; gap:14px; width:min(520px,100%); text-align:left; background:#FFFFFF; border:1.5px solid #DCE6F3; border-radius:16px; padding:15px 18px; font-family:inherit; cursor:pointer; transition:all .18s;",
+      aiBadgeStyle: "width:38px; height:38px; flex:none; border-radius:11px; background:linear-gradient(150deg,#14477D,#0C3059); color:#F3C86B; display:flex; align-items:center; justify-content:center; font-size:17px;",
+
+      /* The bubble is the persistent way back in: minimising the drawer must not feel like losing
+         the conversation, so it changes label and shows a dot when there is a thread waiting. */
+      bubbleVisible: !st.drawerOpen,
+      bubbleLabel: st.started ? "Resume chat" : "Explore with AI",
+      hasSavedProgress: st.started && st.messages.length > 0,
+      bubbleStyle: "position:fixed; right:24px; bottom:24px; z-index:20; display:flex; align-items:center; gap:9px; background:linear-gradient(150deg,#14477D,#0C3059); border:none; border-radius:999px; padding:13px 20px; color:#FFFFFF; font-family:inherit; cursor:pointer; box-shadow:0 10px 26px rgba(12,48,89,0.30);" +
+        (st.started ? "" : "animation:pulsering 2.6s ease-out infinite;"),
+
+      drawerOpen: st.drawerOpen,
+      /* Wide mode dims the page behind; docked mode does not, because the whole point of docking is
+         that the calculator stays legible and usable beside the conversation. */
+      /* The page behind is blurred while the assistant is open, so focus sits on the conversation. */
+      scrimStyle: "position:fixed; inset:0; z-index:15; background:rgba(33,21,27,0.18); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); animation:" + (st.closing ? "scrimout .22s ease both" : "scrimin .26s ease both") + ";",
+      /* The assistant floats over the page as a pop-up; the page layout never shifts. */
+      pageStyle: "flex:1; min-width:0;",
+      /* ⇤ expands the pop-up to an 860px panel over the blurred page; ⇥ brings the pop-up back. */
+      drawerStyle: (st.wide
+        ? "position:fixed; right:16px; bottom:16px; z-index:18; width:min(860px, calc(100vw - 32px)); height:calc(100vh - 32px); border:1px solid #EADFE2; border-radius:18px; box-shadow:0 24px 60px rgba(33,21,27,0.22);"
+        : "position:fixed; right:16px; bottom:16px; z-index:18; width:" + drawerW + "; height:min(680px, calc(100vh - 32px)); border:1px solid #EADFE2; border-radius:18px; box-shadow:0 24px 60px rgba(33,21,27,0.22);") +
+        " display:flex; flex-direction:row; overflow:hidden; background:#F6F2F0; transform-origin:bottom right; transition:width .34s cubic-bezier(.2,.8,.2,1), height .34s cubic-bezier(.2,.8,.2,1); animation:" + (st.closing ? "drawerout .22s cubic-bezier(.4,0,1,1) both" : "drawerin .32s cubic-bezier(.2,.8,.2,1) both") + ";",
+      drawerSub: st.journeyActive ? "Application in progress · " + STEPS[st.step].short : (filled ? filled + " of 4 details carried over" : "General questions · nothing recorded"),
+      iconBtn: "width:28px; height:28px; flex:none; border-radius:8px; border:1px solid #EADFE2; background:#FFFFFF; color:#6E5F66; font-family:inherit; font-size:13px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .18s;",
+      toggleWide: () => this.setState(s => ({ wide: !s.wide })),
+      wideGlyph: st.wide ? "⇥" : "⇤",
+      wideTitle: st.wide ? "Back to pop-up" : "Expand",
+      minimise: this.minimise,
+      closeAI: this.closeAI,
+      openPayment: e => { if (e && e.preventDefault) e.preventDefault(); this.openPayment(); },
+
+      /* The assistant is a way into the website's own journey, not a replacement for it. This closes
+         the chat and returns the customer to the lead page they came from — with whatever the
+         conversation established written into the form, so resuming means continuing, not re-typing. */
+      switchTitle: "Resume journey on the website",
+      switchNote: filled
+        ? "Closes the chat and takes your " + filled + " details to View Plans"
+        : "Closes the chat and returns you to the calculator",
+      pageShortlist: st.shortlist.map(name => {
+        const p = CATALOGUE.find(c => c.name === name);
+        return { name, note: p ? p.attrs[0][1] + " · " + p.attrs[3][1] : "", drop: () => this.setState(s => ({ shortlist: s.shortlist.filter(n => n !== name) })) };
+      }),
+      hasPageShortlist: st.shortlist.length > 0,
+      switchStyle: "display:flex; align-items:center; gap:10px; text-align:left; font-family:inherit; background:#EEF3FA; border:1px solid #DCE6F3; border-radius:12px; padding:10px 13px; color:#14477D; cursor:pointer; transition:all .18s;",
+      sheetOpen: !!st.sheet,
+      isCallSheet: st.sheet === "call",
+      mobileOk: /^\d{10}$/.test(st.mobile),
+      sheetGlyph: st.sheet === "call" ? "✆" : "W",
+      sheetIconStyle: "width:26px; height:26px; flex:none; border-radius:50%; color:#FFFFFF; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; background:" + (st.sheet === "call" ? "#97144D" : "#1F7A4C"),
+      sheetTitle: st.sheet === "call" ? "Continue on a phone call" : "Continue on WhatsApp",
+      sheetNote: st.sheet === "call"
+        ? "A certified advisor calls you with this conversation" + (st.shortlist.length ? " and your shortlist" : "") + " in front of them — nothing to repeat."
+        : "We'll send a summary of this chat" + (filled ? " and your " + filled + " details" : "") + " to your WhatsApp. Reply there to pick up exactly where you left off.",
+      slots: CALL_SLOTS.map(l => ({ label: l, pick: () => this.setState({ callSlot: l }),
+        style: "border-radius:999px; padding:5px 11px; font-family:inherit; font-size:11px; font-weight:600; cursor:pointer;" +
+          (st.callSlot === l ? "background:#97144D; border:1px solid #97144D; color:#FFFFFF" : "background:#FFFFFF; border:1px solid #EADFE2; color:#4A3B41") })),
+      confirmLabel: st.sheet === "call" ? "Request call" : "Send to WhatsApp",
+      confirmStyle: "flex:none; border:none; border-radius:999px; padding:9px 16px; font-family:inherit; font-size:12px; font-weight:700; color:#FFFFFF; cursor:pointer;" +
+        (st.sheet === "call" ? "background:#97144D;" : "background:#1F7A4C;") + (/^\d{10}$/.test(st.mobile) ? "" : "opacity:0.45; cursor:not-allowed;"),
+      sheetFoot: /^\d{10}$/.test(st.mobile) ? "This chat stays open here too." : "Enter a 10-digit mobile to continue.",
+      closeSheet: () => this.setState({ sheet: null }),
+      openWhatsApp: () => this.setState(s => ({ sheet: s.sheet === "whatsapp" ? null : "whatsapp" })),
+      openCall: () => this.setState(s => ({ sheet: s.sheet === "call" ? null : "call" })),
+      confirmSheet: () => {
+        if (!/^\d{10}$/.test(st.mobile)) return;
+        const lead = this.ensureLead();
+        const num = "+91 " + st.mobile;
+        const kind = st.sheet;
+        this.setState({ sheet: null, channel: kind === "call" ? { kind, slot: st.callSlot } : { kind } });
+        this.botSays(kind === "call"
+          ? "Done — an advisor will call " + num + " " + st.callSlot.toLowerCase().replace("call me ", "") + ". They'll have this conversation open under lead " + lead.id + ".\n\nIf you miss it, reply here or quote code " + lead.code + " on the call."
+          : "Sent to WhatsApp on " + num + ". You'll get a summary of this chat with your lead " + lead.id + ".\n\nReply RESUME there any time to continue from this exact point.",
+          { suggestions: ["View plans", "Back to calculator"] }, 700);
+      },
+      waNote: st.channel && st.channel.kind === "whatsapp" ? "✓ Summary sent" : "Get chat summary",
+      callNote: st.channel && st.channel.kind === "call" ? "✓ " + st.channel.slot.replace("Call me ", "") : "Talk to an advisor",
+      continueOpen: st.continueOpen && !st.sheet,
+      toggleContinue: () => this.setState(s => ({ continueOpen: !s.continueOpen, sheet: null })),
+      continueNote: st.lead
+        ? "Opens the " + (st.paid ? "Payment" : st.eligDone ? "Eligibility" : "Quote") + " page · " + this.plan(st).name
+        : st.channel
+        ? (st.channel.kind === "call" ? "Call requested · " : "Sent to WhatsApp · ") + "or pick another way"
+        : "Opens the lead form — no lead created yet",
+      arrowBtnStyle: "flex:none; display:flex; align-items:center; justify-content:center; gap:7px; padding:0 12px; font-family:inherit; border:none; border-left:1px solid #DCE6F3; cursor:pointer; transition:background .18s, color .18s; background:" + (st.continueOpen && !st.sheet ? "#14477D; color:#FFFFFF" : "transparent; color:#14477D"),
+      caretStyle: "font-size:18px; font-weight:700; line-height:1; flex:none; transition:transform .2s; transform:rotate(" + (st.continueOpen && !st.sheet ? "-90deg" : "0deg") + ")",
+      optStyle: "display:flex; align-items:center; gap:10px; text-align:left; font-family:inherit; background:#FFFFFF; border:none; padding:9px 12px; cursor:pointer; transition:background .18s;",
+      optStyleMid: "display:flex; align-items:center; gap:10px; text-align:left; font-family:inherit; background:#FFFFFF; border:none; border-top:1px solid #EEF3FA; padding:9px 12px; cursor:pointer; transition:background .18s;",
+      chWebStyle: CH,
+      chWaStyle: CH + (st.sheet === "whatsapp" ? "border-color:#1F7A4C; background:#F2FAF4;" : ""),
+      chCallStyle: CH + (st.sheet === "call" ? "border-color:#97144D; background:#FDF5F8;" : ""),
+      handOff: this.resumeFromChat,
+      resumed: st.resumed,
+      /* The banner may only claim what is actually on the page: it counts the fields that are really
+         filled, and mentions the shortlist only because the page now renders it. */
+      resumedNote: (filled
+        ? filled + " of 4 details are filled in below"
+        : "Nothing was captured yet, so the form is still empty") +
+        (st.shortlist.length
+          ? " and " + st.shortlist.length + (st.shortlist.length === 1 ? " plan is" : " plans are") + " shortlisted. Continue with View Plans."
+          : ". Continue with View Plans when you're ready."),
+      dismissResumed: () => this.setState({ resumed: false }),
+
+      handoffVisible: st.handoffOn && handoff.length > 1 && !st.sheet,
+      handoff,
+      dismissHandoff: () => this.setState({ handoffOn: false }),
+
+      journeyActive: st.journeyActive,
+      steps,
+      /* The details panel only earns its space in expanded mode. Docked at 420px it would have
+         halved the transcript; expanded there is room for the record of the conversation to sit
+         beside the conversation itself. */
+      wide: st.wide,
+      details,
+      appStatus: ["Profile in progress", "Quote selected", "Eligibility in review", "Ready for payment"][Math.min(st.step, 3)],
+      progress: pct + "%",
+      progressStyle: "height:100%; background:linear-gradient(90deg,#97144D,#14477D); transition:width .5s ease; width:" + pct + "%",
+      shortlist: st.shortlist.map(name => {
+        const p = CATALOGUE.find(c => c.name === name);
+        return { name, attrs: p ? p.attrs.slice(0, 2).map(a => ({ k: a[0], v: a[1] })) : [] };
+      }),
+      noShortlist: st.shortlist.length === 0,
+      sessionNote: st.journeyActive
+        ? "Application session — these details are held for this quote only."
+        : "Open Q&A. No profile is being built.",
+
+      messages: st.messages.map(m => ({
+        ...m, isLead: m.role === "lead", isPayLink: m.role === "paylink", isText: m.role !== "lead" && m.role !== "paylink",
+        rowStyle: "display:flex;" + (m.role === "user" ? "justify-content:flex-end" : ""),
+        bubbleStyle: "max-width:86%; padding:12px 15px; border-radius:14px; font-size:13.5px; line-height:1.6; white-space:pre-wrap; text-wrap:pretty;" +
+          (m.role === "user"
+            ? "background:linear-gradient(150deg,#14477D,#0C3059); color:#FFFFFF; border-bottom-right-radius:4px"
+            : "background:#FFFFFF; border:1px solid #EADFE2; border-bottom-left-radius:4px")
+      })),
+      typing: st.typing,
+      suggestions: st.suggestions.map(t => ({ text: t, style: CHIP, send: () => this.submit(t) })),
+      hasSuggestions: st.suggestions.length > 0 && !st.typing && !st.sheet,
+
+      catOpen: st.catOpen,
+      catRef: this.cat,
+      catCount: shown.length + " " + st.catTab + (shown.length === 1 ? " plan" : " plans") + " · " + CATALOGUE.length + " total",
+      arrowStyle: "width:24px; height:24px; flex:none; border-radius:50%; border:1px solid #DCE6F3; background:#FFFFFF; color:#6E5F66; font-size:14px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:inherit; transition:all .18s;",
+      scrollPrev: () => this.nudge(-1),
+      scrollNext: () => this.nudge(1),
+      catTabs: CATS.map(c => {
+        const on = st.catTab === c;
+        const n = CATALOGUE.filter(p => p.cat === c).length;
+        return {
+          label: c + " · " + n,
+          style: "border-radius:999px; padding:4px 11px; font-family:inherit; font-size:10.5px; font-weight:700; cursor:pointer; transition:all .18s;" +
+            (on ? "background:#14477D; border:1px solid #14477D; color:#FFFFFF" : "background:#FFFFFF; border:1px solid #DCE6F3; color:#14477D"),
+          pick: () => { this.setState({ catTab: c }); const el = this.cat.current; if (el) el.scrollTo({ left: 0, behavior: "smooth" }); }
+        };
+      }),
+      catPlans: shown.map(p => ({
+        name: p.name, pitch: p.pitch, tag: p.tag || "", hasTag: !!p.tag,
+        tagStyle: "font-family:'IBM Plex Mono',monospace; font-size:8.5px; letter-spacing:0.08em; padding:3px 6px; border-radius:5px; white-space:nowrap; flex:none; background:#FBEFF3; color:#97144D",
+        attrs: p.attrs.map(a => ({ k: a[0], v: a[1] })),
+        cta: st.lead ? "Select plan" : "I'm interested",
+        cardStyle: "flex:none; width:212px; scroll-snap-align:start; display:flex; flex-direction:column; gap:8px; background:#FFFFFF; border:1px solid #EADFE2; border-radius:13px; padding:12px",
+        interested: () => {
+          if (st.lead) { this.selectPlan(p.name, true); return; }
+          this.setState(s => ({ shortlist: s.shortlist.includes(p.name) ? s.shortlist : s.shortlist.concat(p.name) }));
+          this.submit("I'm interested in " + p.name);
+        }
+      })),
+
+      draft: st.draft,
+      hasDraft: st.draft.trim().length > 0,
+      emptyDraft: st.draft.trim().length === 0,
+      placeholder: st.listening ? "Listening…" : (st.journeyActive ? "Reply, or ask a question" : "Ask anything"),
+      micStyle: "width:36px; height:36px; flex:none; border-radius:50%; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center;" +
+        (st.listening ? "background:#14477D; color:#FFFFFF" : "background:#EEF3FA; color:#14477D"),
+      bar1: bar(6), bar2: bar(10), bar3: bar(13),
+      toggleVoice: () => this.setState(s => ({ listening: !s.listening })),
+      scrollRef: this.scroll,
+      onDraft: e => this.setState({ draft: e.target.value }),
+      onKey: e => { if (e.key === "Enter") this.submit(); },
+      send: () => this.submit()
+    };
+  }
+}
+
+</script>
+</body>
+</html>

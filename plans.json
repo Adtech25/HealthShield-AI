@@ -1,0 +1,700 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-21",
+  "disclaimer": "Illustrative sample premiums, CSR, and return figures for prototype comparison only. Replace with live insurer feeds / approved brochures in production.",
+  "categories": {
+    "term": {
+      "label": "Term Life",
+      "short": "Term",
+      "desc": "Pure life cover, CSR, riders & smoker-adjusted premiums"
+    },
+    "health": {
+      "label": "Health Insurance",
+      "short": "Health",
+      "desc": "Family floater, hospital network, bonus & waiting periods"
+    },
+    "ulip": {
+      "label": "ULIP / Wealth",
+      "short": "ULIP",
+      "desc": "Market-linked growth, charges, fund switches & cover"
+    },
+    "guaranteed": {
+      "label": "Guaranteed Savings",
+      "short": "Guaranteed",
+      "desc": "Low-risk assured returns, safety & tax efficiency"
+    },
+    "child": {
+      "label": "Child Plans",
+      "short": "Child",
+      "desc": "Milestone payouts, premium waiver & education corpus"
+    },
+    "pension": {
+      "label": "Pension & Retirement",
+      "short": "Pension",
+      "desc": "Lifelong annuity, vesting flexibility & guaranteed income"
+    }
+  },
+  "plans": [
+    {
+      "id": "term-axis",
+      "cat": "term",
+      "insurer": "Axis Max Life",
+      "name": "Smart Secure Plus",
+      "baseMonthly": 1180,
+      "smokerMult": 1.62,
+      "csr": 99.65,
+      "solvency": 1.88,
+      "maxAge": 85,
+      "featureScore": 93,
+      "flexScore": 90,
+      "minIncomeL": 5,
+      "builtIn": "Terminal illness cover + instant payout on claim intimation",
+      "riders": "Critical Illness (64), Waiver of Premium, Accidental Death",
+      "rop": "Available",
+      "freeLook": "30 days",
+      "pros": [
+        "Highest claim settlement ratio (99.65%) in this set",
+        "Built-in terminal illness & special exit value option",
+        "Strong balance of price and reliability"
+      ],
+      "cons": [
+        "Slightly higher than SBI Life on bare-bones premium",
+        "Max cover age 85 (vs 100 in Tata AIA)"
+      ]
+    },
+    {
+      "id": "term-hdfc",
+      "cat": "term",
+      "insurer": "HDFC Life",
+      "name": "Click 2 Protect Super",
+      "baseMonthly": 1240,
+      "smokerMult": 1.68,
+      "csr": 99.5,
+      "solvency": 1.92,
+      "maxAge": 85,
+      "featureScore": 91,
+      "flexScore": 92,
+      "minIncomeL": 5,
+      "builtIn": "Life-stage cover upgrade (marriage/childbirth) + smart exit",
+      "riders": "Critical Illness, Accidental Disability, Waiver of Premium",
+      "rop": "Available",
+      "freeLook": "30 days",
+      "pros": [
+        "Top solvency (1.92) and brand trust",
+        "Flexible life-stage sum assured bumps without fresh underwriting",
+        "Multiple payout structures (lump sum / increasing income)"
+      ],
+      "cons": [
+        "~5–10% costlier than Axis Max & ICICI for same cover",
+        "Smoker loading is slightly steeper"
+      ]
+    },
+    {
+      "id": "term-icici",
+      "cat": "term",
+      "insurer": "ICICI Prudential",
+      "name": "iProtect Smart",
+      "baseMonthly": 1150,
+      "smokerMult": 1.58,
+      "csr": 99.17,
+      "solvency": 1.95,
+      "maxAge": 99,
+      "featureScore": 92,
+      "flexScore": 88,
+      "minIncomeL": 5,
+      "builtIn": "Terminal illness + 34 critical illness option with early payout",
+      "riders": "34 Critical Illnesses, Accidental Death, Waiver of Premium",
+      "rop": "Not default (variant)",
+      "freeLook": "30 days",
+      "pros": [
+        "Very competitive pricing for high CSR + highest solvency (1.95)",
+        "Strong 34-CI rider integration",
+        "Lowest smoker multiplier among top 4"
+      ],
+      "cons": [
+        "CSR slightly trails Axis Max & HDFC",
+        "No built-in return-of-premium in base variant"
+      ]
+    },
+    {
+      "id": "term-tata",
+      "cat": "term",
+      "insurer": "Tata AIA",
+      "name": "Sampoorna Raksha Supreme",
+      "baseMonthly": 1290,
+      "smokerMult": 1.72,
+      "csr": 99.13,
+      "solvency": 1.9,
+      "maxAge": 100,
+      "featureScore": 94,
+      "flexScore": 91,
+      "minIncomeL": 7,
+      "builtIn": "Whole-life cover to 100 + wellness premium discounts up to 15%",
+      "riders": "CritiCare Plus, Hospicare, Accidental Death & Dismemberment",
+      "rop": "Available",
+      "freeLook": "30 days",
+      "pros": [
+        "Whole-life cover up to age 100",
+        "Strong wellness discounts for active non-smokers",
+        "Comprehensive suite of customizable riders"
+      ],
+      "cons": [
+        "Highest base monthly premium in comparison",
+        "Higher smoker loading"
+      ]
+    },
+    {
+      "id": "term-sbi",
+      "cat": "term",
+      "insurer": "SBI Life",
+      "name": "eShield Next",
+      "baseMonthly": 1090,
+      "smokerMult": 1.65,
+      "csr": 97.05,
+      "solvency": 1.96,
+      "maxAge": 85,
+      "featureScore": 82,
+      "flexScore": 83,
+      "minIncomeL": 3,
+      "builtIn": "Level, increasing & future-proofing cover options",
+      "riders": "Accidental Death Benefit, Accidental Total Disability",
+      "rop": "No",
+      "freeLook": "30 days",
+      "pros": [
+        "Lowest base premium in the group",
+        "High solvency ratio (1.96) & PSU backing",
+        "Simple, no-frills pure protection"
+      ],
+      "cons": [
+        "Lowest CSR (97.05%) compared to top private peers",
+        "Limited critical illness rider customization"
+      ]
+    },
+    {
+      "id": "hlth-hdfc",
+      "cat": "health",
+      "insurer": "HDFC Ergo",
+      "name": "Optima Secure",
+      "baseYearly": 16800,
+      "csr": 99.2,
+      "hospitals": 14000,
+      "pedYears": 3,
+      "roomRent": "No limit (Any room)",
+      "bonus": "2× instant + 100% renewal",
+      "restore": "100% unlimited",
+      "maternity": "No (add-on limited)",
+      "featureScore": 95,
+      "serviceScore": 94,
+      "pros": [
+        "Day-1 2× Secure Benefit (₹10L acts like ₹20L immediately)",
+        "Zero room-rent cap & zero consumables with Protect Benefit",
+        "14,000+ cashless hospitals & 99.2% CSR"
+      ],
+      "cons": [
+        "Slightly higher yearly premium than Care/Niva Bupa",
+        "No built-in maternity benefit"
+      ]
+    },
+    {
+      "id": "hlth-niva",
+      "cat": "health",
+      "insurer": "Niva Bupa",
+      "name": "ReAssure 2.0",
+      "baseYearly": 14900,
+      "csr": 98.5,
+      "hospitals": 10000,
+      "pedYears": 3,
+      "roomRent": "No limit",
+      "bonus": "Booster+ (up to 10×)",
+      "restore": "Unlimited forever",
+      "maternity": "No",
+      "featureScore": 93,
+      "serviceScore": 88,
+      "pros": [
+        "Lock-the-Clock freezes entry age until first claim",
+        "Booster+ carries forward unused sum assured up to 10×",
+        "Strong value between cost and features"
+      ],
+      "cons": [
+        "Smaller hospital network than HDFC Ergo & Star",
+        "PED wait is 3 yrs unless Safeguard+ add-on taken"
+      ]
+    },
+    {
+      "id": "hlth-care",
+      "cat": "health",
+      "insurer": "Care Health",
+      "name": "Care Supreme",
+      "baseYearly": 13600,
+      "csr": 97.8,
+      "hospitals": 11400,
+      "pedYears": 3,
+      "roomRent": "No limit",
+      "bonus": "Up to 500% (add-on)",
+      "restore": "Unlimited",
+      "maternity": "No",
+      "featureScore": 87,
+      "serviceScore": 84,
+      "pros": [
+        "Lowest premium among comprehensive plans",
+        "High cumulative bonus potential & unlimited e-consultations",
+        "No room-rent capping"
+      ],
+      "cons": [
+        "Lower CSR (97.8%) vs HDFC/ICICI",
+        "Best bonus multiplier requires optional add-on"
+      ]
+    },
+    {
+      "id": "hlth-star",
+      "cat": "health",
+      "insurer": "Star Health",
+      "name": "Comprehensive",
+      "baseYearly": 17400,
+      "csr": 97.1,
+      "hospitals": 14000,
+      "pedYears": 2,
+      "roomRent": "Private AC room",
+      "bonus": "50%–100%",
+      "restore": "1× per year",
+      "maternity": "Yes (2-yr wait)",
+      "featureScore": 88,
+      "serviceScore": 82,
+      "pros": [
+        "Shortest default PED wait (2 yrs) & maternity included",
+        "14,000+ cashless hospital reach nationwide",
+        "Good standalone health specialist"
+      ],
+      "cons": [
+        "Highest base premium in this set",
+        "Room rent capped to single private AC (not suites) & lower CSR"
+      ]
+    },
+    {
+      "id": "hlth-icici",
+      "cat": "health",
+      "insurer": "ICICI Lombard",
+      "name": "Elevate",
+      "baseYearly": 15500,
+      "csr": 98.9,
+      "hospitals": 8000,
+      "pedYears": 3,
+      "roomRent": "No limit",
+      "bonus": "Unlimited (add-on)",
+      "restore": "Unlimited reset",
+      "maternity": "Optional add-on",
+      "featureScore": 91,
+      "serviceScore": 90,
+      "pros": [
+        "Flexible Jumpstart add-on reduces PED wait sharply",
+        "High CSR (98.9%) and strong digital claim flow",
+        "Competitive pricing with modern riders"
+      ],
+      "cons": [
+        "Smaller cashless network (8,000+) than HDFC Ergo & Star",
+        "Key power features sit behind add-on riders"
+      ]
+    },
+    {
+      "id": "ulip-axis-fwa",
+      "cat": "ulip",
+      "insurer": "Axis Max Life",
+      "name": "Flexi Wealth Advantage",
+      "returnPct": 14.2,
+      "minMonthly": 5000,
+      "lockIn": 5,
+      "charges": "Low (return of mortality)",
+      "funds": "11 funds · Free unlimited switches",
+      "coverMult": "10× annual premium",
+      "csr": 99.65,
+      "chargeScore": 91,
+      "flexScore": 93,
+      "trustScore": 95,
+      "pros": [
+        "Highest illustrative 5-yr fund return (14.2% p.a.)",
+        "Free unlimited switches & return of mortality charges",
+        "Backed by 99.65% CSR"
+      ],
+      "cons": [
+        "Higher ₹5,000/mo minimum than Online Savings",
+        "Market-linked — returns are not guaranteed"
+      ]
+    },
+    {
+      "id": "ulip-axis-osp",
+      "cat": "ulip",
+      "insurer": "Axis Max Life",
+      "name": "Online Savings Plan",
+      "returnPct": 13.4,
+      "minMonthly": 1000,
+      "lockIn": 5,
+      "charges": "Very Low",
+      "funds": "11 funds · Free unlimited switches",
+      "coverMult": "10× annual premium",
+      "csr": 99.65,
+      "chargeScore": 92,
+      "flexScore": 90,
+      "trustScore": 95,
+      "pros": [
+        "Lowest minimum entry (₹1,000/mo) — beginner friendly",
+        "Zero allocation charges online",
+        "Simple life cover + equity compounding"
+      ],
+      "cons": [
+        "Slightly lower 5-yr fund return than Flexi Wealth Advantage",
+        "5-year mandatory lock-in"
+      ]
+    },
+    {
+      "id": "ulip-hdfc",
+      "cat": "ulip",
+      "insurer": "HDFC Life",
+      "name": "Click 2 Wealth",
+      "returnPct": 13.6,
+      "minMonthly": 2000,
+      "lockIn": 5,
+      "charges": "Ultra Low (zero alloc.)",
+      "funds": "11 funds · Free switches",
+      "coverMult": "10× annual premium",
+      "csr": 99.5,
+      "chargeScore": 94,
+      "flexScore": 92,
+      "trustScore": 94,
+      "pros": [
+        "Minimal charge drag + return of mortality charges",
+        "Golden Years option for long-horizon compounding",
+        "Low ₹2,000/mo entry"
+      ],
+      "cons": [
+        "Slightly lower return than Axis Max Flexi Wealth Advantage",
+        "Equity volatility applies"
+      ]
+    },
+    {
+      "id": "ulip-icici",
+      "cat": "ulip",
+      "insurer": "ICICI Prudential",
+      "name": "Signature Online",
+      "returnPct": 13.9,
+      "minMonthly": 3000,
+      "lockIn": 5,
+      "charges": "Low (wealth boosters)",
+      "funds": "15+ funds · Unlimited switches",
+      "coverMult": "10× annual premium",
+      "csr": 99.17,
+      "chargeScore": 93,
+      "flexScore": 94,
+      "trustScore": 92,
+      "pros": [
+        "Broadest fund lineup (15+ funds incl. factor/mid-cap)",
+        "Periodic wealth boosters from policy year 10",
+        "Strong digital fund switching UI"
+      ],
+      "cons": [
+        "CSR trails Axis Max & HDFC slightly",
+        "Full tax exemption u/s 10(10D) capped at ₹2.5L/yr aggregate ULIP premium"
+      ]
+    },
+    {
+      "id": "ulip-bajaj",
+      "cat": "ulip",
+      "insurer": "Bajaj Allianz",
+      "name": "Goal Assure",
+      "returnPct": 12.8,
+      "minMonthly": 2500,
+      "lockIn": 5,
+      "charges": "Low (ROMC included)",
+      "funds": "10 funds · Auto-transfer option",
+      "coverMult": "10× annual premium",
+      "csr": 99.04,
+      "chargeScore": 88,
+      "flexScore": 89,
+      "trustScore": 89,
+      "pros": [
+        "Return of life cover charges + fund booster at maturity",
+        "Built-in systematic investor-friendly auto-transfer",
+        "Accessible ₹2,500/mo minimum"
+      ],
+      "cons": [
+        "Lowest 5-yr illustrative return in this shortlist",
+        "Slightly fewer fund choices than ICICI"
+      ]
+    },
+    {
+      "id": "guar-axis-cg",
+      "cat": "guaranteed",
+      "insurer": "Axis Max Life",
+      "name": "Capital Guarantee Solution",
+      "returnPct": 7.1,
+      "minMonthly": 10000,
+      "guaranteedTag": "100% Capital Protected + Equity",
+      "payout": "Lump sum at maturity",
+      "term": "10–25 yrs",
+      "tax": "80C + 10(10D)*",
+      "safetyScore": 90,
+      "flexScore": 84,
+      "trustScore": 94,
+      "pros": [
+        "Highest potential yield (7.1% illustrative) with principal protected",
+        "Smart debt+equity split beats plain endowment returns",
+        "99.65% CSR insurer backing"
+      ],
+      "cons": [
+        "High ₹10,000/mo entry ticket",
+        "Equity upside portion is market-linked (only capital is guaranteed)"
+      ]
+    },
+    {
+      "id": "guar-axis-sw",
+      "cat": "guaranteed",
+      "insurer": "Axis Max Life",
+      "name": "Smart Wealth Plan",
+      "returnPct": 6.2,
+      "minMonthly": 3000,
+      "guaranteedTag": "100% Guaranteed",
+      "payout": "Lump sum / Short- or long-term income",
+      "term": "10–30 yrs",
+      "tax": "80C + 10(10D)*",
+      "safetyScore": 95,
+      "flexScore": 91,
+      "trustScore": 95,
+      "pros": [
+        "Fully locked-in returns from Day 1 — zero market risk",
+        "Multiple income/lump-sum payout variants",
+        "Lower ₹3,000/mo entry point"
+      ],
+      "cons": [
+        "Returns slightly lag HDFC Sanchay Plus by ~0.2%",
+        "Lower wealth creation than ULIP/index over 15+ yrs"
+      ]
+    },
+    {
+      "id": "guar-hdfc-sp",
+      "cat": "guaranteed",
+      "insurer": "HDFC Life",
+      "name": "Sanchay Plus",
+      "returnPct": 6.4,
+      "minMonthly": 2500,
+      "guaranteedTag": "100% Guaranteed",
+      "payout": "Guaranteed / Lifelong / Long-term income",
+      "term": "10–30 yrs",
+      "tax": "80C + 10(10D)*",
+      "safetyScore": 96,
+      "flexScore": 92,
+      "trustScore": 95,
+      "pros": [
+        "Top pure-guaranteed yield (~6.4% tax-free*) in this list",
+        "Lifelong income variant useful for secondary pension",
+        "Accessible ₹2,500/mo minimum"
+      ],
+      "cons": [
+        "Early surrender penalties apply",
+        "Subject to ₹5L/yr aggregate non-ULIP premium rule for 10(10D)"
+      ]
+    },
+    {
+      "id": "guar-lic-jl",
+      "cat": "guaranteed",
+      "insurer": "LIC",
+      "name": "Jeevan Labh",
+      "returnPct": 5.8,
+      "minMonthly": 2000,
+      "guaranteedTag": "Guaranteed + Reversionary Bonus",
+      "payout": "Lump sum at maturity",
+      "term": "16 / 21 / 25 yrs",
+      "tax": "80C + 10(10D)*",
+      "safetyScore": 99,
+      "flexScore": 76,
+      "trustScore": 99,
+      "pros": [
+        "Sovereign guarantee & unmatched household trust",
+        "Lowest minimum entry (₹2,000/mo) with limited pay",
+        "Reliable legacy participating endowment"
+      ],
+      "cons": [
+        "Lowest IRR (~5.8%) in this group",
+        "Rigid payout structure & bonus is non-guaranteed"
+      ]
+    },
+    {
+      "id": "chd-axis-ml",
+      "cat": "child",
+      "insurer": "Axis Max Life",
+      "name": "Market Linked Child Combo",
+      "returnPct": 16.5,
+      "minMonthly": 5000,
+      "type": "Combo (Capital Guar. + ULIP)",
+      "waiver": "Yes — future premiums funded",
+      "payout": "4-in-1 (Income + Maturity + Cover)",
+      "safetyScore": 89,
+      "flexScore": 88,
+      "trustScore": 95,
+      "pros": [
+        "4-in-1 protection: future premiums funded + monthly income + maturity",
+        "Combines 100% capital protection with strong market upside",
+        "Strong fit for 10–18 yr college goal"
+      ],
+      "cons": [
+        "Higher ₹5,000/mo entry",
+        "Market component carries equity timing risk near maturity"
+      ]
+    },
+    {
+      "id": "chd-hdfc-yu",
+      "cat": "child",
+      "insurer": "HDFC Life",
+      "name": "YoungStar Udaan",
+      "returnPct": 6.3,
+      "minMonthly": 3000,
+      "type": "Guaranteed / Traditional",
+      "waiver": "Yes (Classic / Waiver variant)",
+      "payout": "College & graduation milestones",
+      "safetyScore": 95,
+      "flexScore": 86,
+      "trustScore": 94,
+      "pros": [
+        "Predictable milestone payouts timed for college years",
+        "Zero equity shock right when fees are due",
+        "Moderate ₹3,000/mo entry"
+      ],
+      "cons": [
+        "Modest ~6.3% return may barely beat education inflation (~8–10%)",
+        "Less flexible than ULIP switching"
+      ]
+    },
+    {
+      "id": "chd-icici-sk",
+      "cat": "child",
+      "insurer": "ICICI Prudential",
+      "name": "SmartKid Assure",
+      "returnPct": 13.8,
+      "minMonthly": 2500,
+      "type": "ULIP (Market Linked)",
+      "waiver": "Yes (Smart Benefit)",
+      "payout": "Fund value + lump sum on death",
+      "safetyScore": 80,
+      "flexScore": 92,
+      "trustScore": 92,
+      "pros": [
+        "High compounding runway at accessible ₹2,500/mo",
+        "Future premiums paid by insurer if parent passes away",
+        "Flexible equity/debt shift as college nears"
+      ],
+      "cons": [
+        "No capital guarantee — returns swing with markets",
+        "Needs active shift to debt 2–3 yrs before goal"
+      ]
+    },
+    {
+      "id": "chd-sbi-sc",
+      "cat": "child",
+      "insurer": "SBI Life",
+      "name": "Smart Champ Insurance",
+      "returnPct": 6.1,
+      "minMonthly": 2200,
+      "type": "Guaranteed / Traditional",
+      "waiver": "Yes (100% future waiver)",
+      "payout": "4 equal payouts (ages 18–21)",
+      "safetyScore": 94,
+      "flexScore": 80,
+      "trustScore": 93,
+      "pros": [
+        "Auto-aligned to 4-year undergrad fee schedule (18–21)",
+        "Lowest entry ticket (₹2,200/mo)",
+        "Strong PSU trust & clean waiver"
+      ],
+      "cons": [
+        "Lower return than equity/combo options",
+        "Lower CSR than Axis Max & HDFC"
+      ]
+    },
+    {
+      "id": "pen-axis-fy",
+      "cat": "pension",
+      "insurer": "Axis Max Life",
+      "name": "Forever Young Pension",
+      "returnPct": 8,
+      "minMonthly": 6000,
+      "vesting": "Age 45–75",
+      "annuityType": "Deferred / Market-linked + Annuity",
+      "safetyScore": 84,
+      "flexScore": 92,
+      "trustScore": 95,
+      "pros": [
+        "Highest illustrative accumulation (~8.0% p.a.) for younger buyers",
+        "Flexible vesting window (45–75) & limited-pay (5/10/12 yrs)",
+        "Ideal when retirement is 12+ years away"
+      ],
+      "cons": [
+        "Highest monthly minimum (₹6,000/mo)",
+        "Market exposure during accumulation phase"
+      ]
+    },
+    {
+      "id": "pen-hdfc-sp",
+      "cat": "pension",
+      "insurer": "HDFC Life",
+      "name": "Systematic Pension Plan",
+      "returnPct": 6.8,
+      "minMonthly": 4000,
+      "vesting": "Age 45–75",
+      "annuityType": "Guaranteed + Reversionary Bonus",
+      "safetyScore": 93,
+      "flexScore": 89,
+      "trustScore": 94,
+      "pros": [
+        "Good balance of safety and yield (~6.8%)",
+        "Accessible ₹4,000/mo entry with guaranteed additions",
+        "Strong insurer track record"
+      ],
+      "cons": [
+        "Bonus portion isn't fixed",
+        "Annuity income itself is taxable at slab rate"
+      ]
+    },
+    {
+      "id": "pen-icici-gp",
+      "cat": "pension",
+      "insurer": "ICICI Prudential",
+      "name": "Guaranteed Pension Plan",
+      "returnPct": 6.9,
+      "minMonthly": 5000,
+      "vesting": "Immediate or Deferred",
+      "annuityType": "Guaranteed Lifelong Annuity",
+      "safetyScore": 95,
+      "flexScore": 90,
+      "trustScore": 92,
+      "pros": [
+        "Locks guaranteed annuity rate up front (great for age 45+)",
+        "Joint-life + Return of Purchase Price options",
+        "High ~6.9% guaranteed rate"
+      ],
+      "cons": [
+        "No inflation-indexed growth once locked",
+        "Annuity payouts taxed as income"
+      ]
+    },
+    {
+      "id": "pen-lic-ja",
+      "cat": "pension",
+      "insurer": "LIC",
+      "name": "Jeevan Akshay VII",
+      "returnPct": 6.4,
+      "minMonthly": 5000,
+      "vesting": "Immediate Annuity",
+      "annuityType": "10 Sovereign Annuity Options",
+      "safetyScore": 99,
+      "flexScore": 84,
+      "trustScore": 99,
+      "pros": [
+        "Ultimate sovereign backing — zero default risk",
+        "10 immediate annuity variants (single/joint/ROP)",
+        "Best for lump-sum retirees wanting pure peace of mind"
+      ],
+      "cons": [
+        "Lowest yield (~6.4%) among the four",
+        "Typically structured around lump-sum purchase (₹1L+)"
+      ]
+    }
+  ]
+}
