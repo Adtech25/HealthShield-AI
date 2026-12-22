@@ -3151,8 +3151,7 @@
     </div>
     <div class="ob-subbar" style="flex-wrap:wrap;">
       <div style="display:flex;align-items:center;gap:12px;">
-        <button type="button" class="btn-ghost" id="btnCzBackCompare" style="padding:4px 10px;font-size:11.5px;border-color:#E5CFD6;color:#97144D;">← Compare all 10 plans</button>
-        <span style="font-weight:700;color:#374151;" class="hide-sm">Customize Cover, Tenure &amp; Add-ons</span>
+        <span style="font-weight:700;color:#374151;">Customize Cover, Tenure &amp; Add-ons</span>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
         <label for="czPlanSwitch" style="font-size:11px;color:#6B7280;font-weight:600;">Plan:</label>
@@ -7525,10 +7524,6 @@
     };
 
     if (czPlanSwitch) czPlanSwitch.onchange = () => { czState.planId = czPlanSwitch.value; renderCustomizer(); };
-    document.getElementById("btnCzBackCompare")?.addEventListener("click", () => {
-      closeCustomizer();
-      gotoStep("compare");
-    });
 
     const reopenBtn = document.getElementById("btnReopenOb");
     if (reopenBtn) reopenBtn.onclick = openOnboarding;
