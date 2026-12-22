@@ -1,6 +1,6 @@
 {
-  "name": "HealthShield Capital — Health Insurance Advisor",
-  "short_name": "HealthShield Capital",
+  "name": "Demo Health Insurance — Prototype Advisor",
+  "short_name": "Demo Health",
   "description": "Compare 10 top Indian health insurance plans, scan policy PDFs with AI, simulate hospital bills, optimize senior parents cover & save Sec 80D tax.",
   "start_url": "/",
   "scope": "/",
